@@ -147,10 +147,40 @@
   .dias label { margin:0; border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-weight:400; cursor:pointer; }
   .dias label.on { border-color:var(--accent); background:var(--accent-soft); }
   .dias input { width:auto; margin-right:4px; }
+  .app { display:none; }
+  body.logado .app { display:grid; }
+  body.logado #auth { display:none; }
+  #auth { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; background:linear-gradient(160deg,#e3f0ec,#f6f5f2 60%); }
+  .authcard { background:#fff; border:1px solid var(--line); border-radius:16px; padding:30px; width:min(440px,100%); box-shadow:0 10px 30px rgba(0,0,0,.06); }
+  .authcard .logo { margin:0 0 4px; font-size:26px; }
+  .authcard h2 { margin:0 0 4px; font-size:20px; }
+  .authcard .sub { color:var(--muted); font-size:14px; margin-bottom:6px; }
+  .authcard .btn.primary { width:100%; margin-top:18px; padding:10px; font-weight:600; }
+  .links { display:flex; justify-content:space-between; margin-top:14px; font-size:14px; }
+  .links a { color:var(--accent); cursor:pointer; font-weight:600; text-decoration:none; }
+  .err { background:var(--bad-soft); color:var(--bad); border-radius:8px; padding:8px 10px; font-size:13px; margin-top:12px; }
+  .okm { background:var(--accent-soft); color:var(--accent); border-radius:8px; padding:8px 10px; font-size:13px; margin-top:12px; }
+  .fb { font-size:12px; margin-top:4px; min-height:16px; color:var(--muted); } .fb.ok { color:var(--ok); } .fb.bad { color:var(--bad); }
+  .pw { position:relative; } .pw button { position:absolute; right:6px; top:5px; border:0; background:none; color:var(--muted); font-size:13px; padding:4px 8px; }
+  .demo { margin-top:16px; background:#fff8e1; border:1px dashed #d9b44a; color:#7a5b00; border-radius:8px; padding:8px 12px; font-size:12px; }
+  .userbox { margin:22px 8px 0; padding-top:14px; border-top:1px solid var(--line); font-size:13px; }
+  .userbox b { display:block; } .userbox a { padding:4px 0 0; color:var(--bad); }
+  .welcome { background:#fff; border:1px solid var(--line); border-left:6px solid var(--accent); border-radius:12px; padding:18px; margin-bottom:16px; }
+  .welcome h2 { margin:0 0 2px; font-size:19px; } .welcome .sub { color:var(--muted); font-size:14px; margin-bottom:10px; }
+  .prog { height:8px; background:#eee; border-radius:99px; overflow:hidden; margin:8px 0 12px; } .prog i { display:block; height:100%; background:var(--accent); }
+  .step { display:flex; align-items:center; gap:12px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; margin-bottom:8px; }
+  .step .ic { width:24px; height:24px; border-radius:50%; border:2px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:13px; flex:none; }
+  .step.done .ic { background:var(--accent); border-color:var(--accent); color:#fff; } .step.done .tx { color:var(--muted); text-decoration:line-through; }
+  .step .tx { flex:1; } .step .tx small { display:block; color:var(--muted); text-decoration:none; }
+  .perfil { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px; align-items:start; }
+  @media (max-width:1100px){ .perfil { grid-template-columns:1fr; } }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px; } .card h2 { margin:0 0 4px; font-size:17px; }
+  .userbox a.pf { color:var(--accent); display:block; }
   .proto { background:#fff8e1; border:1px dashed #d9b44a; color:#7a5b00; border-radius:8px; padding:8px 12px; font-size:13px; margin-bottom:16px; }
 </style>
 </head>
 <body>
+<div id="auth"><div class="authcard" id="authbox"></div></div>
 <div class="app">
   <nav>
     <div class="logo">Kanima</div>
@@ -159,6 +189,7 @@
     <a id="nav-alunos" onclick="ver('alunos')">🧒 Alunos</a>
     <a class="off">💰 Pagamentos</a>
     <a id="nav-horarios" onclick="ver('horarios')">🔁 Horários fixos</a>
+    <div class="userbox"><b id="u-nome"></b><span class="meta" id="u-user"></span><a class="pf" onclick="ver('perfil')">Meu perfil</a><a onclick="sair()">Sair</a></div>
     <small>Protótipo: Agenda, Notificações, Alunos e Horários fixos estão clicáveis. Dados fictícios.</small>
   </nav>
   <main>
@@ -173,6 +204,7 @@
       <span style="flex:1"></span>
       <button class="btn primary" id="nova">+ Nova aula</button>
     </header>
+    <div id="welcome"></div>
     <div id="pendbox"></div>
     <div class="layout">
       <section class="week" id="week"></section>
@@ -183,6 +215,7 @@
     <div id="viewAlunos" style="display:none"></div>
     <div id="viewFicha" style="display:none"></div>
     <div id="viewHorarios" style="display:none"></div>
+    <div id="viewPerfil" style="display:none"></div>
   </main>
 </div>
 
@@ -273,7 +306,7 @@ function render(){
   $('pendbox').innerHTML = pend.length ? `<div class="bar">⏳ <b>${pend.length} aula${pend.length>1?'s':''} aguardando seu registro.</b> <button class="btn primary" onclick="ver('notif')">Ver ações necessárias</button></div>` : '';
   $('navbadge').style.display = total?'inline-block':'none'; $('navbadge').textContent = total;
   document.title = (total?`(${total}) `:'')+'Kanima (protótipo)';
-  renderNotif(pend, baixos, aniv); renderAlunos(); renderHorarios(); renderFicha();
+  renderNotif(pend, baixos, aniv); renderAlunos(); renderHorarios(); renderWelcome(); renderFicha();
   // grade da semana
   let html='';
   for (let i=0;i<6;i++){
@@ -289,12 +322,14 @@ function render(){
   renderLado();
 }
 
+let usuarioAtual=null, dadosLimpos=false;
 let fichaAtual=null, filtro={busca:'',alerta:false,inativos:false};
 function ver(v){
-  ['agenda','notif','alunos','ficha','horarios'].forEach(x=>{ const el=$('view'+x[0].toUpperCase()+x.slice(1)); if(el) el.style.display = x===v?'block':'none'; });
+  ['agenda','notif','alunos','ficha','horarios','perfil'].forEach(x=>{ const el=$('view'+x[0].toUpperCase()+x.slice(1)); if(el) el.style.display = x===v?'block':'none'; });
   $('nav-agenda').classList.toggle('on',v==='agenda'); $('nav-notif').classList.toggle('on',v==='notif');
   $('nav-alunos').classList.toggle('on',v==='alunos'||v==='ficha'); $('nav-horarios').classList.toggle('on',v==='horarios');
   if(v==='agenda') gerarFuturas();
+  if(v==='perfil'){ if(usuarioAtual) usuarioAtual.perfilVisto=true; renderPerfil(); renderWelcome(); }
 }
 function verFicha(k){ fichaAtual=k; renderFicha(); ver('ficha'); window.scrollTo(0,0); }
 const idadeEm = (nasc, ref) => { const n=fromIso(nasc); let i=ref.getFullYear()-n.getFullYear(); if(ref.getMonth()<n.getMonth()||(ref.getMonth()===n.getMonth()&&ref.getDate()<n.getDate())) i--; return i; };
@@ -323,7 +358,7 @@ function renderAlunos(){
     <table class="t"><thead><tr><th>Aluno</th><th>Responsável pagador</th><th>Horários fixos</th><th class="r">Valor da aula</th><th class="r">Saldo</th></tr></thead><tbody>
     ${lista.map(([k,al])=>`<tr class="click" onclick="verFicha('${k}')"><td><span class="dot" style="background:${al.c}"></span><b>${al.nome}</b>${al.ativo?'':' <span class="tag">inativo</span>'}<div class="meta" style="margin-left:18px">${al.escola||''}${al.serie?' · '+al.serie:''}</div></td>
       <td>${al.resp.nome||'—'}<div class="meta">${al.resp.celular||''}</div></td><td>${horariosTxt(k)}</td><td class="r">R$ ${al.valor.toFixed(2).replace('.',',')}</td>
-      <td class="r"><span class="sbadge ${classeSaldo(al)}">${num(al.saldo)}</span></td></tr>`).join('')||'<tr><td colspan="5" class="empty">Nenhum aluno encontrado.</td></tr>'}
+      <td class="r"><span class="sbadge ${classeSaldo(al)}">${num(al.saldo)}</span></td></tr>`).join('')||`<tr><td colspan="5" class="empty">${Object.keys(alunos).length?'Nenhum aluno encontrado.':'Você ainda não tem alunos. Clique em <b>+ Novo aluno</b> para começar.'}</td></tr>`}
     </tbody></table>`;
   $('busca').oninput=e=>{filtro.busca=e.target.value;renderAlunos();$('busca').focus();$('busca').setSelectionRange(99,99);};
   $('f-alerta').onchange=e=>{filtro.alerta=e.target.checked;renderAlunos();};
@@ -410,6 +445,7 @@ function renderHorarios(){
   $('hf-enc').onchange=e=>{filtroH.encerrados=e.target.checked;renderHorarios();};
 }
 function abrirHorario(id){
+  if(!Object.values(alunos).some(a=>a.ativo)){ toast('Cadastre um aluno primeiro para criar um horário.'); return; }
   const h=id?horarios.find(x=>x.id===id):null;
   const dflt=h||{aluno:filtroH.aluno||Object.keys(alunos).find(k=>alunos[k].ativo),dia:null,hora:'15:00',dur:60,cred:1,vigenteDe:iso(HOJE),vigenteAte:''};
   modal(`<h3>${h?'Editar horário fixo':'Novo horário fixo'}</h3><div class="sub">${h?alunos[h.aluno].nome+' · a mudança vale só para as aulas futuras ainda agendadas.':'Todo semana, no mesmo dia e hora.'}</div>
@@ -740,6 +776,160 @@ $('prev').onclick=()=>{semana=addDias(semana,-7);selecionado=iso(semana);render(
 $('next').onclick=()=>{semana=addDias(semana,7);selecionado=iso(semana);render();};
 $('hoje').onclick=()=>{semana=inicioSemana(HOJE);selecionado=iso(HOJE);render();};
 render();
+
+// ---------- Boas-vindas (conta nova) ----------
+function renderWelcome(){
+  const el=$('welcome'); const u=usuarioAtual;
+  if(!u||!u.onboarding||u.welcomeOff){ el.innerHTML=''; return; }
+  const primeiro=Object.keys(alunos)[0];
+  const passos=[
+    {ok:Object.keys(alunos).length>0, t:'Cadastre seu primeiro aluno', d:'Com o responsável pagador e o valor da aula.', b:'Cadastrar aluno', f:"ver('alunos');abrirAluno()"},
+    {ok:horarios.length>0, t:'Defina o horário fixo do aluno', d:'A agenda se preenche sozinha com as aulas das próximas 4 semanas.', b:'Criar horário', f:"ver('horarios');abrirHorario()", off:!primeiro},
+    {ok:lancs.some(l=>l.tipo==='pagamento'), t:'Registre o primeiro pagamento', d:'Informe quantos créditos o valor pago vale.', b:'Registrar pagamento', f:`verFicha('${primeiro}');abrirPagamento('${primeiro}')`, off:!primeiro},
+    {ok:!!u.perfilVisto, t:'Confira seus dados no perfil', d:'Nome, e-mail, celular e senha.', b:'Abrir perfil', f:"ver('perfil')"},
+  ];
+  const feitos=passos.filter(x=>x.ok).length, tudo=feitos===passos.length;
+  el.innerHTML=`<div class="welcome"><h2>${tudo?'🎉 Tudo pronto!':'👋 Bem-vindo(a), '+u.nome.split(' ')[0]+'!'}</h2>
+    <div class="sub">${tudo?'Você já configurou o essencial. Boas aulas!':'Quatro passos rápidos para deixar o Kanima do seu jeito.'}</div>
+    <div class="prog"><i style="width:${feitos/passos.length*100}%"></i></div>
+    ${passos.map(x=>`<div class="step ${x.ok?'done':''}"><span class="ic">${x.ok?'✓':''}</span><div class="tx">${x.t}<small>${x.d}</small></div>${x.ok?'':`<button class="btn ${x.off?'':'primary'}" ${x.off?'disabled style="opacity:.5;cursor:not-allowed"':''} onclick="${x.f}">${x.b}</button>`}</div>`).join('')}
+    <div style="text-align:right"><button class="btn" onclick="usuarioAtual.welcomeOff=true;renderWelcome()">${tudo?'Fechar':'Dispensar este guia'}</button></div></div>`;
+}
+
+// ---------- Perfil ----------
+let emailNovo=null;
+function renderPerfil(){
+  const u=usuarioAtual; if(!u){ $('viewPerfil').innerHTML=''; return; }
+  $('viewPerfil').innerHTML=`<header class="top"><h1>Meu perfil</h1></header>
+    <div class="perfil"><div class="card"><h2>Dados da conta</h2><div class="sub" style="color:var(--muted);font-size:14px">Só você vê e altera esses dados.</div>
+      <label>Nome</label><input id="pf-nome" value="${u.nome}">
+      <label>Nome de usuário</label><input id="pf-user" value="${u.usuario}"><div class="fb" id="pf-user-fb">Só letras (sem acento) e números, de 3 a 30 caracteres.</div>
+      <label>E-mail</label><input id="pf-email" type="email" value="${u.email}">
+      ${emailNovo?`<div class="okm">Enviamos um link de confirmação para <b>${emailNovo}</b>. Até confirmar, o e-mail atual continua valendo. <a style="color:var(--accent);font-weight:700;cursor:pointer" onclick="u_confirmaEmail()">(protótipo: simular o clique no link)</a></div>`:''}
+      <div class="two"><div><label>Celular</label><input id="pf-cel" value="${u.celular||''}"></div><div><label>Endereço</label><input id="pf-end" value="${u.endereco||''}"></div></div>
+      <div id="pf-msg"></div><div class="foot"><button class="btn primary" onclick="salvarPerfil()">Salvar dados</button></div></div>
+    <div class="card"><h2>Alterar senha</h2><div class="sub" style="color:var(--muted);font-size:14px">Use pelo menos 8 caracteres.</div>
+      ${campoSenha('ps-atual','Senha atual')}${campoSenha('ps-nova','Nova senha')}${campoSenha('ps-conf','Confirmar nova senha')}
+      <div id="ps-msg"></div><div class="foot"><button class="btn primary" onclick="alterarSenha()">Alterar senha</button></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><button class="btn danger" onclick="sair()">Sair da conta</button></div></div>`;
+  $('pf-user').oninput=e=>{ const v=e.target.value.toLowerCase(); e.target.value=v; const fb=$('pf-user-fb');
+    if(!RX_USER.test(v)){ fb.className='fb bad'; fb.textContent='Use só letras sem acento e números (3 a 30 caracteres).'; }
+    else if(v!==u.usuario&&usuarios.some(x=>x.usuario===v)){ fb.className='fb bad'; fb.textContent='✗ Esse nome de usuário já está em uso.'; }
+    else { fb.className='fb ok'; fb.textContent=v===u.usuario?'Seu usuário atual.':'✓ Disponível'; } };
+}
+function salvarPerfil(){
+  const u=usuarioAtual, nome=$('pf-nome').value.trim(), user=$('pf-user').value.trim().toLowerCase(), email=$('pf-email').value.trim().toLowerCase();
+  let e='';
+  if(!nome) e='Informe seu nome.'; else if(!RX_USER.test(user)) e='Nome de usuário inválido (só letras sem acento e números, 3 a 30).';
+  else if(user!==u.usuario&&usuarios.some(x=>x.usuario===user)) e='Esse nome de usuário já está em uso.';
+  else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) e='Informe um e-mail válido.';
+  else if(email!==u.email&&usuarios.some(x=>x.email===email)) e='Esse e-mail já tem uma conta.';
+  if(e){ $('pf-msg').innerHTML=`<div class="err">${e}</div>`; return; }
+  Object.assign(u,{nome,usuario:user,celular:$('pf-cel').value.trim(),endereco:$('pf-end').value.trim()});
+  if(email!==u.email) emailNovo=email;
+  $('u-nome').textContent=u.nome; $('u-user').textContent='@'+u.usuario; renderPerfil(); renderWelcome();
+  toast(emailNovo?'Dados salvos. Confirme o novo e-mail pelo link enviado.':'Dados salvos.');
+}
+function u_confirmaEmail(){ usuarioAtual.email=emailNovo; emailNovo=null; renderPerfil(); toast('Novo e-mail confirmado.'); }
+function alterarSenha(){
+  const u=usuarioAtual, a=$('ps-atual').value, n=$('ps-nova').value, c=$('ps-conf').value; let e='';
+  if(a!==u.senha) e='A senha atual está incorreta.'; else if(n.length<8) e='A nova senha precisa ter pelo menos 8 caracteres.'; else if(n!==c) e='As senhas não conferem.'; else if(n===a) e='A nova senha deve ser diferente da atual.';
+  if(e){ $('ps-msg').innerHTML=`<div class="err">${e}</div>`; return; }
+  u.senha=n; renderPerfil(); toast('Senha alterada.');
+}
+
+// ---------- Login e cadastro (protótipo; no sistema real é o Supabase Auth) ----------
+const usuarios=[{nome:'Davi',usuario:'davi',email:'davi@email.com',senha:'demo1234',confirmado:true,celular:'(11) 90000-1111',endereco:'São Paulo, SP'}];
+let tentativas=0, pendenteConf=null, resetPara=null;
+const RX_USER=/^[a-z0-9]{3,30}$/;
+const campoSenha=(id,rot)=>`<label>${rot}</label><div class="pw"><input id="${id}" type="password" autocomplete="off"><button type="button" onclick="const i=$('${id}');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'mostrar':'ocultar'">mostrar</button></div>`;
+const caixa=h=>{ $('authbox').innerHTML=`<div class="logo">Kanima</div>${h}`; };
+function authLogin(msg){
+  caixa(`<h2>Entrar</h2><div class="sub">Use seu nome de usuário ou e-mail.</div>
+    <label>Usuário ou e-mail</label><input id="l-id" autocomplete="off">
+    ${campoSenha('l-senha','Senha')}
+    ${msg?`<div class="${msg.ok?'okm':'err'}">${msg.t}</div>`:''}
+    <button class="btn primary" onclick="entrar()">Entrar</button>
+    <div class="links"><a onclick="authEsqueci()">Esqueci minha senha</a><a onclick="authCadastro()">Criar conta</a></div>
+    <div class="demo">🧪 Protótipo. Conta de teste: usuário <b>davi</b>, senha <b>demo1234</b>. Qualquer conta nova vê os mesmos dados de exemplo.</div>`);
+  $('l-senha').onkeydown=e=>{ if(e.key==='Enter') entrar(); }; $('l-id').onkeydown=e=>{ if(e.key==='Enter') entrar(); };
+}
+function entrar(){
+  if(tentativas>=5){ authLogin({t:'Muitas tentativas seguidas. Aguarde alguns minutos e tente de novo.'}); return; }
+  const id=$('l-id').value.trim().toLowerCase(), senha=$('l-senha').value;
+  const u=usuarios.find(x=>x.usuario===id||x.email===id);
+  if(!u||u.senha!==senha){ tentativas++; authLogin({t:'Usuário ou senha incorretos.'}); $('l-id').value=id; return; }
+  if(!u.confirmado){ pendenteConf=u; authConfirmar(true); return; }
+  tentativas=0;
+  if(u.usuario==='davi' && dadosLimpos){ location.hash='#app'; location.reload(); return; }
+  if(u.usuario!=='davi' && !dadosLimpos) limparDados();
+  if(u.usuario!=='davi') u.onboarding=true;
+  usuarioAtual=u; document.body.classList.add('logado'); $('u-nome').textContent=u.nome; $('u-user').textContent='@'+u.usuario; render(); ver('agenda'); window.scrollTo(0,0);
+}
+function limparDados(){ // conta nova começa vazia
+  Object.keys(alunos).forEach(k=>delete alunos[k]); horarios.length=0; aulas.length=0; lancs.length=0; dispensados.clear();
+  fichaAtual=null; filtro={busca:'',alerta:false,inativos:false}; filtroH={aluno:'',encerrados:false};
+  selecionado=iso(HOJE); semana=inicioSemana(HOJE); dadosLimpos=true;
+}
+function sair(){ usuarioAtual=null; document.body.classList.remove('logado'); authLogin({ok:true,t:'Você saiu da conta.'}); }
+function authCadastro(){
+  caixa(`<h2>Criar conta</h2><div class="sub">Leva menos de um minuto.</div>
+    <label>Nome completo</label><input id="c-nome">
+    <label>Nome de usuário</label><input id="c-user" autocomplete="off" placeholder="ex.: davi"><div class="fb" id="c-user-fb">Só letras (sem acento) e números, de 3 a 30 caracteres.</div>
+    <label>E-mail</label><input id="c-email" type="email" autocomplete="off"><div class="fb">Usado para confirmar a conta e recuperar a senha.</div>
+    <label>Celular (opcional)</label><input id="c-cel">
+    ${campoSenha('c-senha','Senha')}<div class="fb" id="c-senha-fb">Mínimo de 8 caracteres.</div>
+    ${campoSenha('c-senha2','Confirmar senha')}
+    <label class="check" style="margin-top:14px"><input type="checkbox" id="c-termos"> Li e aceito os termos de uso e a política de privacidade</label>
+    <div id="c-msg"></div>
+    <button class="btn primary" onclick="criarConta()">Criar conta</button>
+    <div class="links"><span>Já tem conta?</span><a onclick="authLogin()">Entrar</a></div>`);
+  $('c-user').oninput=e=>{ const v=e.target.value.toLowerCase(); e.target.value=v; const fb=$('c-user-fb');
+    if(!v){ fb.className='fb'; fb.textContent='Só letras (sem acento) e números, de 3 a 30 caracteres.'; }
+    else if(!RX_USER.test(v)){ fb.className='fb bad'; fb.textContent='Use só letras sem acento e números (3 a 30 caracteres).'; }
+    else if(usuarios.some(x=>x.usuario===v)||['admin','kanima','suporte'].includes(v)){ fb.className='fb bad'; fb.textContent='✗ Esse nome de usuário já está em uso.'; }
+    else { fb.className='fb ok'; fb.textContent='✓ Disponível'; } };
+  $('c-senha').oninput=e=>{ const v=e.target.value, fb=$('c-senha-fb'); fb.className='fb '+(v.length>=8?'ok':''); fb.textContent=v.length>=8?'✓ Tamanho ok'+(/[0-9]/.test(v)&&/[a-zA-Z]/.test(v)?' · boa combinação de letras e números':' · dica: misture letras e números'):'Mínimo de 8 caracteres.'; };
+}
+function criarConta(){
+  const nome=$('c-nome').value.trim(), user=$('c-user').value.trim().toLowerCase(), email=$('c-email').value.trim().toLowerCase(), s1=$('c-senha').value, s2=$('c-senha2').value;
+  let e='';
+  if(!nome) e='Informe seu nome.'; else if(!RX_USER.test(user)) e='Escolha um nome de usuário válido (só letras sem acento e números, 3 a 30).';
+  else if(usuarios.some(x=>x.usuario===user)) e='Esse nome de usuário já está em uso.';
+  else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) e='Informe um e-mail válido.'; else if(usuarios.some(x=>x.email===email)) e='Esse e-mail já tem uma conta. Tente entrar ou recuperar a senha.';
+  else if(s1.length<8) e='A senha precisa ter pelo menos 8 caracteres.'; else if(s1!==s2) e='As senhas não conferem.'; else if(!$('c-termos').checked) e='Aceite os termos para continuar.';
+  if(e){ $('c-msg').innerHTML=`<div class="err">${e}</div>`; return; }
+  pendenteConf={nome,usuario:user,email,senha:s1,confirmado:false,celular:$('c-cel').value.trim()}; usuarios.push(pendenteConf); authConfirmar(false);
+}
+function authConfirmar(reenvio){
+  caixa(`<h2>Confirme seu e-mail</h2><div class="sub">${reenvio?'Sua conta ainda não foi confirmada. ':''}Enviamos um link para <b>${pendenteConf.email}</b>. Abra o e-mail e clique no link para ativar a conta.</div>
+    <div class="okm">Não chegou? Veja o spam ou peça um novo link.</div>
+    <button class="btn" style="width:100%;margin-top:12px" onclick="toast('Novo link enviado.')">Reenviar e-mail</button>
+    <div class="demo">🧪 Protótipo: <a style="color:#7a5b00;font-weight:700;cursor:pointer" onclick="pendenteConf.confirmado=true;authLogin({ok:true,t:'E-mail confirmado! Agora é só entrar.'})">simular o clique no link do e-mail</a></div>
+    <div class="links"><a onclick="authLogin()">Voltar para entrar</a></div>`);
+}
+function authEsqueci(enviado){
+  caixa(`<h2>Recuperar senha</h2><div class="sub">Informe o e-mail da sua conta. Enviamos um link para criar uma nova senha.</div>
+    <label>E-mail</label><input id="r-email" type="email" autocomplete="off">
+    ${enviado?`<div class="okm">Se existir uma conta com esse e-mail, enviamos o link agora. Confira a caixa de entrada e o spam.</div>
+      <div class="demo">🧪 Protótipo: <a style="color:#7a5b00;font-weight:700;cursor:pointer" onclick="authReset()">simular o clique no link do e-mail</a></div>`:''}
+    <button class="btn primary" onclick="enviarReset()">Enviar link</button>
+    <div class="links"><a onclick="authLogin()">Voltar para entrar</a></div>`);
+  if(enviado) $('r-email').value=enviado;
+}
+function enviarReset(){ const e=$('r-email').value.trim().toLowerCase(); if(!e){ return; } resetPara=usuarios.find(x=>x.email===e)||null; authEsqueci(e); }
+function authReset(){
+  caixa(`<h2>Criar nova senha</h2><div class="sub">Escolha uma senha com pelo menos 8 caracteres.</div>
+    ${campoSenha('n-senha','Nova senha')}${campoSenha('n-senha2','Confirmar nova senha')}<div id="n-msg"></div>
+    <button class="btn primary" onclick="salvarReset()">Salvar nova senha</button>`);
+}
+function salvarReset(){
+  const a=$('n-senha').value, b=$('n-senha2').value;
+  if(a.length<8){ $('n-msg').innerHTML='<div class="err">A senha precisa ter pelo menos 8 caracteres.</div>'; return; }
+  if(a!==b){ $('n-msg').innerHTML='<div class="err">As senhas não conferem.</div>'; return; }
+  if(resetPara) resetPara.senha=a; tentativas=0; authLogin({ok:true,t:'Senha alterada. Entre com a nova senha.'});
+}
+if(location.hash==='#app'){ usuarioAtual=usuarios[0]; document.body.classList.add('logado'); $('u-nome').textContent='Davi'; $('u-user').textContent='@davi'; } else authLogin();
 </script>
 </body>
 </html>
