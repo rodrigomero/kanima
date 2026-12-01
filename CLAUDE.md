@@ -20,6 +20,7 @@ Nome escolhido entre ~90 opções (finalistas citadas: Prumo, Cadência, Lumio, 
 - **O repositório no GitHub é a fonte única da verdade.** Este `CLAUDE.md` e a pasta `docs/` são o contexto compartilhado — a conversa e a memória de cada Claude **não** são compartilhadas entre eles.
 - Toda decisão nova ou alterada **precisa ser registrada** em [`docs/decisoes.md`](./docs/decisoes.md) (e aqui, se for importante) e commitada, para o outro receber no próximo `git pull`.
 - Fluxo de git: cada um trabalha em **sua branch**, abre **pull request**, o outro revisa. Nada direto na `main`.
+- **Commits com gitmoji** no começo da mensagem, em português: `📝 docs:` documentação, `✨ feat:` funcionalidade nova, `🐛 fix:` correção, `♻️ refactor:` refatoração, `🗃️ db:` banco de dados, `🎨 style:` visual/telas, `✅ test:` testes, `🔧 chore:` configuração.
 - **Antes de começar qualquer tarefa:** `git pull` e leia este arquivo.
 
 ### 🧠 Contexto compartilhado: regras para o Claude

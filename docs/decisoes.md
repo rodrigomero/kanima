@@ -105,3 +105,8 @@ Registro das decisões de modelagem do Kanima, com o motivo de cada uma. Novas d
 **Data:** 2026-12-01 · **Autor:** Rodrigo
 **Decisão:** o professor escolhe um **nome de usuário** e entra com ele ou com o e-mail, mais a senha. A tabela Professor ganha o campo `usuario` (obrigatório, único, só letras sem acento e números, 3 a 30 caracteres, guardado em minúsculas). Uma Edge Function converte usuário em e-mail e conclui o login no Supabase Auth, com erro sempre genérico. O e-mail continua obrigatório no cadastro.
 **Motivo:** o Supabase Auth só aceita e-mail + senha, mas o professor prefere um usuário próprio. O e-mail real é mantido para a recuperação de senha; a alternativa de e-mail falso por usuário foi descartada porque impediria a recuperação. O erro genérico evita revelar quais usuários existem.
+
+### Commits com gitmoji
+**Data:** 2026-12-01 · **Autor:** Rodrigo
+**Decisão:** as mensagens de commit começam com um gitmoji seguido do tipo (ex.: `📝 docs:`, `✨ feat:`, `🐛 fix:`, `🗃️ db:`). Vale para os dois devs e para os dois Claudes. A lista de emojis está no `CLAUDE.md`.
+**Motivo:** deixar o histórico mais fácil de ler e padronizado entre Davi e Rodrigo.
