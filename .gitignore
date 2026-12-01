@@ -6,3 +6,18 @@ CLAUDE.local.md
 .DS_Store
 .env
 .env.*
+
+# Node e build
+node_modules/
+dist/
+
+# Variáveis de ambiente (só .env.example vai para o repositório)
+!.env.example
+
+# Supabase local
+supabase/.temp/
+supabase/.branches/
+
+# Testes
+playwright-report/
+test-results/

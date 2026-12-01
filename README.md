@@ -38,6 +38,35 @@ Todo o contexto de projeto, decisões e regras de trabalho estão em:
 
 Projeto feito em dupla por **Davi** e **Rodrigo**, cada um com sua conta Claude e seu computador. O repositório no GitHub é a fonte única da verdade — veja o fluxo de trabalho em `CLAUDE.md`.
 
+## Como rodar localmente
+
+Pré-requisitos (Etapa 0 do plano): Docker Desktop rodando, Node 22 ou mais (usamos o 24) e a CLI do Supabase.
+
+1. Suba o banco local (Supabase com Docker):
+
+   ```bash
+   supabase start
+   ```
+
+2. Copie as variáveis de ambiente e preencha com os valores que o `supabase status` mostra (URL da API em `API_URL` e a chave pública em `PUBLISHABLE_KEY`, ou `ANON_KEY` nas versões antigas da CLI; vão em `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`):
+
+   ```bash
+   cp app/.env.example app/.env.local
+   supabase status
+   ```
+
+3. Instale e rode o app:
+
+   ```bash
+   cd app
+   npm install
+   npm run dev
+   ```
+
+4. Abra http://localhost:5173.
+
+Verificações: `npm run lint`, `npm run typecheck`, `npm test` e `npm run build` (dentro de `app/`).
+
 ## Status
 
 Modelo de banco, stack e telas definidos. A implementação segue o [`docs/plano-implementacao.md`](./docs/plano-implementacao.md), em etapas.
