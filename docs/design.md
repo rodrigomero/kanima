@@ -81,6 +81,16 @@ Redesenhada no Design com os componentes do sistema, em três variações (A sem
 - **Responsivo:** menu de 210px à esquerda; abaixo de 1100px o menu vira faixa e as colunas empilham.
 - **Pendente:** versão "Só a semana" do alternador, versão de celular e escolha dos ícones.
 
+## Tela: Ficha do aluno (variação B, com abas)
+
+Redesenhada no Design com duas variações (A página única, B com abas). **A B é a adotada.**
+
+- **Cabeçalho:** link "Voltar para Alunos", cor do aluno, nome, selo `Badge` "Ativa", escola, série, idade e "aluno desde". Ações: Editar dados, Desativar aluno e o botão primário "Registrar pagamento".
+- **Faixa de resumo (4 cartões):** `SaldoBox`; próxima aula; resumo do mês (aulas, pagamentos, valor recebido e diferença para o nominal); responsável pagador (celular, forma de pagamento e dia de vencimento). O resumo do mês é calculado a partir dos lançamentos, sem campo novo no banco.
+- **Abas:** Extrato de créditos (aberta por padrão), Horários fixos, Dados do aluno e Responsável. A aba ativa usa `accent` com sublinhado de 3px.
+- **Extrato:** filtros por tipo (Tudo, Aulas, Pagamentos, Estornos e ajustes), botão "Ajuste manual", tabela com data, tipo (`Badge`), descrição, créditos, valor pago e saldo após cada lançamento, botão "Estornar" por linha e "Ver lançamentos anteriores". Créditos positivos em `accent`, negativos em `ink`, sempre com sinal. Aviso fixo: lançamentos nunca são editados nem apagados.
+- **Pendente:** conteúdo das outras três abas, versão de celular e ícones.
+
 ## Ajustes em relação ao protótipo (por contraste, WCAG)
 
 - `ink-muted` de `#6b7280` para `#626977` (4,4:1 para 5,1:1 sobre `bg`).

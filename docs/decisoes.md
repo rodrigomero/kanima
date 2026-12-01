@@ -140,3 +140,8 @@ Registro das decisões de modelagem do Kanima, com o motivo de cada uma. Novas d
 **Data:** 2026-12-01 · **Autor:** Rodrigo
 **Decisão:** a tela Agenda adota a variação **C**: a semana em chips no topo, servindo de seletor do dia, e o dia selecionado em linha do tempo logo abaixo, com resumo do dia e ações necessárias na coluna da direita. A faixa de pendência do topo sai da Agenda. O detalhe está em `docs/design.md`. As variações A (semana e lista do dia) e B (só dia em linha do tempo) foram descartadas.
 **Motivo:** a A dá a visão da semana mas deixa a resolução de pendências para outra aba; a B resolve o dia mas perde a semana. A C reúne as duas e deixa o professor ver a semana, trabalhar o dia e resolver pendências numa tela só.
+
+### Ficha do aluno: variação B (com abas)
+**Data:** 2026-12-01 · **Autor:** Rodrigo
+**Decisão:** a ficha do aluno adota a variação **B**: faixa de resumo no topo (saldo, próxima aula, resumo do mês e responsável pagador) e abas Extrato de créditos, Horários fixos, Dados do aluno e Responsável, com o extrato aberto por padrão e filtros por tipo. O detalhe está em `docs/design.md`. A variação A (página única) foi descartada.
+**Motivo:** o extrato cresce com o tempo e precisa de largura; as abas o deixam respirar, e a faixa de resumo já responde às perguntas de sempre (quanto deve, quando é a próxima aula, como o responsável paga), deixando os dados menos usados a um clique.
