@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Recuperar senha</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/kanima/tokens.css">
+<link rel="stylesheet" href="ds/kanima/components/bundle.css">
+<script src="ds/kanima/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.links{display:flex;justify-content:flex-start;gap:12px;margin-top:16px;font-size:14px}
+.links a{color:var(--accent-ink);font-weight:600}
+</style>
+</helmet>
+<div style="min-height:900px;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:15px;line-height:22px">
+  <main style="width:min(440px,100%);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-3xl);box-shadow:var(--shadow-card);padding:32px;box-sizing:border-box">
+    <div style="font-size:26px;line-height:30px;font-weight:700;color:var(--accent-ink);margin-bottom:6px">Kanima</div>
+    <h1 style="margin:0;font-size:22px;line-height:28px;font-weight:700">Recuperar senha</h1>
+    <div style="font-size:14px;line-height:20px;color:var(--ink-muted);margin-top:2px">Informe o e-mail da sua conta. Enviamos um link para criar uma nova senha.</div>
+
+    <x-import component-from-global-scope="Kanima.Field" label="E-mail" type="email" default-value="davi@email.com"></x-import>
+
+    <div style="margin-top:16px">
+      <x-import component-from-global-scope="Kanima.Notice" tone="info">Se existir uma conta com esse e-mail, enviamos o link agora. Confira a caixa de entrada e o spam.</x-import>
+    </div>
+
+    <div style="margin-top:20px">
+      <x-import component-from-global-scope="Kanima.Button" variant="primary" block="{{ yes }}">Enviar link</x-import>
+    </div>
+
+    <div class="links">
+      <a href="Login.dc.html">Voltar para entrar</a>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return { yes: true };
+}
+}
+</script>
+</body>
+</html>

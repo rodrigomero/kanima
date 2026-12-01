@@ -150,3 +150,16 @@ Registro das decisões de modelagem do Kanima, com o motivo de cada uma. Novas d
 **Data:** 2026-12-01 · **Autor:** Rodrigo
 **Decisão:** a interface troca a paleta verde por uma baseada em quatro cores escolhidas pelo Rodrigo (lavanda `#F3E5F5`, pêssego `#FFE0B2`, ciano `#80DEEA` e rosa `#FFEEFF`), com fundo creme `#FFF7EE` (escolhido entre três opções por ser menos rosado). O roxo da marca fica claro no botão (`accent` `#AB47BC`, texto branco) e escuro no que se lê (`accent-ink` `#7B1FA2`: links, item ativo do menu, avisos e foco). O estado bom (realizada, pagamento, saldo em dia) passa a usar o teal `ok` `#00616B`. Os valores completos estão em `docs/design.md`, que também lista as 12 telas do MVP redesenhadas nessa paleta.
 **Motivo:** o Rodrigo quis um visual mais leve e próximo da paleta escolhida. Pastel não tem contraste para texto, então a marca foi dividida em um tom claro para preenchimento e um escuro para leitura; o `#AB47BC` é o roxo mais claro que ainda mantém o texto branco legível (4,8:1). O estado bom saiu da cor da marca para o roxo ficar só em ação e navegação.
+
+### Plano de implementação e decisões técnicas da fase de código
+**Data:** 2026-12-01 · **Autor:** Rodrigo
+**Decisão:** a implementação segue `docs/plano-implementacao.md`, em 16 etapas: o Sonnet implementa uma etapa por vez em PR próprio e o Opus revisa antes do merge. Decisões tomadas para o código:
+- Banco de desenvolvimento: **Supabase local com Docker**; a nuvem só na publicação.
+- Formulário "Registrar aula": só resumo do conteúdo e créditos (os campos "Jogo ou atividade" e "Observação" do desenho saem).
+- Aviso de aniversário dispensado: guardado no navegador, sem tabela nova.
+- Escopo: as 12 telas do MVP mais uma lista de Pagamentos e o relatório de diferença (regras 10 e 11).
+- Toda escrita em aula, lançamento e horário passa por funções SQL; chaves compostas `(id, professor_id)` impedem referenciar dados de outro professor.
+- Estorno pela ficha só em pagamento e ajuste; lançamento de aula se corrige mudando o status da aula. Relatório de diferença ignora pagamentos estornados.
+- Fuso único `America/Sao_Paulo`; padrões do aluno: `cobrar_falta` falso, `limite_alerta` 1, `data_vinculo` hoje.
+- Detalhes (comprovantes, cor do aluno, botão "Parabenizar", dias da agenda, limite de tentativas de login) na seção 3 do plano.
+**Motivo:** o Rodrigo usa o Opus para planejar e revisar e o Sonnet para implementar; um plano detalhado, com contrato do banco e critérios de aceite por etapa, evita que o Sonnet invente regra ou altere o modelo. As quatro primeiras decisões foram escolhidas pelo Rodrigo; as demais preenchem lacunas entre as telas e o banco sem mudar o modelo.

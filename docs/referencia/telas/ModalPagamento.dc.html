@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Registrar pagamento</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/kanima/tokens.css">
+<link rel="stylesheet" href="ds/kanima/components/bundle.css">
+<script src="ds/kanima/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+</style>
+</helmet>
+<div style="min-height:900px;box-sizing:border-box;background:var(--bg);font-family:var(--font-sans);color:var(--ink);font-size:15px;line-height:22px">
+  <div style="min-height:900px;box-sizing:border-box;background:var(--scrim);display:flex;align-items:center;justify-content:center;padding:24px">
+    <x-import component-from-global-scope="Kanima.Modal" inline="{{ yes }}" title="Registrar pagamento · Ana" subtitle="Responsável: Marina Souza · aula a R$ 100,00">
+      <div class="par">
+        <x-import component-from-global-scope="Kanima.Field" label="Valor pago (R$)" default-value="280"></x-import>
+        <x-import component-from-global-scope="Kanima.Field" label="Quantos créditos vale?" default-value="3" hint="O sistema sugere, mas você decide."></x-import>
+      </div>
+      <div class="par">
+        <x-import component-from-global-scope="Kanima.Field" label="Data" default-value="01/12/2026"></x-import>
+        <x-import component-from-global-scope="Kanima.Field" label="Comprovante Pix" type="file"></x-import>
+      </div>
+      <x-import component-from-global-scope="Kanima.Field" label="Descrição" default-value="Pix de dezembro"></x-import>
+      <div style="margin-top:16px">
+        <x-import component-from-global-scope="Kanima.Notice" tone="info">Esperado pelo valor nominal: R$ 300,00 (3 × R$ 100,00). Diferença: −R$ 20,00 (desconto concedido). O saldo de Ana passa de 3 para 6.</x-import>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:20px">
+        <x-import component-from-global-scope="Kanima.Button">Voltar</x-import>
+        <x-import component-from-global-scope="Kanima.Button" variant="primary">Salvar pagamento</x-import>
+      </div>
+    </x-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return { yes: true };
+}
+}
+</script>
+</body>
+</html>
