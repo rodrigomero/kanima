@@ -91,10 +91,11 @@ Lista completa com o motivo de cada uma em [`docs/decisoes.md`](./docs/decisoes.
 - Família de ícones (hoje só texto; recomendação: ícones de linha, como Lucide).
 - Formato e conteúdo dos relatórios além do relatório de diferença.
 - Bot de WhatsApp (plano futuro): API oficial da Meta ou não oficial.
-- Início do código real do app (Vite + React + TypeScript + Supabase).
 
 ## 📚 Documentação detalhada
 
+- [`docs/plano-implementacao.md`](./docs/plano-implementacao.md) — **plano da fase de código**, em 16 etapas: o Sonnet implementa uma etapa por vez e o Opus revisa cada PR. Comece por ele antes de escrever código.
+- [`docs/referencia/`](./docs/referencia/) — cópias fiéis do sistema de design e das 12 telas, para quem implementa.
 - [`prototipo/index.html`](./prototipo/index.html) — protótipo clicável das telas (abrir no navegador; dados fictícios, nada é salvo; conta de teste `davi` / `demo1234`).
 
 - [`docs/design.md`](./docs/design.md) — sistema de design: cores, tipografia, espaços, componentes e regras visuais.

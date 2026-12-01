@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Horários fixos</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/kanima/tokens.css">
+<link rel="stylesheet" href="ds/kanima/components/bundle.css">
+<script src="ds/kanima/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.kn-table td.n,.kn-table th.n{text-align:right}
+.dia{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-xl);padding:8px;min-height:170px;box-sizing:border-box;min-width:0}
+.dia .h{padding:2px 4px 8px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-muted)}
+.barra{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:1000px;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:15px;line-height:22px">
+
+  <aside style="flex:0 0 210px;box-sizing:border-box;background:var(--surface);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;min-height:1000px">
+    <div style="font-size:20px;line-height:26px;font-weight:700;color:var(--accent-ink);margin:0 8px 22px">Kanima</div>
+    <nav aria-label="Principal">
+      <x-import component-from-global-scope="Kanima.NavItem">Agenda</x-import>
+      <x-import component-from-global-scope="Kanima.NavItem" badge="5">Notificações</x-import>
+      <x-import component-from-global-scope="Kanima.NavItem">Alunos</x-import>
+      <x-import component-from-global-scope="Kanima.NavItem">Pagamentos</x-import>
+      <x-import component-from-global-scope="Kanima.NavItem" active="{{ yes }}">Horários fixos</x-import>
+    </nav>
+    <div style="margin-top:auto;padding:14px 8px 0;border-top:1px solid var(--line);font-size:13px;line-height:18px">
+      <div style="font-weight:600">Davi</div>
+      <div style="color:var(--ink-muted)">@davi</div>
+      <a href="#perfil" style="display:block;color:var(--accent-ink);margin-top:6px">Meu perfil</a>
+      <a href="#sair" style="display:block;color:var(--danger);margin-top:2px">Sair</a>
+    </div>
+  </aside>
+
+  <main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:24px 28px">
+
+    <header style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px">
+      <h1 style="margin:0;font-size:22px;line-height:28px;font-weight:700">Horários fixos</h1>
+      <span style="flex:1"></span>
+      <x-import component-from-global-scope="Kanima.Button" variant="primary">Novo horário</x-import>
+    </header>
+    <div style="font-size:14px;line-height:20px;color:var(--ink-muted);margin-bottom:16px">A <b>semana-modelo</b> de cada aluno. A agenda gera as aulas das próximas 4 semanas a partir daqui.</div>
+
+    <div class="barra">
+      <div style="width:240px"><x-import component-from-global-scope="Kanima.Field" label="Aluno" as="select" options="{{ alunos }}"></x-import></div>
+      <div style="padding-top:20px"><x-import component-from-global-scope="Kanima.Check">Mostrar encerrados</x-import></div>
+    </div>
+
+    <section aria-label="Semana-modelo" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:20px">
+      <div class="dia"><div class="h">Seg</div>
+        <x-import component-from-global-scope="Kanima.AulaChip" time="14:00–15:00" name="Lia" detail="1 cr." color="{{ c4 }}"></x-import></div>
+      <div class="dia"><div class="h">Ter</div>
+        <x-import component-from-global-scope="Kanima.AulaChip" time="15:00–16:00" name="Ana" detail="1 cr." color="{{ c1 }}"></x-import>
+        <x-import component-from-global-scope="Kanima.AulaChip" time="16:00–17:00" name="Bruno" detail="1 cr." color="{{ c2 }}"></x-import></div>
+      <div class="dia"><div class="h">Qua</div>
+        <x-import component-from-global-scope="Kanima.AulaChip" time="16:00–16:30" name="Pedro" detail="0,5 cr." color="{{ c3 }}"></x-import></div>
+      <div class="dia"><div class="h">Qui</div>
+        <x-import component-from-global-scope="Kanima.AulaChip" time="15:00–16:00" name="Ana" detail="1 cr." color="{{ c1 }}"></x-import>
+        <x-import component-from-global-scope="Kanima.AulaChip" time="17:00–18:00" name="Clara" detail="1 cr." color="{{ c5 }}"></x-import></div>
+      <div class="dia"><div class="h">Sex</div>
+        <x-import component-from-global-scope="Kanima.AulaChip" time="14:00–15:00" name="Lia" detail="1 cr." color="{{ c4 }}"></x-import></div>
+      <div class="dia"><div class="h">Sáb</div><div style="font-size:13px;color:var(--ink-muted);padding:4px">Sem horários</div></div>
+    </section>
+
+    <div style="overflow-x:auto">
+    <table class="kn-table">
+      <thead><tr><th>Aluno</th><th>Dia</th><th>Horário</th><th>Duração</th><th class="n">Créditos</th><th>Vigência</th><th class="n">Aulas futuras</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><span class="dot" style="background:var(--aluno-4)"></span><b>Lia</b></td><td>Seg</td><td>14:00</td><td>60 min</td><td class="n">1</td><td>desde 01/01/2025</td><td class="n">4</td><td class="n"><x-import component-from-global-scope="Kanima.Button" size="sm">Editar</x-import> <x-import component-from-global-scope="Kanima.Button" size="sm" variant="danger">Encerrar</x-import></td></tr>
+        <tr><td><span class="dot" style="background:var(--aluno-1)"></span><b>Ana</b></td><td>Ter</td><td>15:00</td><td>60 min</td><td class="n">1</td><td>desde 01/01/2025</td><td class="n">5</td><td class="n"><x-import component-from-global-scope="Kanima.Button" size="sm">Editar</x-import> <x-import component-from-global-scope="Kanima.Button" size="sm" variant="danger">Encerrar</x-import></td></tr>
+        <tr><td><span class="dot" style="background:var(--aluno-2)"></span><b>Bruno</b></td><td>Ter</td><td>16:00</td><td>60 min</td><td class="n">1</td><td>desde 01/01/2025</td><td class="n">5</td><td class="n"><x-import component-from-global-scope="Kanima.Button" size="sm">Editar</x-import> <x-import component-from-global-scope="Kanima.Button" size="sm" variant="danger">Encerrar</x-import></td></tr>
+        <tr><td><span class="dot" style="background:var(--aluno-3)"></span><b>Pedro</b></td><td>Qua</td><td>16:00</td><td>30 min</td><td class="n">0,5</td><td>desde 01/01/2025</td><td class="n">4</td><td class="n"><x-import component-from-global-scope="Kanima.Button" size="sm">Editar</x-import> <x-import component-from-global-scope="Kanima.Button" size="sm" variant="danger">Encerrar</x-import></td></tr>
+        <tr><td><span class="dot" style="background:var(--aluno-1)"></span><b>Ana</b></td><td>Qui</td><td>15:00</td><td>60 min</td><td class="n">1</td><td>desde 01/01/2025</td><td class="n">4</td><td class="n"><x-import component-from-global-scope="Kanima.Button" size="sm">Editar</x-import> <x-import component-from-global-scope="Kanima.Button" size="sm" variant="danger">Encerrar</x-import></td></tr>
+        <tr><td><span class="dot" style="background:var(--aluno-5)"></span><b>Clara</b></td><td>Qui</td><td>17:00</td><td>60 min</td><td class="n">1</td><td>desde 01/01/2025</td><td class="n">4</td><td class="n"><x-import component-from-global-scope="Kanima.Button" size="sm">Editar</x-import> <x-import component-from-global-scope="Kanima.Button" size="sm" variant="danger">Encerrar</x-import></td></tr>
+        <tr><td><span class="dot" style="background:var(--aluno-4)"></span><b>Lia</b></td><td>Sex</td><td>14:00</td><td>60 min</td><td class="n">1</td><td>desde 01/01/2025</td><td class="n">4</td><td class="n"><x-import component-from-global-scope="Kanima.Button" size="sm">Editar</x-import> <x-import component-from-global-scope="Kanima.Button" size="sm" variant="danger">Encerrar</x-import></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+return { yes: true, c1: 1, c2: 2, c3: 3, c4: 4, c5: 5, alunos: ['Todos os alunos', 'Ana', 'Bruno', 'Clara', 'Lia', 'Pedro'] };
+}
+}
+</script>
+</body>
+</html>

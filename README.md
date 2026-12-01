@@ -40,4 +40,4 @@ Projeto feito em dupla por **Davi** e **Rodrigo**, cada um com sua conta Claude 
 
 ## Status
 
-Projeto em fase de modelagem. O modelo de banco de dados está fechado; a stack (framework, hospedagem, serviço de login) ainda está em aberto.
+Modelo de banco, stack e telas definidos. A implementação segue o [`docs/plano-implementacao.md`](./docs/plano-implementacao.md), em etapas.
