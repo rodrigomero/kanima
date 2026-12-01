@@ -33,3 +33,27 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  banco:
+    runs-on: ubuntu-latest
+    steps:
+      # Mesmo clone manual do job "app" (repositório SHA-256).
+      - name: Clonar o repositório (SHA-256)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          git clone --depth=1 --branch "$BRANCH" \
+            "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" tmp-clone
+          shopt -s dotglob
+          mv tmp-clone/* . && rmdir tmp-clone
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Subir o banco local
+        run: supabase db start
+      - name: Aplicar migrations e seed do zero
+        run: supabase db reset
+      - name: Testes pgTAP
+        run: supabase test db
