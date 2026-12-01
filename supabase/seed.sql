@@ -40,3 +40,8 @@ $$;
 
 grant usage on schema tests to anon, authenticated;
 grant execute on all functions in schema tests to anon, authenticated;
+
+-- "Hoje" em São Paulo, chamável pelos testes mesmo logados como authenticated (private.hoje() não é).
+create or replace function tests.hoje() returns date
+language sql stable as $$ select (now() at time zone 'America/Sao_Paulo')::date $$;
+grant execute on function tests.hoje() to anon, authenticated;
