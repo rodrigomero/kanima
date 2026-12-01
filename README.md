@@ -67,6 +67,30 @@ Pré-requisitos (Etapa 0 do plano): Docker Desktop rodando, Node 22 ou mais (usa
 
 Verificações: `npm run lint`, `npm run typecheck`, `npm test` e `npm run build` (dentro de `app/`).
 
+### Login por usuário e dados de demonstração
+
+As Edge Functions `login` e `reenviar-confirmacao` ficam em `supabase/functions/`. Para rodá-las localmente (em um terminal separado, deixe aberto):
+
+```bash
+supabase functions serve
+```
+
+Dados de demonstração (usuário `davi`, senha `demo1234`, cinco alunos com histórico; só funciona no Supabase local). Em `app/`, exporte as chaves a partir do `supabase status -o env` e rode o seed (para recomeçar do zero, rode antes `supabase db reset`):
+
+```bash
+cd app
+export SUPABASE_URL=$(supabase status -o env | grep '^API_URL=' | cut -d'"' -f2)
+export SUPABASE_ANON_KEY=$(supabase status -o env | grep '^ANON_KEY=' | cut -d'"' -f2)
+export SUPABASE_SERVICE_ROLE_KEY=$(supabase status -o env | grep '^SERVICE_ROLE_KEY=' | cut -d'"' -f2)
+npm run seed:demo
+```
+
+O seed imprime os cinco saldos e falha se algum não bater. A chave de serviço só é usada por esse script e pelas Edge Functions, nunca pelo front.
+
+Teste de integração do login (precisa do banco, das funções servidas e do seed, com as variáveis acima exportadas): `npm run test:integracao`.
+
+E-mails de teste (confirmação de cadastro, recuperação de senha) não saem de verdade: o Supabase local tem uma caixa de entrada de teste, o Mailpit, no endereço `MAILPIT_URL` do `supabase status` (normalmente http://127.0.0.1:54324).
+
 ## Status
 
 Modelo de banco, stack e telas definidos. A implementação segue o [`docs/plano-implementacao.md`](./docs/plano-implementacao.md), em etapas.
