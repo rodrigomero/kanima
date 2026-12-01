@@ -47,12 +47,12 @@ Cada dev tem seu próprio Claude, e **o único contexto que os dois enxergam é 
 
 **Modelo fechado.** Detalhe completo em [`docs/banco.md`](./docs/banco.md).
 
-- 5 tabelas: **Professor, Responsável, Aluno, Aula, Lançamento**. Banco: **PostgreSQL**.
+- 6 tabelas: **Professor, Responsável, Aluno, Horário, Aula, Lançamento**. Banco: **PostgreSQL**.
 - Toda tabela de dados tem `professor_id`; isolamento reforçado por **Row Level Security**.
 - **IDs em UUID.** Dinheiro em `numeric(10,2)`, créditos em `numeric(6,2)`. **Nunca `float`.**
 - O **saldo de créditos de um aluno não é um campo** — é a soma dos lançamentos dele (tabela Lançamento funciona como livro-razão).
 - **Lançamento nunca é editado nem apagado.** Correções geram novos lançamentos (estorno ou ajuste).
-- Login por e-mail/senha com hash — ou serviço pronto (ver "Em aberto").
+- Login por **nome de usuário ou e-mail** + senha, via Supabase Auth (Edge Function converte usuário em e-mail). Usuário: só letras e números.
 
 ## ⚖️ Regras de negócio (resumo)
 
@@ -79,15 +79,14 @@ Lista completa com o motivo de cada uma em [`docs/decisoes.md`](./docs/decisoes.
 - Edição nunca apaga: sempre gera estorno ou novo lançamento.
 - Um único responsável pagador por aluno (FK simples, sem tabela de vínculo).
 - UUID + Row Level Security no PostgreSQL.
+- Aulas recorrentes: tabela **Horário** (regra semanal por aluno) gera aulas `agendada` nas próximas 4 semanas; aulas da série são canceladas, nunca apagadas.
+- **Stack:** Supabase (Postgres + Auth + Storage + Edge Functions) + Vite + React + TypeScript. Login via Supabase Auth, comprovantes no Supabase Storage, regras críticas em funções SQL. Front hospedado na Cloudflare Pages (gratuito, a revisar antes do lançamento); Supabase na região São Paulo.
+- **Planos futuros (não decididos):** bot de WhatsApp para comprovantes e dados dos alunos; acesso de responsáveis é só uma ideia distante, fora da premissa atual (continuam sem login). Detalhe em [`docs/decisoes.md`](./docs/decisoes.md).
 
 ## ❓ Em aberto — não decidir sem o usuário
 
-- **Stack:** framework do front e do back, hospedagem.
-- **Serviço de login:** próprio (hash) ou pronto (Supabase Auth, Firebase Auth, Auth0).
-- Onde guardar os arquivos de comprovante Pix.
 - Telas e fluxos da interface.
 - Formato e conteúdo dos relatórios além do relatório de diferença.
-- Agenda/horários: como o professor organiza a rotina (citado no escopo, ainda sem modelagem).
 
 ## 📚 Documentação detalhada
 

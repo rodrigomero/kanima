@@ -4,22 +4,22 @@
 
 ## Visão geral
 
-- 5 tabelas: **Professor, Responsável, Aluno, Aula, Lançamento**.
+- 6 tabelas: **Professor, Responsável, Aluno, Horário, Aula, Lançamento**. (Horário foi acrescentado em 2026-12-01, com confirmação do usuário.)
 - Banco: **PostgreSQL**.
 - **Isolamento por professor:** toda tabela de dados tem `professor_id`. Toda consulta filtra por ele, e um professor nunca vê dado de outro.
 - **Row Level Security (RLS)** em todas as tabelas, com a regra `professor_id = professor logado`, para o isolamento valer mesmo se o código esquecer o filtro.
 - **IDs em UUID**, para não expor contagens nem permitir adivinhar ids de outro professor.
 - **Tipos numéricos:** dinheiro em `numeric(10,2)` (reais) e créditos em `numeric(6,2)`. **Nunca `float`**, para não perder centavos nem acumular erro no saldo.
-- **Login:** e-mail e senha. A senha nunca é salva em texto, só o hash. Alternativa em aberto: usar um serviço pronto (Supabase Auth, Firebase Auth ou Auth0), e nesse caso `senha_hash` sai da tabela.
+- **Login:** o professor entra com **nome de usuário ou e-mail** + senha. Por baixo, o **Supabase Auth** só entende e-mail + senha: uma função no servidor (Edge Function) acha o e-mail do usuário e conclui o login, com erro sempre genérico ("usuário ou senha incorretos"). A senha e o hash ficam no Supabase (`auth.users`), nunca nas nossas tabelas. O e-mail é obrigatório para recuperar a senha.
 
 ## 👩‍🏫 Professor (usuário que faz login)
 
 | Campo | Tipo | Regra |
 |---|---|---|
-| id | uuid | Chave primária |
+| id | uuid | Chave primária. É o mesmo id do usuário no Supabase Auth (`auth.users.id`) |
 | nome | text | Obrigatório |
-| email | text | Obrigatório e único, usado no login |
-| senha_hash | text | Hash da senha, nunca a senha. Some se o login for de serviço pronto |
+| usuario | text | Obrigatório e único, escolhido pelo professor. Só letras (sem acento) e números, de 3 a 30 caracteres. Guardado em minúsculas; maiúsculas e minúsculas contam como o mesmo usuário |
+| email | text | Obrigatório e único. Cópia do e-mail do Supabase Auth, usado no login |
 | celular | text | Opcional |
 | endereco | text | Opcional |
 | criado_em | timestamptz | Automático |
@@ -57,6 +57,25 @@
 
 > ⚠️ O **saldo de créditos NÃO é um campo**. É calculado pela soma dos lançamentos do aluno.
 
+## 🗓️ Horário (horário fixo semanal de um aluno)
+
+É a **regra** de recorrência ("toda terça às 15h"). As aulas reais são geradas a partir dela na tabela Aula.
+
+| Campo | Tipo | Regra |
+|---|---|---|
+| id | uuid | Chave primária |
+| professor_id | uuid → Professor | Obrigatório |
+| aluno_id | uuid → Aluno | Obrigatório |
+| dia_semana | smallint | 0 a 6 (domingo a sábado) |
+| hora_inicio | time | Ex.: 15:00 |
+| duracao_min | smallint | Ex.: 60 |
+| creditos | numeric(6,2) | Padrão 1 (ex.: 0,5 para 30 min). Copiado para cada aula gerada |
+| vigente_de | date | Início da vigência |
+| vigente_ate | date | Opcional. Preencher para encerrar o horário sem apagar o histórico |
+| criado_em | timestamptz | Automático |
+
+> Um aluno pode ter vários horários (ex.: terça e quinta).
+
 ## 📚 Aula
 
 | Campo | Tipo | Regra |
@@ -68,12 +87,16 @@
 | duracao_min | integer | Opcional |
 | disciplina | text | Matéria, ex.: Inglês, Matemática |
 | conteudo | text | Resumo do que foi dado. O vocabulário em inglês entra aqui |
-| status | enum | `realizada`, `cancelada`, `falta_aluno`, `remarcada` |
+| status | enum | `agendada` (futura, ainda não dada), `realizada`, `cancelada`, `falta_aluno`, `remarcada` |
 | creditos | numeric(6,2) | Quanto a aula consome. Padrão 1, aceita 0,5 |
 | cobrar_falta | boolean | Opcional. Vazio = usa o padrão do aluno |
 | remarcada_para_id | uuid → Aula | Liga a aula remarcada à nova |
+| horario_id | uuid → Horário | Opcional. Preenchido só em aula gerada de um horário fixo |
+| ocorrencia_em | timestamptz | Opcional. Horário **original** da série para essa aula. **Nunca muda na edição** (o `data_hora` pode mudar) |
 | criado_em | timestamptz | Automático |
 | atualizado_em | timestamptz | Quando a aula foi editada |
+
+> 🔑 **Restrição única em (`horario_id`, `ocorrencia_em`)**, para nunca gerar duas vezes a mesma aula da série, mesmo se ela for movida. Aula criada à mão tem esses dois campos vazios, então não sofre restrição e não impede outra aula no mesmo horário.
 
 ## 💰 Lançamento (livro-razão de créditos)
 
@@ -97,9 +120,10 @@
 
 ## 🔗 Relações
 
-- Professor 1 → N Responsável, Aluno, Aula e Lançamento.
+- Professor 1 → N Responsável, Aluno, Horário, Aula e Lançamento.
 - Responsável 1 → N Aluno (irmãos compartilham o responsável).
-- Aluno 1 → N Aula e 1 → N Lançamento.
+- Aluno 1 → N Horário, 1 → N Aula e 1 → N Lançamento.
+- Horário 1 → N Aula, pelo `horario_id`.
 - Aula 1 → N Lançamento (o desconto e seus estornos).
 - Lançamento 1 → 1 Lançamento, pelo `estorno_de_id`.
 - Aula 1 → 1 Aula, pelo `remarcada_para_id`.
@@ -123,6 +147,10 @@
 
     Ex.: Pix de R$280 por 3 créditos com aula a R$100 → diferença de −R$20 (desconto concedido). R$320 por 3 créditos → +R$20.
 11. **Receitas:** o sistema deve conseguir mostrar a receita real (dinheiro recebido) por mês e por aluno, separada da receita "esperada" pelo valor nominal.
+
+12. **Aulas recorrentes:** uma função SQL `gerar_aulas_agendadas(ate date)` cria, a partir dos horários vigentes, as aulas com status `agendada` das próximas **4 semanas**. É segura para chamar várias vezes (a restrição única impede duplicatas) e é chamada ao abrir a agenda, sem rotina agendada no servidor. Aula `agendada` **não gera lançamento**; só vira −créditos ao ser marcada como `realizada`.
+13. **Edição de uma ocorrência:** cada aula gerada é uma linha independente. Mover, cancelar ou editar uma não afeta a regra nem as outras semanas. **Aulas da série não são apagadas**: usa-se `cancelada` (se fosse apagada, a geração a recriaria).
+14. **Alterar um horário fixo:** só afeta as aulas `agendada` **futuras** dele (que são regeradas). Aulas já realizadas, canceladas ou com falta ficam intactas.
 
 ### Exemplo de extrato de um aluno (aula a R$100)
 
