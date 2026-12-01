@@ -130,3 +130,8 @@ Registro das decisões de modelagem do Kanima, com o motivo de cada uma. Novas d
 **Data:** 2026-12-01 · **Autor:** Rodrigo
 **Decisão:** protótipo clicável em `prototipo/index.html` (HTML único, sem código do app final). Tela inicial: **Agenda** (semana + lista do dia). **Computador primeiro**. A aba **Notificações** reúne as ações necessárias (aulas sem registro, saldos para cobrar e aniversários). Cadastro exige **confirmação de e-mail**; senha com no mínimo 8 caracteres; erro de login sempre genérico, com limite após 5 tentativas; recuperação de senha sem revelar quem tem conta. Conta nova começa vazia, com guia de boas-vindas de 4 passos. Existe tela de perfil (dados da conta e troca de senha; troca de e-mail exige confirmação do novo).
 **Motivo:** validar o fluxo com os dois devs antes de escrever o app; a agenda é o que o professor mais usa no dia a dia, e concentrar o que está pendente numa aba única evita esquecimentos.
+
+### Sistema de design do Kanima
+**Data:** 2026-12-01 · **Autor:** Rodrigo
+**Decisão:** o visual do app segue o sistema de design descrito em `docs/design.md` (tokens de cor, texto, espaços e raios, componentes e regras de uso), extraído do protótipo e com valores ajustados por contraste. Só tema claro por enquanto; ícones de linha (família a escolher) no lugar dos emojis do protótipo; sem sombras, exceto login e modal.
+**Motivo:** manter as telas coerentes entre Davi e Rodrigo sem rediscutir cor tela por tela, garantir contraste legível (WCAG) e ter uma base pronta para virar componentes do app em React.

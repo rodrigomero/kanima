@@ -95,6 +95,7 @@ Lista completa com o motivo de cada uma em [`docs/decisoes.md`](./docs/decisoes.
 
 - [`prototipo/index.html`](./prototipo/index.html) — protótipo clicável das telas (abrir no navegador; dados fictícios, nada é salvo; conta de teste `davi` / `demo1234`).
 
+- [`docs/design.md`](./docs/design.md) — sistema de design: cores, tipografia, espaços, componentes e regras visuais.
 - [`docs/banco.md`](./docs/banco.md) — modelo completo do banco, campos, relações, regras de negócio, exemplo de extrato e dados de teste.
 - [`docs/decisoes.md`](./docs/decisoes.md) — registro de decisões (ADR simplificado), uma entrada por decisão, com o motivo.
 - [`docs/glossario.md`](./docs/glossario.md) — termos do domínio (crédito, saldo, lançamento, estorno, valor nominal, responsável pagador etc.).
