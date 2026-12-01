@@ -45,3 +45,5 @@ Termos do domínio do Kanima. Veja o modelo completo em [`banco.md`](./banco.md)
 - **Notificações (ações necessárias)** — aba com o que o professor precisa resolver: aulas sem registro, saldos para cobrar e aniversários dos próximos 7 dias.
 
 - **Motivo** — campo de texto da aula que explica por que ela não aconteceu (falta, cancelamento ou remarcação), incluindo quem pediu.
+
+- **Sistema de design** — conjunto de cores, tipografia, espaços e componentes que padroniza o visual do app, descrito em `docs/design.md`. O `accent` é o roxo de preenchimento do botão e o `accent-ink` é o roxo escuro usado para texto, links e foco.
