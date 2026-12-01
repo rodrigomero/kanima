@@ -1,5 +1,5 @@
 begin;
-select plan(57);
+select plan(60);
 
 -- ===== Estrutura =====
 select has_table('public', t, 'tabela ' || t)
