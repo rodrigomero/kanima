@@ -70,6 +70,17 @@ Button, Field (e Check), Badge (e SaldoBadge), Notice, Card, Table, Modal, Toast
 - Lançamento: pagamento `ok`, aula `info`, estorno `warn`, ajuste `plum`.
 - Saldo: em dia `ok`, abaixo do limite `warn`, negativo `danger`.
 
+## Tela: Agenda (variação C, escolhida)
+
+Redesenhada no Design com os componentes do sistema, em três variações (A semana e lista do dia, B dia em linha do tempo, C mistura). **A C é a adotada.**
+
+- **Topo:** título, navegação de semana (Semana anterior, Próxima semana, Hoje), alternador "Semana e dia | Só a semana" e botão primário "Nova aula".
+- **Semana:** seis colunas (seg a sáb) com chips de aula (`AulaChip`). O dia de hoje tem número em `accent`; o dia selecionado tem contorno de 2px em `accent`. O cabeçalho de cada dia é um botão que troca o dia mostrado embaixo. Aula passada sem registro usa `pending` (⏳ e contorno tracejado).
+- **Dia selecionado:** linha do tempo por hora, com cartão grande por aula (barra lateral na cor do aluno, nome e horário, duração e créditos, `SaldoBadge`, `Badge` "Agendada" e os botões Realizada, Falta, Remarcar e Cancelar). Horário sem aula mostra "Livre".
+- **Coluna à direita:** cartão "Resumo do dia" (aulas, créditos previstos, registradas) e cartão "Ações necessárias" com `ActionRow` (sem registro, saldo baixo, aniversário). A faixa amarela de pendência no topo deixa de existir: o contador do menu e este cartão a substituem.
+- **Responsivo:** menu de 210px à esquerda; abaixo de 1100px o menu vira faixa e as colunas empilham.
+- **Pendente:** versão "Só a semana" do alternador, versão de celular e escolha dos ícones.
+
 ## Ajustes em relação ao protótipo (por contraste, WCAG)
 
 - `ink-muted` de `#6b7280` para `#626977` (4,4:1 para 5,1:1 sobre `bg`).

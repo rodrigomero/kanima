@@ -135,3 +135,8 @@ Registro das decisões de modelagem do Kanima, com o motivo de cada uma. Novas d
 **Data:** 2026-12-01 · **Autor:** Rodrigo
 **Decisão:** o visual do app segue o sistema de design descrito em `docs/design.md` (tokens de cor, texto, espaços e raios, componentes e regras de uso), extraído do protótipo e com valores ajustados por contraste. Só tema claro por enquanto; ícones de linha (família a escolher) no lugar dos emojis do protótipo; sem sombras, exceto login e modal.
 **Motivo:** manter as telas coerentes entre Davi e Rodrigo sem rediscutir cor tela por tela, garantir contraste legível (WCAG) e ter uma base pronta para virar componentes do app em React.
+
+### Agenda: variação C (semana no topo, dia embaixo)
+**Data:** 2026-12-01 · **Autor:** Rodrigo
+**Decisão:** a tela Agenda adota a variação **C**: a semana em chips no topo, servindo de seletor do dia, e o dia selecionado em linha do tempo logo abaixo, com resumo do dia e ações necessárias na coluna da direita. A faixa de pendência do topo sai da Agenda. O detalhe está em `docs/design.md`. As variações A (semana e lista do dia) e B (só dia em linha do tempo) foram descartadas.
+**Motivo:** a A dá a visão da semana mas deixa a resolução de pendências para outra aba; a B resolve o dia mas perde a semana. A C reúne as duas e deixa o professor ver a semana, trabalhar o dia e resolver pendências numa tela só.
