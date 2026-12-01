@@ -1,0 +1,50 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: var(--text-body);
+  color: var(--ink);
+  background: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+
+/* Modal: <dialog> nativo com o cartão .kn-modal dentro */
+.kn-dialog {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  max-width: 100vw;
+  max-height: 100vh;
+  overflow: visible;
+}
+
+.kn-dialog::backdrop {
+  background: var(--scrim);
+}
+
+.kn-dialog .kn-modal {
+  width: min(520px, calc(100vw - 40px));
+}
+
+/* Toasts globais */
+.kn-toasts {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-6);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: center;
+  z-index: 10;
+  pointer-events: none;
+}

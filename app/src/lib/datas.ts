@@ -1,0 +1,115 @@
+// Tudo no fuso America/Sao_Paulo. Datas "de calendário" (sem hora) são textos
+// "AAAA-MM-DD", como o banco devolve; instantes são Date ou texto ISO com fuso.
+
+export const FUSO = 'America/Sao_Paulo'
+
+const DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
+const MS_DIA = 86_400_000
+
+const partesSP = new Intl.DateTimeFormat('en-CA', {
+  timeZone: FUSO,
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+})
+
+function partes(instante: Date) {
+  const mapa: Record<string, string> = {}
+  for (const p of partesSP.formatToParts(instante)) mapa[p.type] = p.value
+  return {
+    ano: mapa.year ?? '',
+    mes: mapa.month ?? '',
+    dia: mapa.day ?? '',
+    hora: mapa.hour ?? '',
+    minuto: mapa.minute ?? '',
+  }
+}
+
+/** Data de hoje em São Paulo, "AAAA-MM-DD". */
+export function hojeSP(agora: Date = new Date()): string {
+  const p = partes(agora)
+  return `${p.ano}-${p.mes}-${p.dia}`
+}
+
+function paraUTC(data: string): Date {
+  const [a = 0, m = 1, d = 1] = data.slice(0, 10).split('-').map(Number)
+  return new Date(Date.UTC(a, m - 1, d))
+}
+
+function deUTC(d: Date): string {
+  return d.toISOString().slice(0, 10)
+}
+
+/** Soma (ou subtrai) dias de uma data de calendário. */
+export function adicionarDias(data: string, dias: number): string {
+  return deUTC(new Date(paraUTC(data).getTime() + dias * MS_DIA))
+}
+
+/** Segunda-feira da semana da data. */
+export function inicioDaSemana(data: string): string {
+  const diaSemana = paraUTC(data).getUTCDay() // 0 = domingo
+  return adicionarDias(data, -((diaSemana + 6) % 7))
+}
+
+/** Número de dias de `a` até `b` (positivo quando `b` é depois de `a`). */
+export function diasEntre(a: string, b: string): number {
+  return Math.round((paraUTC(b).getTime() - paraUTC(a).getTime()) / MS_DIA)
+}
+
+/** Data de calendário de um instante, no fuso de São Paulo. */
+function dataDe(entrada: string | Date): string {
+  if (entrada instanceof Date) return hojeSP(entrada)
+  // texto só com data não tem fuso para converter
+  if (/^\d{4}-\d{2}-\d{2}$/.test(entrada)) return entrada
+  return hojeSP(new Date(entrada))
+}
+
+/** "Ter, 01/12". */
+export function formatarDiaCurto(entrada: string | Date): string {
+  const data = dataDe(entrada)
+  const [, m = '', d = ''] = data.split('-')
+  return `${DIAS[paraUTC(data).getUTCDay()]}, ${d}/${m}`
+}
+
+/** "01/12/2026". */
+export function formatarData(entrada: string | Date): string {
+  const [a = '', m = '', d = ''] = dataDe(entrada).split('-')
+  return `${d}/${m}/${a}`
+}
+
+/** "14:30", no fuso de São Paulo. */
+export function formatarHora(instante: string | Date): string {
+  const p = partes(instante instanceof Date ? instante : new Date(instante))
+  return `${p.hora}:${p.minuto}`
+}
+
+/** "01/12/2026 às 14:30", no fuso de São Paulo. */
+export function formatarDataHora(instante: string | Date): string {
+  return `${formatarData(instante)} às ${formatarHora(instante)}`
+}
+
+function bissexto(ano: number): boolean {
+  return (ano % 4 === 0 && ano % 100 !== 0) || ano % 400 === 0
+}
+
+function aniversarioNoAno(mes: number, dia: number, ano: number): string {
+  const diaReal = mes === 2 && dia === 29 && !bissexto(ano) ? 28 : dia
+  return `${ano}-${String(mes).padStart(2, '0')}-${String(diaReal).padStart(2, '0')}`
+}
+
+/**
+ * Próxima data de aniversário a partir de `hoje` (hoje conta). Quem nasceu em
+ * 29/02 comemora em 28/02 nos anos não bissextos.
+ */
+export function proximoAniversario(
+  dataNascimento: string,
+  hoje: string,
+): string {
+  const [, m = 1, d = 1] = dataNascimento.split('-').map(Number)
+  const ano = Number(hoje.slice(0, 4))
+  const esteAno = aniversarioNoAno(m, d, ano)
+  return esteAno >= hoje ? esteAno : aniversarioNoAno(m, d, ano + 1)
+}
