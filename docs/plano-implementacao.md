@@ -12,8 +12,8 @@ O Sonnet atualiza esta tabela no próprio PR da etapa (coluna Status e PR). O Op
 
 | # | Etapa | Status | PR |
 |---|---|---|---|
-| 0 | Preparar a máquina (Rodrigo) | ⬜ a fazer | — |
-| 1 | Esqueleto do projeto | ⬜ a fazer | — |
+| 0 | Preparar a máquina (Rodrigo) | ✅ aprovada | — |
+| 1 | Esqueleto do projeto | 🟡 em revisão | PR_NUM |
 | 2 | Banco: tabelas, segurança e testes | ⬜ a fazer | — |
 | 3 | Banco: funções das regras de negócio | ⬜ a fazer | — |
 | 4 | Login por usuário e dados de demonstração | ⬜ a fazer | — |
