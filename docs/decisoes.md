@@ -66,3 +66,8 @@ Registro das decisões de modelagem do Kanima, com o motivo de cada uma. Novas d
 - o saldo "Créditos" saiu da tabela Aluno — passou a ser **derivado** dos lançamentos, não armazenado;
 - os dados dos pais saíram de Aluno e foram para a tabela **Responsável**.
 **Motivo:** corrigir redundâncias e dados que ficavam dessincronizados no protótipo original, concentrando cada informação em um único lugar.
+
+### Contexto do Claude compartilhado pelo repositório
+**Data:** 2026-12-01 · **Autor:** Rodrigo
+**Decisão:** todo o contexto do projeto para o Claude fica no repo (`CLAUDE.md` + `docs/`), atualizado por commits. Fatos do projeto não ficam só na memória pessoal do Claude. Há um diário de passagem de bastão (`docs/progresso.md`), skills compartilhadas (`/registrar-decisao`, `/fim-de-sessao`) e um hook que avisa no início da sessão se a branch está atrás do GitHub.
+**Motivo:** cada dev usa sua própria conta Claude, e conversa e memória não são compartilhadas entre elas; o git é o único canal comum.

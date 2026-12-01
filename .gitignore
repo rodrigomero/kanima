@@ -1,0 +1,8 @@
+# Configurações pessoais do Claude Code (cada dev tem a sua; não compartilhar)
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Sistema
+.DS_Store
+.env
+.env.*

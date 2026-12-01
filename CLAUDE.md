@@ -22,6 +22,20 @@ Nome escolhido entre ~90 opções (finalistas citadas: Prumo, Cadência, Lumio, 
 - Fluxo de git: cada um trabalha em **sua branch**, abre **pull request**, o outro revisa. Nada direto na `main`.
 - **Antes de começar qualquer tarefa:** `git pull` e leia este arquivo.
 
+### 🧠 Contexto compartilhado: regras para o Claude
+
+Cada dev tem seu próprio Claude, e **o único contexto que os dois enxergam é o que está commitado neste repositório**. Por isso:
+
+- **Nunca guardar fatos do projeto só na memória pessoal do Claude** (auto-memory). Decisão, regra, mudança de escopo ou pendência vai para um arquivo do repo:
+  - decisão nova ou alterada → [`docs/decisoes.md`](./docs/decisoes.md) (com data e autor) e, se for importante, o resumo aqui no `CLAUDE.md`;
+  - termo novo do domínio → [`docs/glossario.md`](./docs/glossario.md);
+  - mudança no banco (só com confirmação) → [`docs/banco.md`](./docs/banco.md);
+  - o que foi feito, o que está em andamento e o que o outro precisa saber → [`docs/progresso.md`](./docs/progresso.md).
+- **Início de sessão:** um hook avisa se a branch está atrás do GitHub. Se estiver, sugerir `git pull` antes de começar. Ler a última entrada de `docs/progresso.md` para saber onde o outro parou.
+- **Fim de sessão:** rodar `/fim-de-sessao`, que atualiza os docs, commita na branch do dev e sugere o PR.
+- Para registrar uma decisão no meio do trabalho: `/registrar-decisao`.
+- Ao atualizar os docs, **mantê-los curtos e sem duplicar**: o `CLAUDE.md` resume, os arquivos de `docs/` detalham.
+
 ### Preferências de resposta do Claude
 
 - Responder em **português**.
