@@ -2,8 +2,10 @@ import { render, screen } from '@testing-library/react'
 import App from './App'
 
 describe('App', () => {
-  it('mostra o título Kanima', () => {
+  it('sem sessão, abre a tela de entrada', async () => {
     render(<App />)
-    expect(screen.getByRole('heading', { name: 'Kanima' })).toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', { name: 'Entrar' }),
+    ).toBeInTheDocument()
   })
 })
