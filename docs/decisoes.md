@@ -120,3 +120,8 @@ Registro das decisões de modelagem do Kanima, com o motivo de cada uma. Novas d
 **Data:** 2026-12-01 · **Autor:** Rodrigo
 **Decisão:** campos opcionais novos. **Aluno:** `data_nascimento`, `temas_interesses`, `objetivo`, `restricoes`. **Responsável:** `forma_pagamento` e `dia_vencimento`. Quem tem `data_nascimento` gera um aviso de aniversário na aba Notificações (no dia e nos 7 dias anteriores, dispensável). Modelo alterado com confirmação do usuário.
 **Motivo:** o professor quer conhecer melhor o aluno (idade, interesses, objetivo, cuidados), planejar aulas temáticas e lembrar aniversários. Forma de pagamento e vencimento ficam no Responsável porque irmãos compartilham o mesmo responsável e o mesmo combinado, evitando preencher e divergir em dois lugares. Texto livre foi escolhido para não limitar o jeito de cada professor.
+
+### Alterar e encerrar horário fixo: ajustar no lugar, nunca apagar
+**Data:** 2026-12-01 · **Autor:** Rodrigo
+**Decisão:** ao alterar um horário fixo, as aulas `agendada` futuras dele são **ajustadas no lugar** (e não regeradas); se cair em data passada, a aula é mantida. Ao encerrar (`vigente_ate`), as aulas `agendada` depois da data viram `cancelada` com motivo "horário fixo encerrado". Conflito com outro aluno só avisa, não bloqueia. Isso corrige o texto da regra 14 e acrescenta a regra 15 no `banco.md`; a estrutura do banco não mudou.
+**Motivo:** ajustar no lugar combina com a regra de que aula da série nunca é apagada, preserva o histórico e evita que a geração recrie aulas.

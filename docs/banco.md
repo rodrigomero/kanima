@@ -157,13 +157,14 @@
 
 12. **Aulas recorrentes:** uma função SQL `gerar_aulas_agendadas(ate date)` cria, a partir dos horários vigentes, as aulas com status `agendada` das próximas **4 semanas**. É segura para chamar várias vezes (a restrição única impede duplicatas) e é chamada ao abrir a agenda, sem rotina agendada no servidor. Aula `agendada` **não gera lançamento**; só vira −créditos ao ser marcada como `realizada`.
 13. **Edição de uma ocorrência:** cada aula gerada é uma linha independente. Mover, cancelar ou editar uma não afeta a regra nem as outras semanas. **Aulas da série não são apagadas**: usa-se `cancelada` (se fosse apagada, a geração a recriaria).
-14. **Alterar um horário fixo:** só afeta as aulas `agendada` **futuras** dele (que são regeradas). Aulas já realizadas, canceladas ou com falta ficam intactas.
+14. **Alterar um horário fixo:** só afeta as aulas `agendada` **futuras** dele, que são **ajustadas no lugar** (dia, hora, duração e créditos novos; o `ocorrencia_em` passa a ser o novo horário), **sem apagar nada**. Se o ajuste jogar uma aula para uma data que já passou, ela é mantida como está. Aulas já realizadas, canceladas, com falta ou remarcadas ficam intactas.
+15. **Encerrar um horário fixo:** o professor define `vigente_ate` (última aula da série). As aulas `agendada` depois dessa data viram `cancelada`, com motivo "horário fixo encerrado", e **não são apagadas**. Um horário novo que conflite com outro aluno só gera um **aviso**, sem bloquear.
 
-15. **Motivo:** ao marcar falta, cancelamento ou remarcação, o professor informa o motivo (opcional, escolhido de uma lista com detalhe livre). Serve de histórico e para relatórios futuros (ex.: faltas por doença).
-16. **Aula esquecida:** aula da série que passou e não foi marcada continua `agendada` e aparece como "sem registro" para o professor completar. Aula que nunca foi cadastrada pode ser criada já com status `realizada` ou `falta_aluno` e a data real; o lançamento usa a **data da aula**, não a do registro. Se o aluno já tem aula `agendada` naquele dia, o sistema sugere registrar nela para não duplicar.
+16. **Motivo:** ao marcar falta, cancelamento ou remarcação, o professor informa o motivo (opcional, escolhido de uma lista com detalhe livre). Serve de histórico e para relatórios futuros (ex.: faltas por doença).
+17. **Aula esquecida:** aula da série que passou e não foi marcada continua `agendada` e aparece como "sem registro" para o professor completar. Aula que nunca foi cadastrada pode ser criada já com status `realizada` ou `falta_aluno` e a data real; o lançamento usa a **data da aula**, não a do registro. Se o aluno já tem aula `agendada` naquele dia, o sistema sugere registrar nela para não duplicar.
 
-17. **Aniversário:** quem tem `data_nascimento` gera um aviso na aba Notificações no dia e nos 7 dias anteriores, que o professor pode dispensar. Só alunos ativos entram.
-18. **Combinado de pagamento no Responsável:** `forma_pagamento` e `dia_vencimento` ficam no responsável pagador (e não no aluno), porque irmãos compartilham o mesmo responsável e o mesmo combinado.
+18. **Aniversário:** quem tem `data_nascimento` gera um aviso na aba Notificações no dia e nos 7 dias anteriores, que o professor pode dispensar. Só alunos ativos entram.
+19. **Combinado de pagamento no Responsável:** `forma_pagamento` e `dia_vencimento` ficam no responsável pagador (e não no aluno), porque irmãos compartilham o mesmo responsável e o mesmo combinado.
 
 ### Exemplo de extrato de um aluno (aula a R$100)
 
