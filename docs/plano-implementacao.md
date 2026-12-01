@@ -14,7 +14,7 @@ O Sonnet atualiza esta tabela no próprio PR da etapa (coluna Status e PR). O Op
 |---|---|---|---|
 | 0 | Preparar a máquina (Rodrigo) | ✅ aprovada | — |
 | 1 | Esqueleto do projeto | ✅ aprovada | [#15](https://github.com/davicalheiros/Proj-Kanima/pull/15) |
-| 2 | Banco: tabelas, segurança e testes | 🟡 em revisão | PR_NUM |
+| 2 | Banco: tabelas, segurança e testes | 🟡 em revisão | [#17](https://github.com/davicalheiros/Proj-Kanima/pull/17) |
 | 3 | Banco: funções das regras de negócio | ⬜ a fazer | — |
 | 4 | Login por usuário e dados de demonstração | ⬜ a fazer | — |
 | 5 | Base do front: componentes, layout e rotas | ⬜ a fazer | — |
