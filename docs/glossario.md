@@ -33,3 +33,15 @@ Termos do domínio do Kanima. Veja o modelo completo em [`banco.md`](./banco.md)
 - **Isolamento por professor** — regra de que todo dado pertence a um professor (`professor_id`) e nenhum professor vê dado de outro, reforçada por Row Level Security no banco.
 
 - **RLS (Row Level Security)** — recurso do PostgreSQL que aplica a regra de isolamento por professor diretamente no banco, como segunda camada de proteção além do código.
+
+- **Horário fixo** — regra semanal de um aluno ("toda terça, 15h, 60 min"), tabela `Horario`. As aulas reais são geradas a partir dele para as próximas 4 semanas.
+
+- **Aula agendada** — aula futura ainda não dada (status `agendada`). Não gera lançamento até ser marcada como realizada, falta etc.
+
+- **Ocorrência** — a aula gerada por um horário fixo. O campo `ocorrencia_em` guarda o horário original da série e nunca muda na edição, para a geração não duplicar a aula se ela for movida.
+
+- **Aula sem registro** — aula da série que já passou e continua `agendada`, porque o professor esqueceu de marcar. Aparece como ação necessária na aba Notificações.
+
+- **Notificações (ações necessárias)** — aba com o que o professor precisa resolver: aulas sem registro, saldos para cobrar e aniversários dos próximos 7 dias.
+
+- **Motivo** — campo de texto da aula que explica por que ela não aconteceu (falta, cancelamento ou remarcação), incluindo quem pediu.

@@ -86,10 +86,14 @@ Lista completa com o motivo de cada uma em [`docs/decisoes.md`](./docs/decisoes.
 
 ## ❓ Em aberto — não decidir sem o usuário
 
-- Telas e fluxos da interface.
+- Telas que faltam desenhar: **Relatórios** e **Pagamentos** (visão geral). As demais estão no protótipo.
 - Formato e conteúdo dos relatórios além do relatório de diferença.
+- Bot de WhatsApp (plano futuro): API oficial da Meta ou não oficial.
+- Início do código real do app (Vite + React + TypeScript + Supabase).
 
 ## 📚 Documentação detalhada
+
+- [`prototipo/index.html`](./prototipo/index.html) — protótipo clicável das telas (abrir no navegador; dados fictícios, nada é salvo; conta de teste `davi` / `demo1234`).
 
 - [`docs/banco.md`](./docs/banco.md) — modelo completo do banco, campos, relações, regras de negócio, exemplo de extrato e dados de teste.
 - [`docs/decisoes.md`](./docs/decisoes.md) — registro de decisões (ADR simplificado), uma entrada por decisão, com o motivo.

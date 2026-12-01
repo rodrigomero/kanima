@@ -125,3 +125,8 @@ Registro das decisões de modelagem do Kanima, com o motivo de cada uma. Novas d
 **Data:** 2026-12-01 · **Autor:** Rodrigo
 **Decisão:** ao alterar um horário fixo, as aulas `agendada` futuras dele são **ajustadas no lugar** (e não regeradas); se cair em data passada, a aula é mantida. Ao encerrar (`vigente_ate`), as aulas `agendada` depois da data viram `cancelada` com motivo "horário fixo encerrado". Conflito com outro aluno só avisa, não bloqueia. Isso corrige o texto da regra 14 e acrescenta a regra 15 no `banco.md`; a estrutura do banco não mudou.
 **Motivo:** ajustar no lugar combina com a regra de que aula da série nunca é apagada, preserva o histórico e evita que a geração recrie aulas.
+
+### Telas do MVP: escolhas de interface
+**Data:** 2026-12-01 · **Autor:** Rodrigo
+**Decisão:** protótipo clicável em `prototipo/index.html` (HTML único, sem código do app final). Tela inicial: **Agenda** (semana + lista do dia). **Computador primeiro**. A aba **Notificações** reúne as ações necessárias (aulas sem registro, saldos para cobrar e aniversários). Cadastro exige **confirmação de e-mail**; senha com no mínimo 8 caracteres; erro de login sempre genérico, com limite após 5 tentativas; recuperação de senha sem revelar quem tem conta. Conta nova começa vazia, com guia de boas-vindas de 4 passos. Existe tela de perfil (dados da conta e troca de senha; troca de e-mail exige confirmação do novo).
+**Motivo:** validar o fluxo com os dois devs antes de escrever o app; a agenda é o que o professor mais usa no dia a dia, e concentrar o que está pendente numa aba única evita esquecimentos.
