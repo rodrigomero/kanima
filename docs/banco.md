@@ -34,6 +34,8 @@
 | celular | text | Contato para cobrança |
 | email | text | Opcional |
 | observacoes | text | Opcional |
+| forma_pagamento | text | Opcional. Combinado de pagamento (ex.: Pix, dinheiro, transferência). Texto livre |
+| dia_vencimento | smallint | Opcional, de 1 a 31. Dia combinado para pagar; base para lembretes de cobrança |
 | criado_em | timestamptz | Automático |
 
 ## 🧒 Aluno
@@ -54,6 +56,10 @@
 | ativo | boolean | Esconde ex-alunos sem apagar histórico. Padrão: true |
 | limite_alerta | numeric(6,2) | Saldo que dispara o alerta. Padrão 1 |
 | observacoes | text | Opcional |
+| data_nascimento | date | Opcional. A idade é calculada, não guardada. Gera aviso de aniversário |
+| temas_interesses | text | Opcional. Temas favoritos (ex.: dinossauros, espaço), para planejar aulas |
+| objetivo | text | Opcional. Objetivo das aulas (ex.: reforço escolar, conversação) |
+| restricoes | text | Opcional. Alergias, necessidades especiais e cuidados na aula |
 
 > ⚠️ O **saldo de créditos NÃO é um campo**. É calculado pela soma dos lançamentos do aluno.
 
@@ -155,6 +161,9 @@
 
 15. **Motivo:** ao marcar falta, cancelamento ou remarcação, o professor informa o motivo (opcional, escolhido de uma lista com detalhe livre). Serve de histórico e para relatórios futuros (ex.: faltas por doença).
 16. **Aula esquecida:** aula da série que passou e não foi marcada continua `agendada` e aparece como "sem registro" para o professor completar. Aula que nunca foi cadastrada pode ser criada já com status `realizada` ou `falta_aluno` e a data real; o lançamento usa a **data da aula**, não a do registro. Se o aluno já tem aula `agendada` naquele dia, o sistema sugere registrar nela para não duplicar.
+
+17. **Aniversário:** quem tem `data_nascimento` gera um aviso na aba Notificações no dia e nos 7 dias anteriores, que o professor pode dispensar. Só alunos ativos entram.
+18. **Combinado de pagamento no Responsável:** `forma_pagamento` e `dia_vencimento` ficam no responsável pagador (e não no aluno), porque irmãos compartilham o mesmo responsável e o mesmo combinado.
 
 ### Exemplo de extrato de um aluno (aula a R$100)
 
