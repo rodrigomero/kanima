@@ -71,3 +71,37 @@ Registro das decisões de modelagem do Kanima, com o motivo de cada uma. Novas d
 **Data:** 2026-12-01 · **Autor:** Rodrigo
 **Decisão:** todo o contexto do projeto para o Claude fica no repo (`CLAUDE.md` + `docs/`), atualizado por commits. Fatos do projeto não ficam só na memória pessoal do Claude. Há um diário de passagem de bastão (`docs/progresso.md`), skills compartilhadas (`/registrar-decisao`, `/fim-de-sessao`) e um hook que avisa no início da sessão se a branch está atrás do GitHub.
 **Motivo:** cada dev usa sua própria conta Claude, e conversa e memória não são compartilhadas entre elas; o git é o único canal comum.
+
+### Stack: Supabase + Vite + React + TypeScript
+**Data:** 2026-12-01 · **Autor:** Rodrigo
+**Decisão:**
+- Backend: **Supabase** (PostgreSQL + Auth + Storage + Edge Functions), sem servidor próprio.
+- Front: **Vite + React + TypeScript** (SPA), falando direto com o Supabase.
+- Login: **Supabase Auth** (e-mail/senha).
+- Comprovantes Pix: **Supabase Storage**.
+- Regras de negócio críticas (ex.: aula realizada gera lançamento de crédito) ficam em **funções SQL** no banco, dentro de transação.
+- Hospedagem do front: **Cloudflare Pages (plano gratuito)** por enquanto, a ser **revisada antes do lançamento**. A troca é simples (SPA estático): basta reconectar o repositório, copiar as variáveis de ambiente, apontar o domínio e atualizar as URLs permitidas no Supabase Auth.
+- Região do projeto Supabase: **South America (São Paulo)**, para reduzir a latência das consultas.
+- Para manter a troca fácil: não usar recursos exclusivos da hospedagem (como funções serverless dela); toda a parte de servidor fica no Supabase.
+**Motivo:** o modelo já é PostgreSQL com UUID e RLS, que o Supabase usa nativamente; login e arquivos vêm prontos, o que acelera o trabalho de uma dupla. React já é familiar à dupla; Vite basta porque o Kanima é um painel logado, sem necessidade de SEO. TypeScript ajuda a evitar erros em valores monetários e créditos decimais.
+**Alternativa descartada:** Next.js. Daria código de servidor em TypeScript, páginas públicas e uma camada extra de segurança, mas traz mais complexidade (Server Components, login do Supabase entre navegador e servidor) e hospedagem mais atrelada à Vercel. O bot de WhatsApp roda em Edge Function, e o acesso de responsáveis é só ideia distante, então nenhum dos dois exige Next hoje. Trocar depois é possível: os componentes e as chamadas ao Supabase se reaproveitam, e só mudam rotas e login.
+
+### Planos futuros (ainda não decididos)
+**Data:** 2026-12-01 · **Autor:** Rodrigo
+- **Bot de WhatsApp** para receber comprovantes e pedir informações sobre os alunos, via Edge Function do Supabase. Falta decidir entre a API oficial da Meta e soluções não oficiais (risco de bloqueio do número).
+- **Acesso dos responsáveis:** é só uma ideia distante, **fora da premissa atual**. Por enquanto, responsáveis continuam sem login. Se virar escopo, será uma decisão nova (exigiria novas regras de acesso).
+
+### Aulas recorrentes: tabela Horário + status `agendada`
+**Data:** 2026-12-01 · **Autor:** Rodrigo
+**Decisão:** nova tabela **Horário** (horário fixo semanal por aluno) e, na tabela Aula, o status `agendada` e os campos `horario_id` e `ocorrencia_em`, com restrição única em (`horario_id`, `ocorrencia_em`). Uma função SQL gera as aulas `agendada` das próximas 4 semanas ao abrir a agenda. Aulas da série são canceladas, nunca apagadas. Alterar um horário só afeta as aulas futuras `agendada`.
+**Motivo:** vários alunos têm aulas recorrentes, e a agenda precisa listar aulas futuras para o professor marcar como realizadas. A restrição usa `ocorrencia_em` (e não `data_hora`) para que mover uma aula não faça a geração criar outra no horário original, e para não bloquear aulas criadas à mão. Modelo alterado com confirmação do usuário.
+
+### Tabela Professor integrada ao Supabase Auth
+**Data:** 2026-12-01 · **Autor:** Rodrigo
+**Decisão:** o campo `senha_hash` saiu da tabela Professor. O `id` do Professor é o mesmo do usuário em `auth.users` do Supabase Auth, que guarda a senha. O campo `email` continua na tabela como cópia do e-mail do Auth.
+**Motivo:** consequência da escolha do Supabase Auth; evita guardar senha ou hash duas vezes e mantém o id do professor igual ao do login para o RLS (`professor_id = auth.uid()`).
+
+### Login por nome de usuário (ou e-mail)
+**Data:** 2026-12-01 · **Autor:** Rodrigo
+**Decisão:** o professor escolhe um **nome de usuário** e entra com ele ou com o e-mail, mais a senha. A tabela Professor ganha o campo `usuario` (obrigatório, único, só letras sem acento e números, 3 a 30 caracteres, guardado em minúsculas). Uma Edge Function converte usuário em e-mail e conclui o login no Supabase Auth, com erro sempre genérico. O e-mail continua obrigatório no cadastro.
+**Motivo:** o Supabase Auth só aceita e-mail + senha, mas o professor prefere um usuário próprio. O e-mail real é mantido para a recuperação de senha; a alternativa de e-mail falso por usuário foi descartada porque impediria a recuperação. O erro genérico evita revelar quais usuários existem.
