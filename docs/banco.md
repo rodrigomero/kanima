@@ -91,6 +91,7 @@
 | creditos | numeric(6,2) | Quanto a aula consome. Padrão 1, aceita 0,5 |
 | cobrar_falta | boolean | Opcional. Vazio = usa o padrão do aluno |
 | remarcada_para_id | uuid → Aula | Liga a aula remarcada à nova |
+| motivo | text | Opcional. Por que a aula não aconteceu: usado em `falta_aluno`, `cancelada` e `remarcada`. Texto escolhido de uma lista (ex.: doença, viagem, não avisou) com detalhe livre |
 | horario_id | uuid → Horário | Opcional. Preenchido só em aula gerada de um horário fixo |
 | ocorrencia_em | timestamptz | Opcional. Horário **original** da série para essa aula. **Nunca muda na edição** (o `data_hora` pode mudar) |
 | criado_em | timestamptz | Automático |
@@ -151,6 +152,9 @@
 12. **Aulas recorrentes:** uma função SQL `gerar_aulas_agendadas(ate date)` cria, a partir dos horários vigentes, as aulas com status `agendada` das próximas **4 semanas**. É segura para chamar várias vezes (a restrição única impede duplicatas) e é chamada ao abrir a agenda, sem rotina agendada no servidor. Aula `agendada` **não gera lançamento**; só vira −créditos ao ser marcada como `realizada`.
 13. **Edição de uma ocorrência:** cada aula gerada é uma linha independente. Mover, cancelar ou editar uma não afeta a regra nem as outras semanas. **Aulas da série não são apagadas**: usa-se `cancelada` (se fosse apagada, a geração a recriaria).
 14. **Alterar um horário fixo:** só afeta as aulas `agendada` **futuras** dele (que são regeradas). Aulas já realizadas, canceladas ou com falta ficam intactas.
+
+15. **Motivo:** ao marcar falta, cancelamento ou remarcação, o professor informa o motivo (opcional, escolhido de uma lista com detalhe livre). Serve de histórico e para relatórios futuros (ex.: faltas por doença).
+16. **Aula esquecida:** aula da série que passou e não foi marcada continua `agendada` e aparece como "sem registro" para o professor completar. Aula que nunca foi cadastrada pode ser criada já com status `realizada` ou `falta_aluno` e a data real; o lançamento usa a **data da aula**, não a do registro. Se o aluno já tem aula `agendada` naquele dia, o sistema sugere registrar nela para não duplicar.
 
 ### Exemplo de extrato de um aluno (aula a R$100)
 

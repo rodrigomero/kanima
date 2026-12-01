@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanima · Agenda (protótipo)</title>
+<style>
+  :root {
+    --bg:#f6f5f2; --card:#fff; --ink:#1f2328; --muted:#6b7280; --line:#e5e3dd;
+    --accent:#2f6f5e; --accent-soft:#e3f0ec; --warn:#b45309; --warn-soft:#fdf0dc;
+    --bad:#b42318; --bad-soft:#fde8e6; --ok:#2f6f5e;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg); }
+  .app { display:grid; grid-template-columns:210px 1fr; min-height:100vh; }
+  nav { background:#fff; border-right:1px solid var(--line); padding:20px 14px; }
+  .logo { font-weight:700; font-size:20px; color:var(--accent); margin:0 8px 22px; }
+  nav a { display:block; padding:9px 12px; border-radius:8px; color:var(--ink); text-decoration:none; margin-bottom:2px; }
+  nav a { cursor:pointer; }
+  nav a.on { background:var(--accent-soft); color:var(--accent); font-weight:600; }
+  nav a.off { color:var(--muted); cursor:default; }
+  .bar { display:flex; align-items:center; gap:10px; background:#fff3cd; border:1px solid #e6c14d; border-radius:10px; padding:8px 14px; margin-bottom:14px; font-size:14px; color:#7a5b00; }
+  .bar button { margin-left:auto; }
+  .grupo { margin-bottom:22px; }
+  .grupo h2 { font-size:16px; margin:0 0 8px; display:flex; align-items:center; gap:8px; }
+  .nrow { display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:8px; }
+  .nrow.warn { border-left:5px solid #d69e00; } .nrow.bad { border-left:5px solid var(--bad); }
+  .nrow .who { font-weight:600; flex:1; min-width:200px; } .nrow .who span { display:block; font-weight:400; color:var(--muted); font-size:13px; }
+  nav small { display:block; margin:18px 12px 0; color:var(--muted); font-size:12px; }
+  main { padding:24px 28px; min-width:0; }
+  header.top { display:flex; align-items:center; gap:12px; margin-bottom:18px; flex-wrap:wrap; }
+  header.top h1 { font-size:22px; margin:0 12px 0 0; }
+  button { font:inherit; cursor:pointer; }
+  .btn { border:1px solid var(--line); background:#fff; padding:7px 12px; border-radius:8px; }
+  .btn:hover { background:#f3f2ee; }
+  .btn.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .btn.primary:hover { background:#285f50; }
+  .btn.danger { color:var(--bad); }
+  .range { font-weight:600; min-width:170px; text-align:center; }
+  .alerts { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  .alert { background:var(--warn-soft); color:var(--warn); border-radius:999px; padding:5px 12px; font-size:13px; }
+  .alert.neg { background:var(--bad-soft); color:var(--bad); }
+  .layout { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:20px; align-items:start; }
+  .week { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; }
+  .col { background:var(--card); border:1px solid var(--line); border-radius:12px; min-height:360px; padding:8px; }
+  .col.sel { outline:2px solid var(--accent); }
+  .col.today .dayh b { background:var(--accent); color:#fff; }
+  .dayh { width:100%; border:0; background:none; text-align:left; padding:4px 4px 8px; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  .dayh b { display:inline-block; margin-left:4px; padding:1px 7px; border-radius:999px; color:var(--ink); font-size:13px; }
+  .chip { width:100%; text-align:left; border:0; border-left:4px solid var(--c); background:var(--cs); border-radius:6px; padding:6px 8px; margin-bottom:6px; font-size:13px; }
+  .chip .h { font-weight:600; display:block; }
+  .chip.pend { outline:2px dashed var(--warn); outline-offset:-2px; }
+  .tag.pend { background:var(--warn-soft); color:var(--warn); }
+  .alert.pend { cursor:pointer; background:#fff3cd; color:#7a5b00; }
+  .seg { display:flex; gap:8px; margin-top:4px; }
+  .seg label { flex:1; margin:0; border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-weight:400; cursor:pointer; }
+  .seg input { width:auto; margin-right:6px; }
+  .seg label.on { border-color:var(--accent); background:var(--accent-soft); }
+  .chip.realizada { opacity:.65; }
+  .chip.cancelada, .chip.remarcada { opacity:.5; text-decoration:line-through; }
+  .chip.falta_aluno { opacity:.75; }
+  .side { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; position:sticky; top:16px; }
+  .side h2 { margin:0 0 2px; font-size:17px; }
+  .side .sub { color:var(--muted); font-size:13px; margin-bottom:12px; }
+  .item { border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:10px; }
+  .item .row { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .item .nome { font-weight:600; }
+  .item .meta { color:var(--muted); font-size:13px; }
+  .tag { font-size:12px; padding:2px 8px; border-radius:999px; background:#eee; color:#444; white-space:nowrap; }
+  .tag.realizada { background:var(--accent-soft); color:var(--ok); }
+  .tag.cancelada, .tag.remarcada { background:#eee; color:#666; }
+  .tag.falta_aluno { background:var(--warn-soft); color:var(--warn); }
+  .tag.agendada { background:#e8eefc; color:#2b4a9b; }
+  .acts { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+  .acts .btn { padding:5px 10px; font-size:13px; }
+  .empty { color:var(--muted); padding:12px 0; }
+  .saldo { font-size:12px; }
+  .saldo.low { color:var(--warn); font-weight:600; }
+  .saldo.neg { color:var(--bad); font-weight:600; }
+  /* modal */
+  .ov { position:fixed; inset:0; background:rgba(20,20,20,.4); display:none; align-items:center; justify-content:center; padding:20px; }
+  .ov.on { display:flex; }
+  .modal { background:#fff; border-radius:14px; padding:22px; width:min(520px,100%); max-height:92vh; overflow:auto; }
+  .modal h3 { margin:0 0 4px; }
+  .modal .sub { color:var(--muted); font-size:13px; margin-bottom:14px; }
+  label { display:block; font-weight:600; font-size:13px; margin:12px 0 4px; }
+  input, textarea, select { width:100%; font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  textarea { min-height:70px; resize:vertical; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .foot { display:flex; justify-content:flex-end; gap:8px; margin-top:18px; }
+  .hint { background:var(--accent-soft); color:var(--accent); border-radius:8px; padding:8px 10px; font-size:13px; margin-top:12px; }
+  .check { display:flex; gap:8px; align-items:center; font-weight:400; }
+  .check input { width:auto; }
+  #toast { position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background:#1f2328; color:#fff; padding:10px 16px; border-radius:10px; display:none; font-size:14px; max-width:90vw; }
+  .chip { overflow:hidden; text-overflow:ellipsis; }
+  @media (max-width:1100px) {
+    .layout { grid-template-columns:1fr; }
+    .side { position:static; }
+    .app { grid-template-columns:1fr; }
+    nav { display:flex; gap:6px; align-items:center; flex-wrap:wrap; padding:10px 14px; border-right:0; border-bottom:1px solid var(--line); }
+    nav .logo { margin:0 12px 0 0; }
+    nav small { display:none; }
+    .col { min-height:0; }
+  }
+  .pendbox { background:#fff3cd; border:1px solid #e6c14d; border-left:6px solid #d69e00; border-radius:12px; padding:14px 16px; margin-bottom:16px; }
+  .pendbox h2 { margin:0 0 2px; font-size:16px; color:#7a5b00; }
+  .pendbox .sub { color:#7a5b00; font-size:13px; margin-bottom:10px; }
+  .pendrow { display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:#fff; border:1px solid #ecd68a; border-radius:8px; padding:8px 10px; margin-top:6px; }
+  .pendrow .who { font-weight:600; flex:1; min-width:180px; }
+  .pendrow .who span { font-weight:400; color:var(--muted); }
+  .okbox { background:var(--accent-soft); color:var(--accent); border-radius:10px; padding:8px 14px; margin-bottom:16px; font-size:14px; }
+  .badge { display:inline-block; min-width:20px; text-align:center; background:#d69e00; color:#fff; border-radius:999px; font-size:12px; font-weight:700; padding:1px 6px; margin-left:6px; }
+  @keyframes pulso { 0%,100% { box-shadow:0 0 0 0 rgba(214,158,0,.5);} 50% { box-shadow:0 0 0 6px rgba(214,158,0,0);} }
+  .chip.pend { animation:pulso 2s infinite; }
+  .proto { background:#fff8e1; border:1px dashed #d9b44a; color:#7a5b00; border-radius:8px; padding:8px 12px; font-size:13px; margin-bottom:16px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav>
+    <div class="logo">Kanima</div>
+    <a id="nav-agenda" class="on" onclick="ver('agenda')">📅 Agenda</a>
+    <a id="nav-notif" onclick="ver('notif')">🔔 Notificações<span class="badge" id="navbadge" style="display:none"></span></a>
+    <a class="off">🧒 Alunos</a>
+    <a class="off">💰 Pagamentos</a>
+    <a class="off">🔁 Horários fixos</a>
+    <small>Protótipo: só a Agenda está clicável. Dados fictícios.</small>
+  </nav>
+  <main>
+    <div class="proto">🧪 Protótipo de layout. Nada é salvo: ao recarregar a página, tudo volta ao início.</div>
+    <div id="viewAgenda">
+    <header class="top">
+      <h1>Agenda</h1>
+      <button class="btn" id="prev">←</button>
+      <span class="range" id="range"></span>
+      <button class="btn" id="next">→</button>
+      <button class="btn" id="hoje">Hoje</button>
+      <span style="flex:1"></span>
+      <button class="btn primary" id="nova">+ Nova aula</button>
+    </header>
+    <div id="pendbox"></div>
+    <div class="layout">
+      <section class="week" id="week"></section>
+      <aside class="side" id="side"></aside>
+    </div>
+    </div>
+    <div id="viewNotif" style="display:none"></div>
+  </main>
+</div>
+
+<div class="ov" id="ov"><div class="modal" id="modal"></div></div>
+<div id="toast"></div>
+
+<script>
+const HOJE = new Date(2026,11,1); // terça, 01/12/2026
+const DIAS = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const iso = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fromIso = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const addDias = (d,n) => { const x=new Date(d); x.setDate(x.getDate()+n); return x; };
+const fmt = s => { const d=fromIso(s); return DIAS[d.getDay()]+', '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0'); };
+const num = n => String(n).replace('.',',');
+
+const alunos = {
+  ana:   {nome:'Ana',   saldo:3,   cobrarFalta:false, c:'#2f6f5e', cs:'#e3f0ec', tema:'Dinossauros'},
+  bruno: {nome:'Bruno', saldo:0.5, cobrarFalta:true,  c:'#b45309', cs:'#fdf0dc', tema:'Sistema solar'},
+  pedro: {nome:'Pedro', saldo:2,   cobrarFalta:true,  c:'#2b4a9b', cs:'#e8eefc', tema:'Egito Antigo'},
+  lia:   {nome:'Lia',   saldo:-1,  cobrarFalta:false, c:'#8a3ea8', cs:'#f3e8f8', tema:'Vida marinha'},
+  clara: {nome:'Clara', saldo:4,   cobrarFalta:true,  c:'#b42318', cs:'#fde8e6', tema:'Insetos'},
+};
+// regra semanal (tabela Horario)
+const horarios = [
+  {aluno:'ana',   dia:2, hora:'15:00', dur:60, cred:1},
+  {aluno:'ana',   dia:4, hora:'15:00', dur:60, cred:1},
+  {aluno:'bruno', dia:2, hora:'16:00', dur:60, cred:1},
+  {aluno:'pedro', dia:3, hora:'16:00', dur:30, cred:0.5},
+  {aluno:'lia',   dia:1, hora:'14:00', dur:60, cred:1},
+  {aluno:'lia',   dia:5, hora:'14:00', dur:60, cred:1},
+  {aluno:'clara', dia:4, hora:'17:00', dur:60, cred:1},
+];
+// gerar_aulas_agendadas: de 1 semana atrás até 4 semanas à frente
+let aulas = [], nextId = 1;
+for (let d = addDias(HOJE,-7); d <= addDias(HOJE,28); d = addDias(d,1)) {
+  horarios.forEach(h => { if (h.dia === d.getDay()) {
+    aulas.push({id:nextId++, aluno:h.aluno, data:iso(d), hora:h.hora, dur:h.dur, cred:h.cred,
+      status: d < HOJE ? 'realizada' : 'agendada', serie:true});
+  }});
+}
+aulas.find(a => a.data==='2026-11-27' && a.aluno==='lia').status = 'cancelada';
+// 30/11 (Lia) continua 'agendada': a aula passou e o professor esqueceu de registrar
+aulas.find(a => a.data==='2026-11-30' && a.aluno==='lia').status = 'agendada';
+const pendente = a => a.status==='agendada' && fromIso(a.data) < HOJE;
+
+let semana = inicioSemana(HOJE), selecionado = iso(HOJE);
+function inicioSemana(d){ const x=new Date(d); const dow=x.getDay()||7; x.setDate(x.getDate()-(dow-1)); return x; }
+const $ = id => document.getElementById(id);
+
+function render(){
+  const fim = addDias(semana,5);
+  $('range').textContent = `${String(semana.getDate()).padStart(2,'0')}/${String(semana.getMonth()+1).padStart(2,'0')} – ${String(fim.getDate()).padStart(2,'0')}/${String(fim.getMonth()+1).padStart(2,'0')}`;
+  // alertas de saldo
+  const pend = aulas.filter(pendente).sort((a,b)=>a.data.localeCompare(b.data));
+  const baixos = Object.entries(alunos).filter(([k,v])=>v.saldo<1);
+  const total = pend.length + baixos.length;
+  $('pendbox').innerHTML = pend.length ? `<div class="bar">⏳ <b>${pend.length} aula${pend.length>1?'s':''} aguardando seu registro.</b> <button class="btn primary" onclick="ver('notif')">Ver ações necessárias</button></div>` : '';
+  $('navbadge').style.display = total?'inline-block':'none'; $('navbadge').textContent = total;
+  document.title = (total?`(${total}) `:'')+'Kanima (protótipo)';
+  renderNotif(pend, baixos);
+  // grade da semana
+  let html='';
+  for (let i=0;i<6;i++){
+    const d=addDias(semana,i), k=iso(d);
+    const lista=aulas.filter(a=>a.data===k).sort((a,b)=>a.hora.localeCompare(b.hora));
+    html+=`<div class="col ${k===iso(HOJE)?'today':''} ${k===selecionado?'sel':''}">
+      <button class="dayh" data-dia="${k}">${DIAS[d.getDay()]}<b>${d.getDate()}</b></button>
+      ${lista.map(a=>{const al=alunos[a.aluno];return `<button class="chip ${a.status} ${pendente(a)?'pend':''}" data-dia="${k}" style="--c:${al.c};--cs:${al.cs}"><span class="h">${pendente(a)?'⏳ ':''}${a.hora}</span>${al.nome} · ${a.dur}min</button>`}).join('')}
+    </div>`;
+  }
+  $('week').innerHTML=html;
+  document.querySelectorAll('[data-dia]').forEach(el=>el.onclick=()=>{selecionado=el.dataset.dia;render();});
+  renderLado();
+}
+
+function ver(v){
+  $('viewAgenda').style.display = v==='agenda'?'block':'none';
+  $('viewNotif').style.display = v==='notif'?'block':'none';
+  $('nav-agenda').classList.toggle('on',v==='agenda'); $('nav-notif').classList.toggle('on',v==='notif');
+}
+function renderNotif(pend, baixos){
+  let h=`<header class="top"><h1>Notificações</h1></header><div class="sub" style="color:var(--muted);margin:-8px 0 18px">Ações necessárias. Cada item some sozinho quando você resolve.</div>`;
+  h+=`<div class="grupo"><h2>⏳ Aulas aguardando registro ${pend.length?`<span class="badge">${pend.length}</span>`:''}</h2>`;
+  h+= pend.length ? pend.map(a=>`<div class="nrow warn"><div class="who">${alunos[a.aluno].nome}<span>${fmt(a.data)} às ${a.hora} · ${a.dur} min · já passou e não foi marcada</span></div>
+      <button class="btn primary" onclick="abrirRealizada(${a.id})">✅ Realizada</button>
+      <button class="btn" onclick="abrirFalta(${a.id})">🚫 Falta</button>
+      <button class="btn" onclick="abrirRemarcar(${a.id})">🔄 Remarcar</button>
+      <button class="btn danger" onclick="abrirCancelar(${a.id})">Cancelar</button>
+      <button class="btn" onclick="irPara('${a.data}');ver('agenda')">Ver na agenda</button></div>`).join('')
+    : '<div class="okbox">✅ Nenhuma aula aguardando registro.</div>';
+  h+='</div>';
+  h+=`<div class="grupo"><h2>💰 Saldo para cobrar ${baixos.length?`<span class="badge">${baixos.length}</span>`:''}</h2>`;
+  h+= baixos.length ? baixos.sort((x,y)=>x[1].saldo-y[1].saldo).map(([k,al])=>`<div class="nrow ${al.saldo<0?'bad':'warn'}"><div class="who">${al.nome}<span>Saldo de ${num(al.saldo)} crédito(s) ${al.saldo<0?'· está devendo aulas':'· abaixo do limite de alerta (1)'}</span></div>
+      <button class="btn primary" onclick="toast('Abriria a tela Registrar pagamento de ${al.nome} (ainda a desenhar).')">Registrar pagamento</button>
+      <button class="btn" onclick="toast('Abriria a ficha e o extrato de ${al.nome} (ainda a desenhar).')">Ver extrato</button></div>`).join('')
+    : '<div class="okbox">✅ Todos os alunos com saldo em dia.</div>';
+  h+='</div>';
+  $('viewNotif').innerHTML=h;
+}
+function irPara(k){ selecionado=k; semana=inicioSemana(fromIso(k)); render(); }
+const rotulo = {agendada:'Agendada',realizada:'Realizada',cancelada:'Cancelada',falta_aluno:'Falta do aluno',remarcada:'Remarcada'};
+function renderLado(){
+  const lista=aulas.filter(a=>a.data===selecionado).sort((a,b)=>a.hora.localeCompare(b.hora));
+  const titulo = selecionado===iso(HOJE)?'Hoje':fmt(selecionado);
+  let h=`<h2>${titulo}</h2><div class="sub">${fmt(selecionado)} · ${lista.length} aula(s)</div>`;
+  if(!lista.length) h+='<div class="empty">Sem aulas neste dia.</div>';
+  lista.forEach(a=>{
+    const al=alunos[a.aluno]; const cls=al.saldo<0?'neg':al.saldo<1?'low':'';
+    h+=`<div class="item"><div class="row"><span class="nome">${a.hora} · ${al.nome}</span><span class="tag ${pendente(a)?'pend':a.status}">${pendente(a)?'⏳ Sem registro':rotulo[a.status]}</span></div>
+      <div class="meta">${a.dur} min · ${num(a.cred)} crédito(s)${a.serie?' · 🔁 série':' · avulsa'}${a.conteudo?'<br>📝 '+a.conteudo:''}${a.motivo?'<br>💬 Motivo: '+a.motivo:''}</div>
+      <div class="saldo ${cls}">Saldo: ${num(al.saldo)} crédito(s)</div>`;
+    if(a.status==='agendada') h+=`<div class="acts">
+      <button class="btn primary" onclick="abrirRealizada(${a.id})">✅ Realizada</button>
+      <button class="btn" onclick="abrirFalta(${a.id})">🚫 Falta</button>
+      <button class="btn" onclick="abrirRemarcar(${a.id})">🔄 Remarcar</button>
+      <button class="btn danger" onclick="abrirCancelar(${a.id})">Cancelar</button></div>`;
+    h+='</div>';
+  });
+  $('side').innerHTML=h;
+}
+
+function modal(html){ $('modal').innerHTML=html; $('ov').classList.add('on'); }
+function fechar(){ $('ov').classList.remove('on'); }
+function toast(t){ const el=$('toast'); el.textContent=t; el.style.display='block'; clearTimeout(toast.t); toast.t=setTimeout(()=>el.style.display='none',3800); }
+$('ov').onclick = e => { if(e.target.id==='ov') fechar(); };
+const get = id => aulas.find(a=>a.id===id);
+
+function abrirRealizada(id){
+  const a=get(id), al=alunos[a.aluno];
+  modal(`<h3>Registrar aula · ${al.nome}</h3><div class="sub">${fmt(a.data)} às ${a.hora} · ${a.dur} min</div>
+    <label>Resumo do conteúdo (inclua o vocabulário)</label>
+    <textarea id="f-cont" placeholder="Ex.: Dinossauros — herbivore, carnivore, meteor..."></textarea>
+    <label>Jogo / atividade usada</label><input id="f-jogo" placeholder="Ex.: jogo interativo dos dinossauros">
+    <div class="two"><div><label>Créditos da aula</label><input id="f-cred" type="number" step="0.5" value="${a.cred}"></div>
+    <div><label>Observação sobre o aluno</label><input id="f-obs" placeholder="Opcional"></div></div>
+    <div class="hint">Ao salvar, o sistema gera um lançamento de −<span id="hint-c">${num(a.cred)}</span> crédito(s) para ${al.nome}.</div>
+    <div class="foot"><button class="btn" onclick="fechar()">Voltar</button><button class="btn primary" onclick="salvarRealizada(${id})">Salvar aula</button></div>`);
+  $('f-cred').oninput=e=>$('hint-c').textContent=num(e.target.value||0);
+}
+function salvarRealizada(id){
+  const a=get(id), al=alunos[a.aluno], c=parseFloat($('f-cred').value)||0;
+  a.status='realizada'; a.cred=c; a.conteudo=$('f-cont').value.trim()||'(sem resumo)';
+  al.saldo=Math.round((al.saldo-c)*100)/100; fechar(); render();
+  toast(`Aula salva. Lançamento de −${num(c)} crédito(s). Saldo de ${al.nome}: ${num(al.saldo)}.`);
+}
+const MOTIVOS_CANC = ['Doença','Viagem / compromisso','Feriado','Imprevisto do professor','Outro'];
+const motivoCampos = (lista) => `<div class="two"><div><label>Quem cancelou/pediu?</label><select id="f-quem"><option>Aluno / responsável</option><option>Professor</option></select></div>
+    <div><label>Motivo</label><select id="f-motivo">${lista.map(m=>`<option>${m}</option>`).join('')}</select></div></div>
+    <label>Detalhe (opcional)</label><input id="f-motivo-det" placeholder="Ex.: avisou pelo WhatsApp">`;
+const lerMotivo = () => { const det=$('f-motivo-det').value.trim(); return $('f-quem').value+': '+$('f-motivo').value+(det?' — '+det:''); };
+const MOTIVOS = ['Doença','Viagem / compromisso da família','Esqueceu da aula','Avisou com antecedência','Não avisou','Outro'];
+function abrirFalta(id){
+  const a=get(id), al=alunos[a.aluno];
+  modal(`<h3>Falta do aluno · ${al.nome}</h3><div class="sub">${fmt(a.data)} às ${a.hora}</div>
+    <label>Motivo</label>
+    <select id="f-motivo">${MOTIVOS.map(m=>`<option>${m}</option>`).join('')}</select>
+    <label>Detalhe (opcional)</label><input id="f-motivo-det" placeholder="Ex.: avisou pelo WhatsApp no mesmo dia">
+    <label class="check" style="margin-top:14px"><input type="checkbox" id="f-cobrar" ${al.cobrarFalta?'checked':''}> Descontar o crédito desta aula</label>
+    <div class="hint">Padrão do aluno: ${al.cobrarFalta?'cobra':'não cobra'} falta. Você pode mudar só para esta aula.</div>
+    <div class="foot"><button class="btn" onclick="fechar()">Voltar</button><button class="btn primary" onclick="salvarFalta(${id})">Confirmar falta</button></div>`);
+}
+function salvarFalta(id){
+  const a=get(id), al=alunos[a.aluno], cobra=$('f-cobrar').checked;
+  const det=$('f-motivo-det').value.trim();
+  a.status='falta_aluno'; a.motivo=$('f-motivo').value+(det?' — '+det:'');
+  if(cobra){ al.saldo=Math.round((al.saldo-a.cred)*100)/100; }
+  fechar(); render();
+  toast(cobra?`Falta registrada. Lançamento de −${num(a.cred)} crédito(s).`:'Falta registrada, sem desconto de crédito.');
+}
+function abrirCancelar(id){
+  const a=get(id), al=alunos[a.aluno];
+  modal(`<h3>Cancelar aula?</h3><div class="sub">${al.nome} · ${fmt(a.data)} às ${a.hora}</div>
+    ${motivoCampos(MOTIVOS_CANC)}
+    <div class="hint">A aula fica como <b>cancelada</b> (não é apagada) e não gera lançamento. As outras semanas da série não mudam.</div>
+    <div class="foot"><button class="btn" onclick="fechar()">Voltar</button><button class="btn danger" onclick="cancelar(${id})">Cancelar aula</button></div>`);
+}
+function cancelar(id){ const a=get(id); a.motivo=lerMotivo(); a.status='cancelada'; fechar(); render(); toast('Aula cancelada. Nenhum lançamento gerado.'); }
+function abrirRemarcar(id){
+  const a=get(id), al=alunos[a.aluno];
+  modal(`<h3>Remarcar · ${al.nome}</h3><div class="sub">Aula atual: ${fmt(a.data)} às ${a.hora}</div>
+    <div class="two"><div><label>Nova data</label><input type="date" id="f-data" value="${a.data}"></div>
+    <div><label>Nova hora</label><input type="time" id="f-hora" value="${a.hora}"></div></div>
+    ${motivoCampos(['Compromisso do aluno','Compromisso do professor','Feriado','Doença','Outro'])}
+    <div class="hint">A aula atual vira <b>remarcada</b> e é criada uma nova aula agendada, ligada a ela. A série continua igual nas outras semanas.</div>
+    <div class="foot"><button class="btn" onclick="fechar()">Voltar</button><button class="btn primary" onclick="remarcar(${id})">Remarcar</button></div>`);
+}
+function remarcar(id){
+  const a=get(id), data=$('f-data').value, hora=$('f-hora').value;
+  if(!data||!hora) return;
+  a.status='remarcada'; a.motivo=lerMotivo();
+  aulas.push({id:nextId++, aluno:a.aluno, data, hora, dur:a.dur, cred:a.cred, status:'agendada', serie:false, remarcadaDe:a.id});
+  selecionado=data; semana=inicioSemana(fromIso(data)); fechar(); render();
+  toast(`Aula remarcada para ${fmt(data)} às ${hora}.`);
+}
+$('nova').onclick=()=>{
+  const ontem=iso(addDias(HOJE,-1));
+  const dflt = selecionado;
+  modal(`<h3>Nova aula</h3><div class="sub">Aula fora do horário fixo. Se ela já aconteceu e você esqueceu de cadastrar, escolha "Registrar aula que já aconteceu".</div>
+    <div class="seg" id="f-modo">
+      <label class="on"><input type="radio" name="modo" value="futura" checked> Agendar aula</label>
+      <label><input type="radio" name="modo" value="passada"> Registrar aula que já aconteceu</label>
+    </div>
+    <label>Aluno</label><select id="f-aluno">${Object.entries(alunos).map(([k,v])=>`<option value="${k}">${v.nome}</option>`).join('')}</select>
+    <div class="two"><div><label>Data</label><input type="date" id="f-data" value="${dflt}"></div>
+    <div><label>Hora</label><input type="time" id="f-hora" value="15:00"></div></div>
+    <div id="f-dup"></div>
+    <div id="f-passada">
+      <label>O que aconteceu?</label>
+      <select id="f-res"><option value="realizada">Aula realizada</option><option value="falta_aluno">Falta do aluno</option></select>
+      <div id="f-res-real">
+        <label>Resumo do conteúdo (inclua o vocabulário)</label><textarea id="f-cont"></textarea>
+        <div class="two"><div><label>Créditos</label><input id="f-cred" type="number" step="0.5" value="1"></div>
+        <div><label>Duração (min)</label><input id="f-dur" type="number" value="60"></div></div>
+      </div>
+      <div id="f-res-falta" style="display:none">
+        <label>Motivo</label><select id="f-motivo">${MOTIVOS.map(m=>`<option>${m}</option>`).join('')}</select>
+        <label class="check" style="margin-top:12px"><input type="checkbox" id="f-cobrar"> Descontar o crédito desta aula</label>
+      </div>
+      <div class="hint" id="f-hint"></div>
+      <div id="f-old"></div>
+    </div>
+    <div class="foot"><button class="btn" onclick="fechar()">Voltar</button><button class="btn primary" onclick="criarAvulsa()">Salvar</button></div>`);
+  const upd=()=>{
+    const modo=document.querySelector('input[name=modo]:checked').value, k=$('f-aluno').value, d=$('f-data').value, al=alunos[k];
+    document.querySelectorAll('#f-modo label').forEach(l=>l.classList.toggle('on',l.querySelector('input').checked));
+    $('f-passada').style.display = modo==='passada'?'block':'none';
+    if(modo!==upd.modoAnt){ if(modo==='passada' && $('f-data').value>=iso(HOJE)) $('f-data').value=ontem; upd.modoAnt=modo; }
+    // já existe aula da série nesse dia?
+    const ex=aulas.find(a=>a.aluno===k && a.data===d && a.status==='agendada');
+    $('f-dup').innerHTML = ex ? `<div class="hint" style="background:var(--warn-soft);color:var(--warn)">⚠️ ${al.nome} já tem uma aula agendada em ${fmt(d)} às ${ex.hora} (${ex.serie?'da série':'avulsa'}). Para não duplicar, registre nela. <button class="btn" style="margin-left:6px" onclick="usarExistente(${ex.id})">Registrar nessa aula</button></div>` : '';
+    const res=$('f-res').value;
+    $('f-res-real').style.display = res==='realizada'?'block':'none';
+    $('f-res-falta').style.display = res==='falta_aluno'?'block':'none';
+    if(res==='falta_aluno' && !upd.tocou) $('f-cobrar').checked = al.cobrarFalta;
+    const c=parseFloat($('f-cred').value)||0;
+    $('f-hint').textContent = res==='realizada' ? `Ao salvar, gera lançamento de −${num(c)} crédito(s) para ${al.nome}, com a data da aula (${fmt(d)}).` : 'Falta: o crédito só é descontado se a opção acima estiver marcada.';
+    const dias=Math.round((HOJE-fromIso(d))/86400000);
+    $('f-old').innerHTML = dias>60 ? `<div class="hint" style="background:var(--bad-soft);color:var(--bad)">⚠️ Esta data é de ${dias} dias atrás. Confirme se está correta antes de salvar.</div>` : '';
+  };
+  document.querySelectorAll('#modal input, #modal select').forEach(el=>el.addEventListener('input',e=>{ if(e.target.id==='f-cobrar') upd.tocou=true; upd(); }));
+  upd();
+};
+function usarExistente(id){ fechar(); abrirRealizada(id); }
+function criarAvulsa(){
+  const k=$('f-aluno').value, al=alunos[k], data=$('f-data').value, hora=$('f-hora').value;
+  if(!data||!hora) return;
+  const modo=document.querySelector('input[name=modo]:checked').value;
+  if(modo==='futura'){
+    aulas.push({id:nextId++, aluno:k, data, hora, dur:60, cred:1, status:'agendada', serie:false});
+    irPara(data); fechar(); toast('Aula avulsa agendada.'); return;
+  }
+  const res=$('f-res').value, cred=parseFloat($('f-cred').value)||0, dur=parseInt($('f-dur').value)||60;
+  const nova={id:nextId++, aluno:k, data, hora, dur, cred, status:res, serie:false};
+  if(res==='realizada'){
+    nova.conteudo=$('f-cont').value.trim()||'(sem resumo)';
+    al.saldo=Math.round((al.saldo-cred)*100)/100;
+    toast(`Aula registrada em ${fmt(data)}. Lançamento de −${num(cred)} crédito(s). Saldo de ${al.nome}: ${num(al.saldo)}.`);
+  } else {
+    nova.motivo=$('f-motivo').value;
+    if($('f-cobrar').checked){ al.saldo=Math.round((al.saldo-cred)*100)/100; }
+    toast('Falta registrada em '+fmt(data)+'.');
+  }
+  aulas.push(nova); irPara(data); fechar();
+}
+$('prev').onclick=()=>{semana=addDias(semana,-7);selecionado=iso(semana);render();};
+$('next').onclick=()=>{semana=addDias(semana,7);selecionado=iso(semana);render();};
+$('hoje').onclick=()=>{semana=inicioSemana(HOJE);selecionado=iso(HOJE);render();};
+render();
+</script>
+</body>
+</html>

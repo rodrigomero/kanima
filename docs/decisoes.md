@@ -110,3 +110,8 @@ Registro das decisões de modelagem do Kanima, com o motivo de cada uma. Novas d
 **Data:** 2026-12-01 · **Autor:** Rodrigo
 **Decisão:** as mensagens de commit começam com um gitmoji seguido do tipo (ex.: `📝 docs:`, `✨ feat:`, `🐛 fix:`, `🗃️ db:`). Vale para os dois devs e para os dois Claudes. A lista de emojis está no `CLAUDE.md`.
 **Motivo:** deixar o histórico mais fácil de ler e padronizado entre Davi e Rodrigo.
+
+### Motivo na aula e registro de aula esquecida
+**Data:** 2026-12-01 · **Autor:** Rodrigo
+**Decisão:** a tabela Aula ganha o campo opcional `motivo` (texto), usado em falta, cancelamento e remarcação. Aula esquecida: a da série fica `agendada` e aparece como "sem registro"; a que nunca foi cadastrada pode ser criada já como `realizada` ou `falta_aluno`, com a data real e lançamento nessa data, avisando se já existe aula agendada do aluno no dia. Modelo alterado com confirmação do usuário.
+**Motivo:** guardar por que a aula não aconteceu (e quem cancelou) e tornar fácil corrigir esquecimentos sem duplicar aulas nem distorcer o extrato.
