@@ -1,0 +1,82 @@
+# CLAUDE.md — Kanima
+
+## 🎯 O que é o Kanima
+
+Plataforma web que ajuda **professores particulares autônomos** a organizar a própria rotina: alunos, responsáveis, horários, registro de aulas e **cobrança**.
+
+- **Quem usa:** somente professores. Cada professor tem login próprio e só ele acessa seus dados.
+- **Quem não usa:** alunos e responsáveis não têm login. São apenas cadastros feitos pelo professor.
+- **Problema central:** o valor que os pais pagam nem sempre bate com o valor nominal da aula. Por isso o sistema trabalha com **créditos**, não com reais, para controlar o saldo de aulas de cada aluno.
+
+### Persona de referência
+
+O Davi é professor particular de **inglês para crianças**. As aulas são **temáticas** (dinossauros, sistema solar, Egito Antigo etc.) e usam **jogos interativos**. O registro de cada aula é um resumo curto do conteúdo com o vocabulário em inglês trabalhado. A plataforma também deve atender professores de outras matérias (matemática, português, música, geografia, história etc.).
+
+Nome escolhido entre ~90 opções (finalistas citadas: Prumo, Cadência, Lumio, Sabiá, Farol, Trilha, Aprumo, Plena).
+
+## 👥 Como trabalhamos
+
+- Projeto feito em **dupla: Davi e Rodrigo**, cada um com sua própria conta Claude e seu computador.
+- **O repositório no GitHub é a fonte única da verdade.** Este `CLAUDE.md` e a pasta `docs/` são o contexto compartilhado — a conversa e a memória de cada Claude **não** são compartilhadas entre eles.
+- Toda decisão nova ou alterada **precisa ser registrada** em [`docs/decisoes.md`](./docs/decisoes.md) (e aqui, se for importante) e commitada, para o outro receber no próximo `git pull`.
+- Fluxo de git: cada um trabalha em **sua branch**, abre **pull request**, o outro revisa. Nada direto na `main`.
+- **Antes de começar qualquer tarefa:** `git pull` e leia este arquivo.
+
+### Preferências de resposta do Claude
+
+- Responder em **português**.
+- Usar **emojis** para facilitar a leitura.
+- Fazer **perguntas de esclarecimento** antes de respostas longas ou de mudanças grandes.
+- **Não alterar o modelo do banco** sem confirmar com o usuário: ele está fechado.
+
+## 🗄️ Modelo do banco (resumo)
+
+**Modelo fechado.** Detalhe completo em [`docs/banco.md`](./docs/banco.md).
+
+- 5 tabelas: **Professor, Responsável, Aluno, Aula, Lançamento**. Banco: **PostgreSQL**.
+- Toda tabela de dados tem `professor_id`; isolamento reforçado por **Row Level Security**.
+- **IDs em UUID.** Dinheiro em `numeric(10,2)`, créditos em `numeric(6,2)`. **Nunca `float`.**
+- O **saldo de créditos de um aluno não é um campo** — é a soma dos lançamentos dele (tabela Lançamento funciona como livro-razão).
+- **Lançamento nunca é editado nem apagado.** Correções geram novos lançamentos (estorno ou ajuste).
+- Login por e-mail/senha com hash — ou serviço pronto (ver "Em aberto").
+
+## ⚖️ Regras de negócio (resumo)
+
+Detalhe completo, com exemplos e extrato de aluno, na seção "⚖️ Regras de negócio" de [`docs/banco.md`](./docs/banco.md).
+
+1. Saldo = soma dos créditos dos lançamentos do aluno. Pode ser positivo ou negativo.
+2. Pagamento: o professor informa quantos créditos o valor pago vale, mesmo que fuja do nominal.
+3. Aula realizada gera automaticamente um lançamento de −1 crédito (ou o valor definido na aula).
+4. Créditos aceitam decimais (ex.: 0,5 para aula de 30 min).
+5. Editar aula não apaga lançamento: gera estorno (+1) ou novo lançamento (−1), conforme o caso.
+6. Editar aula com mais de 60 dias mostra aviso antes de salvar.
+7. Falta do aluno desconta ou não crédito, conforme `cobrar_falta` (do aluno ou da aula).
+8. Aula remarcada liga à nova aula via `remarcada_para_id`.
+9. Alerta quando o saldo do aluno fica abaixo do `limite_alerta` (padrão 1).
+10. Relatório de diferença: quanto o professor recebeu acima/abaixo do valor nominal, por aluno e período.
+11. O sistema deve mostrar receita real (recebida) separada da receita "esperada" (nominal).
+
+## ✅ Decisões importantes já tomadas
+
+Lista completa com o motivo de cada uma em [`docs/decisoes.md`](./docs/decisoes.md). Destaques:
+
+- Livro-razão de créditos ligado ao Aluno, saldo sempre derivado (nunca salvo).
+- Créditos desacoplados do dinheiro — o professor decide o valor de cada pagamento em créditos.
+- Edição nunca apaga: sempre gera estorno ou novo lançamento.
+- Um único responsável pagador por aluno (FK simples, sem tabela de vínculo).
+- UUID + Row Level Security no PostgreSQL.
+
+## ❓ Em aberto — não decidir sem o usuário
+
+- **Stack:** framework do front e do back, hospedagem.
+- **Serviço de login:** próprio (hash) ou pronto (Supabase Auth, Firebase Auth, Auth0).
+- Onde guardar os arquivos de comprovante Pix.
+- Telas e fluxos da interface.
+- Formato e conteúdo dos relatórios além do relatório de diferença.
+- Agenda/horários: como o professor organiza a rotina (citado no escopo, ainda sem modelagem).
+
+## 📚 Documentação detalhada
+
+- [`docs/banco.md`](./docs/banco.md) — modelo completo do banco, campos, relações, regras de negócio, exemplo de extrato e dados de teste.
+- [`docs/decisoes.md`](./docs/decisoes.md) — registro de decisões (ADR simplificado), uma entrada por decisão, com o motivo.
+- [`docs/glossario.md`](./docs/glossario.md) — termos do domínio (crédito, saldo, lançamento, estorno, valor nominal, responsável pagador etc.).
