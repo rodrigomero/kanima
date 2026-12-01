@@ -139,6 +139,14 @@
   .tag.t-estorno { background:var(--warn-soft); color:var(--warn); } .tag.t-ajuste { background:#f3e8f8; color:#8a3ea8; }
   tr.estornado td { opacity:.55; }
   .pos { color:var(--ok); font-weight:600; } .negc { color:var(--bad); font-weight:600; }
+  .chip.hf { cursor:pointer; }
+  .chip.hf.fim { opacity:.45; }
+  tr.fim td { opacity:.55; }
+  .warnbox { background:var(--warn-soft); color:var(--warn); border-radius:8px; padding:8px 10px; font-size:13px; margin-top:12px; }
+  .dias { display:flex; gap:6px; flex-wrap:wrap; margin-top:4px; }
+  .dias label { margin:0; border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-weight:400; cursor:pointer; }
+  .dias label.on { border-color:var(--accent); background:var(--accent-soft); }
+  .dias input { width:auto; margin-right:4px; }
   .proto { background:#fff8e1; border:1px dashed #d9b44a; color:#7a5b00; border-radius:8px; padding:8px 12px; font-size:13px; margin-bottom:16px; }
 </style>
 </head>
@@ -150,8 +158,8 @@
     <a id="nav-notif" onclick="ver('notif')">🔔 Notificações<span class="badge" id="navbadge" style="display:none"></span></a>
     <a id="nav-alunos" onclick="ver('alunos')">🧒 Alunos</a>
     <a class="off">💰 Pagamentos</a>
-    <a class="off">🔁 Horários fixos</a>
-    <small>Protótipo: Agenda, Notificações e Alunos estão clicáveis. Dados fictícios.</small>
+    <a id="nav-horarios" onclick="ver('horarios')">🔁 Horários fixos</a>
+    <small>Protótipo: Agenda, Notificações, Alunos e Horários fixos estão clicáveis. Dados fictícios.</small>
   </nav>
   <main>
     <div class="proto">🧪 Protótipo de layout. Nada é salvo: ao recarregar a página, tudo volta ao início.</div>
@@ -174,6 +182,7 @@
     <div id="viewNotif" style="display:none"></div>
     <div id="viewAlunos" style="display:none"></div>
     <div id="viewFicha" style="display:none"></div>
+    <div id="viewHorarios" style="display:none"></div>
   </main>
 </div>
 
@@ -215,17 +224,29 @@ const horarios = [
   {aluno:'lia',   dia:5, hora:'14:00', dur:60, cred:1},
   {aluno:'clara', dia:4, hora:'17:00', dur:60, cred:1},
 ];
-// gerar_aulas_agendadas: de 1 semana atrás até 4 semanas à frente
+horarios.forEach((h,i)=>{ h.id=i+1; h.vigenteDe='2025-01-01'; h.vigenteAte=null; });
+const vigente = (h,k) => k>=h.vigenteDe && (!h.vigenteAte || k<=h.vigenteAte);
+// gerar_aulas_agendadas: de 4 semanas atrás até 4 semanas à frente
 let aulas = [], nextId = 1;
 for (let d = addDias(HOJE,-28); d <= addDias(HOJE,28); d = addDias(d,1)) {
   horarios.forEach(h => { if (h.dia === d.getDay()) {
-    aulas.push({id:nextId++, aluno:h.aluno, data:iso(d), hora:h.hora, dur:h.dur, cred:h.cred,
+    aulas.push({id:nextId++, aluno:h.aluno, data:iso(d), hora:h.hora, dur:h.dur, cred:h.cred, horarioId:h.id, ocorrencia:iso(d)+' '+h.hora,
       status: d < HOJE ? 'realizada' : 'agendada', serie:true});
   }});
 }
 aulas.find(a => a.data==='2026-11-27' && a.aluno==='lia').status = 'cancelada';
 // 30/11 (Lia) continua 'agendada': a aula passou e o professor esqueceu de registrar
 aulas.find(a => a.data==='2026-11-30' && a.aluno==='lia').status = 'agendada';
+// gerar_aulas_agendadas(ate): idempotente, usa (horarioId, ocorrencia) para nunca duplicar
+function gerarFuturas(){
+  let n=0;
+  for (let d=HOJE; d<=addDias(HOJE,28); d=addDias(d,1)) horarios.forEach(h=>{
+    const k=iso(d), oc=k+' '+h.hora;
+    if(h.dia===d.getDay() && vigente(h,k) && alunos[h.aluno].ativo && !aulas.some(a=>a.horarioId===h.id && a.ocorrencia===oc)){
+      aulas.push({id:nextId++, aluno:h.aluno, data:k, hora:h.hora, dur:h.dur, cred:h.cred, horarioId:h.id, ocorrencia:oc, status:'agendada', serie:true}); n++;
+    }});
+  return n;
+}
 const pendente = a => a.status==='agendada' && fromIso(a.data) < HOJE;
 // semente do livro-razão: aulas realizadas (−) e pagamentos (+) para chegar aos saldos de exemplo
 aulas.filter(a=>a.status==='realizada').forEach(a=>lancar(a.aluno,'aula',-a.cred,a.data,'Aula de '+fmt(a.data),{aulaId:a.id}));
@@ -252,7 +273,7 @@ function render(){
   $('pendbox').innerHTML = pend.length ? `<div class="bar">⏳ <b>${pend.length} aula${pend.length>1?'s':''} aguardando seu registro.</b> <button class="btn primary" onclick="ver('notif')">Ver ações necessárias</button></div>` : '';
   $('navbadge').style.display = total?'inline-block':'none'; $('navbadge').textContent = total;
   document.title = (total?`(${total}) `:'')+'Kanima (protótipo)';
-  renderNotif(pend, baixos, aniv); renderAlunos(); renderFicha();
+  renderNotif(pend, baixos, aniv); renderAlunos(); renderHorarios(); renderFicha();
   // grade da semana
   let html='';
   for (let i=0;i<6;i++){
@@ -270,9 +291,10 @@ function render(){
 
 let fichaAtual=null, filtro={busca:'',alerta:false,inativos:false};
 function ver(v){
-  ['agenda','notif','alunos','ficha'].forEach(x=>{ const el=$('view'+x[0].toUpperCase()+x.slice(1)); if(el) el.style.display = x===v?'block':'none'; });
+  ['agenda','notif','alunos','ficha','horarios'].forEach(x=>{ const el=$('view'+x[0].toUpperCase()+x.slice(1)); if(el) el.style.display = x===v?'block':'none'; });
   $('nav-agenda').classList.toggle('on',v==='agenda'); $('nav-notif').classList.toggle('on',v==='notif');
-  $('nav-alunos').classList.toggle('on',v==='alunos'||v==='ficha');
+  $('nav-alunos').classList.toggle('on',v==='alunos'||v==='ficha'); $('nav-horarios').classList.toggle('on',v==='horarios');
+  if(v==='agenda') gerarFuturas();
 }
 function verFicha(k){ fichaAtual=k; renderFicha(); ver('ficha'); window.scrollTo(0,0); }
 const idadeEm = (nasc, ref) => { const n=fromIso(nasc); let i=ref.getFullYear()-n.getFullYear(); if(ref.getMonth()<n.getMonth()||(ref.getMonth()===n.getMonth()&&ref.getDate()<n.getDate())) i--; return i; };
@@ -285,7 +307,7 @@ function aniversarios(){ // hoje e próximos 7 dias
 }
 const fmtData = d => d.split('-').reverse().join('/');
 const classeSaldo = al => al.saldo<0?'neg':al.saldo<al.limite?'low':'';
-const horariosTxt = k => horarios.filter(h=>h.aluno===k).map(h=>DIAS[h.dia]+' '+h.hora).join(' · ')||'—';
+const horariosTxt = k => horarios.filter(h=>h.aluno===k && vigente(h,iso(HOJE))).map(h=>DIAS[h.dia]+' '+h.hora).join(' · ')||'—';
 
 function renderAlunos(){
   const f=filtro;
@@ -343,7 +365,7 @@ function renderFicha(){
       <button class="btn" onclick="alternarAtivo('${k}')">${al.ativo?'Desativar aluno':'Reativar aluno'}</button></div></div>
       <div class="saldobox ${cs}"><small>Saldo</small><div class="n">${num(al.saldo)}</div><small>crédito(s)${al.saldo<0?' · devendo aulas':''}</small>
         <div class="acts" style="justify-content:center"><button class="btn primary" onclick="abrirPagamento('${k}')">+ Registrar pagamento</button></div></div></div>
-    <div class="sec"><h2>🔁 Horários fixos <button class="btn" onclick="toast('A tela de horários fixos ainda será desenhada.')">Gerenciar</button></h2><div>${horariosTxt(k)}</div></div>
+    <div class="sec"><h2>🔁 Horários fixos <button class="btn" onclick="filtroH.aluno='${k}';render();ver('horarios')">Gerenciar</button></h2><div>${horariosTxt(k)}</div></div>
     <div class="sec"><h2>📒 Extrato de créditos <button class="btn" onclick="abrirAjuste('${k}')">Ajuste manual</button></h2>
     <table class="t"><thead><tr><th>Data</th><th>Tipo</th><th>Descrição</th><th class="r">Créditos</th><th class="r">Valor pago</th><th class="r">Saldo após</th><th></th></tr></thead><tbody>
     ${ord.slice().reverse().map(l=>`<tr class="${estornados.has(l.id)?'estornado':''}"><td>${fmt(l.data)}</td><td><span class="tag t-${l.tipo}">${rotT[l.tipo]}</span></td>
@@ -354,6 +376,97 @@ function renderFicha(){
       <td class="r">${l.tipo!=='estorno'&&!estornados.has(l.id)?`<button class="btn" style="padding:3px 8px;font-size:12px" onclick="abrirEstorno(${l.id})">Estornar</button>`:''}</td></tr>`).join('')}
     </tbody></table>
     <div class="meta" style="margin-top:8px">🔒 Lançamentos nunca são editados nem apagados. Correções geram um novo lançamento (estorno ou ajuste).</div></div>`;
+}
+
+let filtroH={aluno:'',encerrados:false};
+const fimH = h => h.vigenteAte && h.vigenteAte < iso(HOJE);
+const futurasH = h => aulas.filter(a=>a.horarioId===h.id && a.status==='agendada' && a.data>=iso(HOJE));
+const horaFim = (hora,dur) => { const [x,y]=hora.split(':').map(Number); const t=x*60+y+dur; return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'); };
+const minutos = hora => { const [x,y]=hora.split(':').map(Number); return x*60+y; };
+function conflitos(dia,hora,dur,ignorarId,ate,de){
+  return horarios.filter(h=>h.id!==ignorarId && h.dia===dia && !fimH(h) && alunos[h.aluno].ativo
+    && minutos(h.hora)<minutos(hora)+dur && minutos(hora)<minutos(h.hora)+h.dur);
+}
+function renderHorarios(){
+  const lista=horarios.filter(h=>(filtroH.encerrados||!fimH(h)) && (!filtroH.aluno||h.aluno===filtroH.aluno) && alunos[h.aluno].ativo)
+    .sort((a,b)=>(a.dia||7)-(b.dia||7)||a.hora.localeCompare(b.hora));
+  let grade='';
+  for(let d=1; d<=6; d++){
+    const dh=lista.filter(h=>h.dia===d);
+    grade+=`<div class="col"><div class="dayh" style="cursor:default">${DIAS[d]}</div>${dh.map(h=>{const al=alunos[h.aluno];
+      return `<button class="chip hf ${fimH(h)?'fim':''}" style="--c:${al.c};--cs:${al.cs}" onclick="abrirHorario(${h.id})"><span class="h">${h.hora}–${horaFim(h.hora,h.dur)}</span>${al.nome} · ${num(h.cred)} cr.</button>`}).join('')||'<div class="meta">—</div>'}</div>`;
+  }
+  $('viewHorarios').innerHTML=`<header class="top"><h1>Horários fixos</h1><span style="flex:1"></span><button class="btn primary" onclick="abrirHorario()">+ Novo horário</button></header>
+    <div class="sub" style="color:var(--muted);margin:-8px 0 14px">A <b>semana-modelo</b> de cada aluno. A agenda gera as aulas das próximas 4 semanas a partir daqui.</div>
+    <div class="toolbar"><select id="hf-aluno" style="width:220px"><option value="">Todos os alunos</option>${Object.entries(alunos).filter(([k,a])=>a.ativo).map(([k,a])=>`<option value="${k}" ${filtroH.aluno===k?'selected':''}>${a.nome}</option>`).join('')}</select>
+      <label class="check"><input type="checkbox" id="hf-enc" ${filtroH.encerrados?'checked':''}> Mostrar encerrados</label></div>
+    <section class="week" style="margin-bottom:18px">${grade}</section>
+    <table class="t"><thead><tr><th>Aluno</th><th>Dia</th><th>Horário</th><th>Duração</th><th class="r">Créditos</th><th>Vigência</th><th class="r">Aulas futuras</th><th></th></tr></thead><tbody>
+    ${lista.map(h=>{const al=alunos[h.aluno];return `<tr class="${fimH(h)?'fim':''}"><td><span class="dot" style="background:${al.c}"></span><b>${al.nome}</b></td><td>${DIAS[h.dia]}</td><td>${h.hora}</td><td>${h.dur} min</td><td class="r">${num(h.cred)}</td>
+      <td>desde ${fmtData(h.vigenteDe)}${h.vigenteAte?'<br>até '+fmtData(h.vigenteAte)+(fimH(h)?' <span class="tag">encerrado</span>':''):''}</td><td class="r">${futurasH(h).length}</td>
+      <td class="r"><button class="btn" onclick="abrirHorario(${h.id})">Editar</button> ${fimH(h)?'':`<button class="btn danger" onclick="abrirEncerrar(${h.id})">Encerrar</button>`}</td></tr>`}).join('')||'<tr><td colspan="8" class="empty">Nenhum horário fixo. Crie o primeiro com "+ Novo horário".</td></tr>'}
+    </tbody></table>`;
+  $('hf-aluno').onchange=e=>{filtroH.aluno=e.target.value;renderHorarios();};
+  $('hf-enc').onchange=e=>{filtroH.encerrados=e.target.checked;renderHorarios();};
+}
+function abrirHorario(id){
+  const h=id?horarios.find(x=>x.id===id):null;
+  const dflt=h||{aluno:filtroH.aluno||Object.keys(alunos).find(k=>alunos[k].ativo),dia:null,hora:'15:00',dur:60,cred:1,vigenteDe:iso(HOJE),vigenteAte:''};
+  modal(`<h3>${h?'Editar horário fixo':'Novo horário fixo'}</h3><div class="sub">${h?alunos[h.aluno].nome+' · a mudança vale só para as aulas futuras ainda agendadas.':'Todo semana, no mesmo dia e hora.'}</div>
+    <label>Aluno</label><select id="h-aluno" ${h?'disabled':''}>${Object.entries(alunos).filter(([k,a])=>a.ativo).map(([k,a])=>`<option value="${k}" ${dflt.aluno===k?'selected':''}>${a.nome}</option>`).join('')}</select>
+    <label>${h?'Dia da semana':'Dias da semana (pode marcar vários)'}</label>
+    <div class="dias" id="h-dias">${[1,2,3,4,5,6,0].map(d=>`<label><input type="${h?'radio':'checkbox'}" name="hd" value="${d}" ${dflt.dia===d?'checked':''}>${DIAS[d]}</label>`).join('')}</div>
+    <div class="two"><div><label>Hora de início</label><input id="h-hora" type="time" value="${dflt.hora}"></div><div><label>Duração (min)</label><input id="h-dur" type="number" step="5" value="${dflt.dur}"></div></div>
+    <div class="two"><div><label>Créditos por aula</label><input id="h-cred" type="number" step="0.5" value="${dflt.cred}"></div><div><label>Vigente desde</label><input id="h-de" type="date" value="${dflt.vigenteDe}" ${h?'disabled':''}></div></div>
+    <label>Vigente até (opcional)</label><input id="h-ate" type="date" value="${dflt.vigenteAte||''}">
+    <div id="h-aviso"></div>
+    <div class="foot"><button class="btn" onclick="fechar()">Voltar</button><button class="btn primary" onclick="salvarHorario(${id||0})">Salvar</button></div>`);
+  let credManual=!!h;
+  const upd=()=>{
+    document.querySelectorAll('#h-dias label').forEach(l=>l.classList.toggle('on',l.querySelector('input').checked));
+    const dias=[...document.querySelectorAll('input[name=hd]:checked')].map(x=>+x.value), hora=$('h-hora').value, dur=parseInt($('h-dur').value)||60;
+    if(!credManual) $('h-cred').value=Math.max(0.5,Math.round(dur/60*2)/2);
+    let av='';
+    dias.forEach(d=>conflitos(d,hora,dur,id).forEach(c=>{ av+=`⚠️ ${DIAS[d]} ${hora}: conflita com ${alunos[c.aluno].nome} (${c.hora}–${horaFim(c.hora,c.dur)}).<br>`; }));
+    if(h){ const n=futurasH(h).length; av+=`ℹ️ ${n} aula(s) futura(s) agendada(s) serão ajustadas. Aulas realizadas, canceladas, com falta ou remarcadas não mudam.`; }
+    $('h-aviso').innerHTML = av?`<div class="warnbox">${av}</div>`:'';
+  };
+  document.querySelectorAll('#modal input').forEach(el=>el.addEventListener('input',e=>{ if(e.target.id==='h-cred') credManual=true; upd(); }));
+  upd();
+}
+function salvarHorario(id){
+  const dias=[...document.querySelectorAll('input[name=hd]:checked')].map(x=>+x.value), hora=$('h-hora').value, dur=parseInt($('h-dur').value)||0, cred=parseFloat($('h-cred').value)||0, ate=$('h-ate').value||null;
+  if(!dias.length||!hora||!dur||!cred){ toast('Escolha o dia, a hora, a duração e os créditos.'); return; }
+  if(id){
+    const h=horarios.find(x=>x.id===id); let ajust=0, mantidas=0;
+    futurasH(h).forEach(a=>{
+      const nd=iso(addDias(fromIso(a.data),dias[0]-h.dia));
+      if(nd<iso(HOJE)){ mantidas++; return; }
+      a.data=nd; a.hora=hora; a.dur=dur; a.cred=cred; a.ocorrencia=nd+' '+hora; ajust++;
+    });
+    Object.assign(h,{dia:dias[0],hora,dur,cred,vigenteAte:ate});
+    const ger=gerarFuturas();
+    fechar(); render(); toast(`Horário atualizado. ${ajust} aula(s) futura(s) ajustada(s)${mantidas?', '+mantidas+' mantida(s) por cair em data passada':''}${ger?'; '+ger+' nova(s) gerada(s)':''}.`);
+    return;
+  }
+  const k=$('h-aluno').value, de=$('h-de').value||iso(HOJE);
+  dias.forEach(d=>horarios.push({id:Math.max(0,...horarios.map(x=>x.id))+1,aluno:k,dia:d,hora,dur,cred,vigenteDe:de,vigenteAte:ate}));
+  const ger=gerarFuturas();
+  fechar(); render(); toast(`${dias.length} horário(s) criado(s) para ${alunos[k].nome}. ${ger} aula(s) agendada(s) gerada(s) nas próximas 4 semanas.`);
+}
+function abrirEncerrar(id){
+  const h=horarios.find(x=>x.id===id), al=alunos[h.aluno];
+  modal(`<h3>Encerrar horário fixo?</h3><div class="sub">${al.nome} · ${DIAS[h.dia]} ${h.hora}</div>
+    <label>Última aula da série</label><input id="e-ate" type="date" value="${iso(HOJE)}">
+    <div class="hint" id="e-hint"></div>
+    <div class="foot"><button class="btn" onclick="fechar()">Voltar</button><button class="btn danger" onclick="encerrar(${id})">Encerrar horário</button></div>`);
+  const upd=()=>{ const n=futurasH(h).filter(a=>a.data>$('e-ate').value).length; $('e-hint').innerHTML=`${n} aula(s) agendada(s) depois dessa data serão <b>canceladas</b> (não apagadas). O histórico e as aulas já realizadas continuam.`; };
+  $('e-ate').oninput=upd; upd();
+}
+function encerrar(id){
+  const h=horarios.find(x=>x.id===id), ate=$('e-ate').value; if(!ate) return;
+  let n=0; futurasH(h).filter(a=>a.data>ate).forEach(a=>{ a.status='cancelada'; a.motivo='Professor: horário fixo encerrado'; n++; });
+  h.vigenteAte=ate; fechar(); render(); toast(`Horário encerrado em ${fmtData(ate)}. ${n} aula(s) futura(s) cancelada(s).`);
 }
 function alternarAtivo(k){ alunos[k].ativo=!alunos[k].ativo; render(); toast(alunos[k].ativo?'Aluno reativado.':'Aluno desativado. O histórico foi mantido.'); }
 
