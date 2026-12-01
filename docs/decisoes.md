@@ -115,3 +115,8 @@ Registro das decisões de modelagem do Kanima, com o motivo de cada uma. Novas d
 **Data:** 2026-12-01 · **Autor:** Rodrigo
 **Decisão:** a tabela Aula ganha o campo opcional `motivo` (texto), usado em falta, cancelamento e remarcação. Aula esquecida: a da série fica `agendada` e aparece como "sem registro"; a que nunca foi cadastrada pode ser criada já como `realizada` ou `falta_aluno`, com a data real e lançamento nessa data, avisando se já existe aula agendada do aluno no dia. Modelo alterado com confirmação do usuário.
 **Motivo:** guardar por que a aula não aconteceu (e quem cancelou) e tornar fácil corrigir esquecimentos sem duplicar aulas nem distorcer o extrato.
+
+### Novos atributos de Aluno e Responsável, e aviso de aniversário
+**Data:** 2026-12-01 · **Autor:** Rodrigo
+**Decisão:** campos opcionais novos. **Aluno:** `data_nascimento`, `temas_interesses`, `objetivo`, `restricoes`. **Responsável:** `forma_pagamento` e `dia_vencimento`. Quem tem `data_nascimento` gera um aviso de aniversário na aba Notificações (no dia e nos 7 dias anteriores, dispensável). Modelo alterado com confirmação do usuário.
+**Motivo:** o professor quer conhecer melhor o aluno (idade, interesses, objetivo, cuidados), planejar aulas temáticas e lembrar aniversários. Forma de pagamento e vencimento ficam no Responsável porque irmãos compartilham o mesmo responsável e o mesmo combinado, evitando preencher e divergir em dois lugares. Texto livre foi escolhido para não limitar o jeito de cada professor.
