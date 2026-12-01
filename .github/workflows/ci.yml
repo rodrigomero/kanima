@@ -10,9 +10,19 @@ jobs:
       run:
         working-directory: app
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.ref }}
+      # Este repositório usa SHA-256; o actions/checkout inicializa em SHA-1 e falha.
+      # Por isso o clone é manual, pelo nome da branch (working-directory = raiz).
+      - name: Clonar o repositório (SHA-256)
+        working-directory: ${{ github.workspace }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          git clone --depth=1 --branch "$BRANCH" \
+            "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" tmp-clone
+          shopt -s dotglob
+          mv tmp-clone/* . && rmdir tmp-clone
       - uses: actions/setup-node@v4
         with:
           node-version: 24
