@@ -50,7 +50,7 @@ jobs:
           mv tmp-clone/* . && rmdir tmp-clone
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 3.5.0
       - name: Subir o banco local
         run: supabase db start
       - name: Aplicar migrations e seed do zero

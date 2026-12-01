@@ -223,7 +223,186 @@ isOneToOne: false
                 }
           }
           Functions: {
-            "usuario_disponivel":
+            "alterar_horario":
+{ Args: { "p_creditos": number,"p_dia_semana": number,"p_duracao_min": number,"p_hora_inicio": string,"p_horario_id": string }; Returns: number
+                           },
+"criar_aula":
+{ Args: { "p_aluno_id": string,"p_cobrar_falta"?: boolean,"p_conteudo"?: string,"p_creditos": number,"p_data_hora": string,"p_duracao_min": number,"p_motivo"?: string,"p_status"?: Database["public"]['Enums']["status_aula"] }; Returns: {
+              "aluno_id": string,
+"atualizado_em": string | null,
+"cobrar_falta": boolean | null,
+"conteudo": string | null,
+"creditos": number,
+"criado_em": string,
+"data_hora": string,
+"disciplina": string | null,
+"duracao_min": number | null,
+"horario_id": string | null,
+"id": string,
+"motivo": string | null,
+"ocorrencia_em": string | null,
+"professor_id": string,
+"remarcada_para_id": string | null,
+"status": Database["public"]['Enums']["status_aula"]
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "aula"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"criar_horarios":
+{ Args: { "p_aluno_id": string,"p_creditos": number,"p_dias": (number)[],"p_duracao_min": number,"p_hora_inicio": string,"p_vigente_ate"?: string,"p_vigente_de": string }; Returns: {
+              "aluno_id": string,
+"creditos": number,
+"criado_em": string,
+"dia_semana": number,
+"duracao_min": number,
+"hora_inicio": string,
+"id": string,
+"professor_id": string,
+"vigente_ate": string | null,
+"vigente_de": string
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "horario"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
+"encerrar_horario":
+{ Args: { "p_horario_id": string,"p_ultima_data": string }; Returns: number
+                           },
+"estornar_lancamento":
+{ Args: { "p_descricao"?: string,"p_lancamento_id": string }; Returns: {
+              "aluno_id": string,
+"aula_id": string | null,
+"comprovante_url": string | null,
+"creditos": number,
+"criado_em": string,
+"data": string,
+"descricao": string | null,
+"estorno_de_id": string | null,
+"id": string,
+"professor_id": string,
+"tipo": Database["public"]['Enums']["tipo_lancamento"],
+"valor_nominal": number | null,
+"valor_pago": number | null
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "lancamento"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"gerar_aulas_agendadas":
+{ Args: { "p_ate": string }; Returns: number
+                           },
+"receita_mensal":
+{ Args: { "p_fim": string,"p_inicio": string }; Returns: {
+              "diferenca": number,"mes": string,"valor_esperado": number,"valor_recebido": number
+            }[]
+                           },
+"registrar_ajuste":
+{ Args: { "p_aluno_id": string,"p_creditos": number,"p_data": string,"p_descricao": string }; Returns: {
+              "aluno_id": string,
+"aula_id": string | null,
+"comprovante_url": string | null,
+"creditos": number,
+"criado_em": string,
+"data": string,
+"descricao": string | null,
+"estorno_de_id": string | null,
+"id": string,
+"professor_id": string,
+"tipo": Database["public"]['Enums']["tipo_lancamento"],
+"valor_nominal": number | null,
+"valor_pago": number | null
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "lancamento"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"registrar_aula":
+{ Args: { "p_aula_id": string,"p_cobrar_falta"?: boolean,"p_conteudo"?: string,"p_creditos"?: number,"p_motivo"?: string,"p_status": Database["public"]['Enums']["status_aula"] }; Returns: {
+              "aluno_id": string,
+"atualizado_em": string | null,
+"cobrar_falta": boolean | null,
+"conteudo": string | null,
+"creditos": number,
+"criado_em": string,
+"data_hora": string,
+"disciplina": string | null,
+"duracao_min": number | null,
+"horario_id": string | null,
+"id": string,
+"motivo": string | null,
+"ocorrencia_em": string | null,
+"professor_id": string,
+"remarcada_para_id": string | null,
+"status": Database["public"]['Enums']["status_aula"]
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "aula"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"registrar_pagamento":
+{ Args: { "p_aluno_id": string,"p_comprovante_path"?: string,"p_creditos": number,"p_data": string,"p_descricao"?: string,"p_valor_pago": number }; Returns: {
+              "aluno_id": string,
+"aula_id": string | null,
+"comprovante_url": string | null,
+"creditos": number,
+"criado_em": string,
+"data": string,
+"descricao": string | null,
+"estorno_de_id": string | null,
+"id": string,
+"professor_id": string,
+"tipo": Database["public"]['Enums']["tipo_lancamento"],
+"valor_nominal": number | null,
+"valor_pago": number | null
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "lancamento"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"relatorio_diferenca":
+{ Args: { "p_fim": string,"p_inicio": string }; Returns: {
+              "aluno_id": string,"aluno_nome": string,"creditos": number,"diferenca": number,"pagamentos": number,"valor_esperado": number,"valor_recebido": number
+            }[]
+                           },
+"remarcar_aula":
+{ Args: { "p_aula_id": string,"p_motivo"?: string,"p_nova_data_hora": string }; Returns: {
+              "aluno_id": string,
+"atualizado_em": string | null,
+"cobrar_falta": boolean | null,
+"conteudo": string | null,
+"creditos": number,
+"criado_em": string,
+"data_hora": string,
+"disciplina": string | null,
+"duracao_min": number | null,
+"horario_id": string | null,
+"id": string,
+"motivo": string | null,
+"ocorrencia_em": string | null,
+"professor_id": string,
+"remarcada_para_id": string | null,
+"status": Database["public"]['Enums']["status_aula"]
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "aula"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"usuario_disponivel":
 { Args: { "p_usuario": string }; Returns: boolean
                            }
           }
