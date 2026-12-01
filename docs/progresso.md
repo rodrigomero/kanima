@@ -13,6 +13,17 @@ Formato de cada entrada:
 
 ---
 
+## 2026-12-01 · Rodrigo · rodrigo/plano-implementacao e rodrigo/etapa-01 a 05 (PRs #14 a #20)
+**Feito:**
+- **Plano de implementação** (`docs/plano-implementacao.md`, 16 etapas) e referências de design em `docs/referencia/`. Fluxo: o Sonnet implementa uma etapa por PR e o Opus revisa antes do merge.
+- **Etapas 0 a 5 concluídas e mergeadas:** máquina pronta (Docker, Node 24, Supabase CLI 3.5.0); esqueleto em `app/` (Vite, React 19, TS 7, React Router 8, oxlint) com CI; banco completo (6 tabelas, RLS, gatilhos, view de saldo, storage); 13 funções das regras de negócio (172 testes pgTAP); Edge Functions de login por usuário e seed de demonstração (`npm run seed:demo`, usuário `davi` / `demo1234`); base do front (16 componentes, utilitários, sessão, menu lateral, rotas e vitrine `/_componentes`).
+**Em andamento:** nada aberto. Próximo passo: **Etapa 6 (telas de acesso)**.
+**Para o outro saber / decidir:**
+- ⚠️ O repositório usa hashes **SHA-256**: o `actions/checkout` não funciona e a CI usa um `git clone` manual. A publicação no Cloudflare (Etapa 15) pode ter o mesmo problema; o plano já traz o plano B (`wrangler`).
+- Como rodar localmente: seção "Como rodar localmente" do `README.md`. Precisa do Docker aberto.
+- Desvios aceitos do plano estão nas descrições dos PRs: oxlint em vez de ESLint, `supabase/config.jsonc` (CLI 3) e chave pública chamada `PUBLISHABLE_KEY` no `supabase status`.
+- Caso raro conhecido no plano (seção 5.3): mudar o dia de um horário fixo numa semana com aula cancelada pode gerar a aula no novo dia.
+
 ## 2026-12-01 · Rodrigo · rodrigo/design-* e rodrigo/ficha-aluno-abas (PRs #8 a #12)
 **Feito:**
 - **Sistema de design** criado no Claude (tokens, 13 componentes, livro de marca e capa) e registrado em `docs/design.md`.
