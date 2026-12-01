@@ -13,6 +13,20 @@ Formato de cada entrada:
 
 ---
 
+## 2026-12-01 · Rodrigo · rodrigo/design-* e rodrigo/ficha-aluno-abas (PRs #8 a #12)
+**Feito:**
+- **Sistema de design** criado no Claude (tokens, 13 componentes, livro de marca e capa) e registrado em `docs/design.md`.
+- **Agenda redesenhada** em 3 variações; adotada a **C** (semana em chips no topo, dia em linha do tempo embaixo, resumo e ações necessárias à direita).
+- **Ficha do aluno redesenhada** em 2 variações; adotada a **B** (faixa de resumo e abas, extrato aberto por padrão).
+- **Paleta final** baseada em lavanda, pêssego, ciano e rosa (imagem do Rodrigo); fundo creme `#FFF7EE` (escolhido entre 3); roxo do botão `#AB47BC` (escolhido entre 3) com `#7B1FA2` para texto, links e foco; estado bom em teal. Todos os pares de contraste conferidos (WCAG).
+- **12 telas do MVP** redesenhadas na paleta final: Entrar, Criar conta, Recuperar senha, Agenda, Boas-vindas, Notificações, Alunos, Ficha, Horários fixos, Meu perfil, Registrar pagamento e Registrar aula.
+**Em andamento:** nada aberto. Ainda sem tela desenhada: **Pagamentos** (visão geral), **Relatórios**, as janelas de Falta, Remarcar e Cancelar, as outras abas da ficha (só o Extrato) e a versão de celular. O código real do app (Vite + React + TypeScript + Supabase) ainda não foi iniciado.
+**Para o outro saber / decidir:**
+- ⚠️ Os PRs #8 a #12 também entraram **sem revisão formal do Davi** (o Rodrigo dispensou, com o Davi presencial). Davi, vale conferir `docs/design.md` e as escolhas visuais.
+- Os desenhos estão em canvas do Claude, **privados do Rodrigo**: o Davi só abre os links (em `docs/design.md`) depois que o Rodrigo compartilhar. O que vale para o repositório é o `docs/design.md`.
+- Validar: paleta e fundo creme; roxo claro do botão com texto branco (4,8:1, o mínimo legível); estado bom em teal e não mais na cor da marca; Agenda C e Ficha B; a família de ícones ainda está em aberto (hoje só texto).
+- Há no sistema de design um token `rose` (`#ea8484eb`) sem uso nem descrição, adicionado por alguém: remover ou documentar.
+
 ## 2026-12-01 · Rodrigo · rodrigo/telas-* (PRs #2 a #7)
 **Feito:**
 - **Stack decidida:** Supabase (Postgres, Auth, Storage, Edge Functions) + Vite + React + TypeScript; front na Cloudflare Pages (gratuito, revisar antes do lançamento); Supabase na região São Paulo. Login por usuário ou e-mail. Convenção de commits com gitmoji.

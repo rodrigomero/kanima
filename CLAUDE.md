@@ -82,11 +82,13 @@ Lista completa com o motivo de cada uma em [`docs/decisoes.md`](./docs/decisoes.
 - UUID + Row Level Security no PostgreSQL.
 - Aulas recorrentes: tabela **Horário** (regra semanal por aluno) gera aulas `agendada` nas próximas 4 semanas; aulas da série são canceladas, nunca apagadas.
 - **Stack:** Supabase (Postgres + Auth + Storage + Edge Functions) + Vite + React + TypeScript. Login via Supabase Auth, comprovantes no Supabase Storage, regras críticas em funções SQL. Front hospedado na Cloudflare Pages (gratuito, a revisar antes do lançamento); Supabase na região São Paulo.
+- **Visual:** sistema de design em [`docs/design.md`](./docs/design.md): paleta lavanda, pêssego, ciano e rosa com fundo creme `#FFF7EE`; botão principal roxo claro `#AB47BC` (texto branco) e roxo escuro `#7B1FA2` para texto, links e foco; estado bom em teal. Agenda na variação C e Ficha do aluno na variação B.
 - **Planos futuros (não decididos):** bot de WhatsApp para comprovantes e dados dos alunos; acesso de responsáveis é só uma ideia distante, fora da premissa atual (continuam sem login). Detalhe em [`docs/decisoes.md`](./docs/decisoes.md).
 
 ## ❓ Em aberto — não decidir sem o usuário
 
-- Telas que faltam desenhar: **Relatórios** e **Pagamentos** (visão geral). As demais estão no protótipo.
+- Telas que faltam desenhar: **Pagamentos** (visão geral), **Relatórios**, as janelas de Falta/Remarcar/Cancelar, as outras abas da ficha e a versão de celular. As demais (12 telas do MVP) estão em `docs/design.md`.
+- Família de ícones (hoje só texto; recomendação: ícones de linha, como Lucide).
 - Formato e conteúdo dos relatórios além do relatório de diferença.
 - Bot de WhatsApp (plano futuro): API oficial da Meta ou não oficial.
 - Início do código real do app (Vite + React + TypeScript + Supabase).
