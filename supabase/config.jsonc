@@ -494,5 +494,17 @@
       // and column/key alignment. Set to "null" to emit raw, unformatted SQL.
       // "format_options": "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":180,\"commaStyle\":\"trailing\"}",
     }
+  },
+  "functions": {
+    "login": {
+      "enabled": true,
+      "verify_jwt": false,
+      "entrypoint": "./functions/login/index.ts"
+    },
+    "reenviar-confirmacao": {
+      "enabled": true,
+      "verify_jwt": false,
+      "entrypoint": "./functions/reenviar-confirmacao/index.ts"
+    }
   }
 }

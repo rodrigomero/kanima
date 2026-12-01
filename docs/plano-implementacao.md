@@ -15,8 +15,8 @@ O Sonnet atualiza esta tabela no próprio PR da etapa (coluna Status e PR). O Op
 | 0 | Preparar a máquina (Rodrigo) | ✅ aprovada | — |
 | 1 | Esqueleto do projeto | ✅ aprovada | [#15](https://github.com/davicalheiros/Proj-Kanima/pull/15) |
 | 2 | Banco: tabelas, segurança e testes | ✅ aprovada | [#17](https://github.com/davicalheiros/Proj-Kanima/pull/17) |
-| 3 | Banco: funções das regras de negócio | 🟡 em revisão | [#18](https://github.com/davicalheiros/Proj-Kanima/pull/18) |
-| 4 | Login por usuário e dados de demonstração | ⬜ a fazer | — |
+| 3 | Banco: funções das regras de negócio | ✅ aprovada | [#18](https://github.com/davicalheiros/Proj-Kanima/pull/18) |
+| 4 | Login por usuário e dados de demonstração | 🟡 em revisão | [#19](https://github.com/davicalheiros/Proj-Kanima/pull/19) |
 | 5 | Base do front: componentes, layout e rotas | ⬜ a fazer | — |
 | 6 | Telas de acesso | ⬜ a fazer | — |
 | 7 | Alunos: lista e cadastro | ⬜ a fazer | — |
@@ -387,6 +387,8 @@ Garante que os lançamentos de uma aula batam com o status dela, **sem apagar na
 | `estornar_lancamento(p_lancamento_id uuid, p_descricao text default null)` | `public.lancamento` (o estorno) | Só `pagamento` ou `ajuste` ("Lançamentos de aula se corrigem pela própria aula."); erro "Este lançamento já foi estornado." se já houver estorno. Insere `tipo = 'estorno'`, `creditos = -original`, `estorno_de_id`, `data = hoje`, `valor_nominal = original.valor_nominal`, descrição informada ou "Estorno: <descrição original>". |
 | `relatorio_diferenca(p_inicio date, p_fim date)` | `table (aluno_id uuid, aluno_nome text, pagamentos integer, creditos numeric, valor_recebido numeric, valor_esperado numeric, diferenca numeric)` | Pode ser `language sql stable security invoker` (lê com o RLS de quem chama); `pagamentos` precisa de `count(*)::integer`. Considera lançamentos `pagamento` com `data` entre as datas (inclusive) e **sem estorno**. `valor_esperado = Σ (creditos × valor_nominal)`; `diferenca = valor_recebido − valor_esperado` (regra 10). Ordena por nome do aluno. |
 | `receita_mensal(p_inicio date, p_fim date)` | `table (mes date, valor_recebido numeric, valor_esperado numeric, diferenca numeric)` | Mesmos filtros, agrupado por `date_trunc('month', data)::date` (regra 11). Ordena por mês. |
+
+> **Caso raro conhecido:** numa semana em que a aula da série foi cancelada ou remarcada, mudar o dia do horário fixo pode gerar a aula no novo dia daquela semana. Tratar quando houver a tela de horários (Etapa 9) ou se aparecer no uso.
 
 ---
 
