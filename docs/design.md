@@ -1,36 +1,47 @@
 # Sistema de design do Kanima
 
-Fonte única das decisões visuais, para os dois devs e os dois Claudes. O sistema também existe como artefato no Claude (link privado do Rodrigo), mas **este arquivo é o que vale para o repositório**. Valores extraídos do CSS do protótipo (`prototipo/index.html`) e ajustados para contraste (ver "Ajustes").
+Fonte única das decisões visuais, para os dois devs e os dois Claudes. O sistema e as telas também existem como artefatos no Claude (privados do Rodrigo, que precisa compartilhá-los para o Davi abrir), mas **este arquivo é o que vale para o repositório**. Os valores partem do protótipo (`prototipo/index.html`) e foram refeitos em cima da paleta escolhida, com contraste conferido (ver "Ajustes").
+
+- Sistema de design (tokens e componentes): https://claude.ai/artifact/KvBtkTnWKEVekSQkxq198U
+- Telas do MVP (12 artboards, na paleta final): https://claude.ai/artifact/78hVt7Cix4d7v3F8fWUd33
 
 ## Princípios
 
 - Ferramenta de trabalho calma, direta e confiável com dinheiro. Português do Brasil, tratando por "você".
 - **Computador primeiro**, depois celular. Menu lateral de 210px; abaixo de 1100px vira faixa no topo e as colunas empilham.
-- Cartões brancos com filete de 1px sobre fundo off-white. **Sem sombras**, exceto no login e no modal.
+- Cartões brancos com filete de 1px sobre fundo creme. **Sem sombras**, exceto no login e no modal.
 - Estado nunca só por cor: sempre uma palavra junto ("devendo aulas", "Sem registro").
 - Ícones: família de linha única (ex.: Lucide), traço 1,75px, 20px, sempre com rótulo. Os emojis do protótipo são provisórios.
 
-## Cores
+## Paleta
+
+Parte de quatro cores: **lavanda** `#F3E5F5`, **pêssego** `#FFE0B2`, **ciano** `#80DEEA` e **rosa claríssimo** `#FFEEFF`. Como pastel não serve de texto, há tons escuros de apoio: o roxo `accent-ink`, o teal `ok` e o marrom `notice-ink`. O fundo da página é um **creme derivado do pêssego** (`#FFF7EE`), escolhido entre três opções por ser menos rosado.
 
 | Token | Valor | Uso |
 |---|---|---|
-| `bg` | `#f6f5f2` | Fundo da página |
+| `bg` | `#fff7ee` | Fundo da página (creme) |
 | `surface` | `#ffffff` | Cartões, tabelas, modais, campos |
-| `ink` | `#1f2328` | Texto principal |
-| `ink-muted` | `#626977` | Texto secundário |
-| `line` | `#e5e3dd` | Filetes decorativos |
-| `line-strong` | `#878b92` | Borda de campos (3,4:1) |
-| `accent` / `accent-hover` / `accent-soft` / `on-accent` | `#2f6f5e` / `#285f50` / `#e3f0ec` / `#ffffff` | Marca, ação principal, estado bom, foco |
-| `warn` / `warn-soft` | `#9a4a06` / `#fdf0dc` | Atenção (saldo baixo, falta) |
+| `ink` | `#261f2b` | Texto principal |
+| `ink-muted` | `#6a5f73` | Texto secundário |
+| `line` | `#ebddec` | Filetes decorativos |
+| `line-strong` | `#85798a` | Borda de campos (4,1:1) |
+| `accent` | `#ab47bc` | Roxo claro: preenchimento do botão principal, barra de progresso, dia selecionado. Texto branco (`on-accent`) sobre ele: 4,8:1 |
+| `accent-hover` | `#9c27b0` | Botão principal em hover |
+| `accent-ink` | `#7b1fa2` | Roxo escuro para o que se lê: links, item ativo do menu, avisos informativos, anel de foco |
+| `accent-soft` | `#f3e5f5` | A lavanda: fundo do item ativo do menu e de avisos informativos |
+| `on-accent` | `#ffffff` | Texto sobre `accent` |
+| `ok` / `ok-soft` | `#00616b` / `#d6f4f8` | Estado bom (aula realizada, pagamento, saldo em dia) |
+| `cyan` | `#80deea` | O ciano, só decorativo |
+| `warn` / `warn-soft` | `#8d4a00` / `#fff0d9` | Atenção (saldo baixo, falta) |
 | `danger` / `danger-soft` | `#b42318` / `#fde8e6` | Perigo (saldo negativo, cancelar, erro) |
-| `info` / `info-soft` | `#2b4a9b` / `#e8eefc` | Informação (aula agendada) |
-| `plum` / `plum-soft` | `#8a3ea8` / `#f3e8f8` | Ajuste manual |
-| `neutral-soft` | `#eeeeee` | Cancelada, remarcada |
-| `notice` / `notice-line` / `notice-ink` / `notice-mark` | `#fff3cd` / `#e6c14d` / `#7a5b00` / `#d69e00` | Pendências (texto do contador: `ink`) |
-| `hover`, `table-head`, `row-line`, `scrim` | `#f3f2ee`, `#faf9f6`, `#f0eee8`, `rgba(20,20,20,.4)` | Apoio |
+| `info` / `info-soft` | `#6a1b9a` / `#f3e5f5` | Informação (aula agendada) |
+| `plum` / `plum-soft` | `#a3185a` / `#fce4f3` | Ajuste manual |
+| `neutral-soft` | `#eee8ef` | Cancelada, remarcada, trilha de progresso |
+| `notice` / `notice-line` / `notice-ink` / `notice-mark` | `#ffe0b2` / `#e0a04a` / `#6b3a00` / `#ffb74d` | Pendências (texto do contador: `ink`) |
+| `hover`, `table-head`, `row-line`, `scrim` | `#f3e5f5`, `#fbf4fc`, `#f2e8f3`, `rgba(38,31,43,.4)` | Apoio |
 | `aluno-1` a `aluno-10` (+ `-soft`) | ver abaixo | Cor de identificação de cada aluno |
 
-Cores dos alunos: 1 `accent`, 2 `#b45309`, 3 `info`, 4 `plum`, 5 `danger`, 6 `#0e7490`, 7 `#a16207`, 8 `#4d7c0f`, 9 `#be185d`, 10 `#475569`; fundos `-soft` na mesma ordem: `accent-soft`, `warn-soft`, `info-soft`, `plum-soft`, `danger-soft`, `#e0f2f7`, `#fbf1d6`, `#eaf3d9`, `#fbe4ee`, `#e8ecf1`. O nome do aluno sempre aparece escrito junto da cor.
+Cores dos alunos: 1 `accent`, 2 `#b45309`, 3 `#00838f`, 4 `#ad1457`, 5 `danger`, 6 `#0e7490`, 7 `#a16207`, 8 `#4d7c0f`, 9 `#be185d`, 10 `#475569`; fundos `-soft` na mesma ordem: `accent-soft`, `notice`, `ok-soft`, `plum-soft`, `danger-soft`, `#e0f2f7`, `#fbf1d6`, `#eaf3d9`, `#fbe4ee`, `#e8ecf1`. O nome do aluno sempre aparece escrito junto da cor.
 
 ## Tipografia
 
@@ -56,9 +67,10 @@ Família: `system-ui, -apple-system, "Segoe UI", sans-serif` (sem arquivo de fon
 
 ## Regras de uso
 
-- Um botão primário por área. Rótulos em verbo no infinitivo ("Registrar pagamento").
+- Um botão primário por área, com texto branco sobre `accent`. Rótulos em verbo no infinitivo ("Registrar pagamento").
+- Texto, links e item ativo do menu em roxo usam **`accent-ink`**, nunca `accent` (o roxo claro não tem contraste de texto sobre a lavanda).
 - Campos: borda `line-strong`, rótulo acima, ajuda abaixo, erro em `danger` dizendo como corrigir.
-- Foco: anel sólido de 2px em `accent`, com 2px de afastamento.
+- Foco: anel sólido de 2px em `accent-ink`, com 2px de afastamento.
 - Hover usa `hover`; desativado usa 50% de opacidade; aula realizada usa `ink-muted`; cancelada fica riscada.
 - Números com vírgula decimal ("0,5 crédito"), datas "Ter, 01/12", valores "R$ 100,00".
 - Erro de login sempre genérico: "Usuário ou senha incorretos."
@@ -70,35 +82,47 @@ Button, Field (e Check), Badge (e SaldoBadge), Notice, Card, Table, Modal, Toast
 - Lançamento: pagamento `ok`, aula `info`, estorno `warn`, ajuste `plum`.
 - Saldo: em dia `ok`, abaixo do limite `warn`, negativo `danger`.
 
-## Tela: Agenda (variação C, escolhida)
+## Telas do MVP
 
-Redesenhada no Design com os componentes do sistema, em três variações (A semana e lista do dia, B dia em linha do tempo, C mistura). **A C é a adotada.**
+Redesenhadas no Design, com os componentes do sistema e a paleta final. As variações descartadas ficaram no canvas anterior ("Kanima · Agenda e ficha do aluno").
+
+| Linha | Telas |
+|---|---|
+| Acesso | Entrar, Criar conta, Recuperar senha |
+| Dia a dia | Agenda, Boas-vindas (conta nova), Notificações |
+| Cadastros | Alunos (lista), Ficha do aluno, Horários fixos |
+| Conta e janelas | Meu perfil, Registrar pagamento, Registrar aula |
+
+Ainda sem tela desenhada: Pagamentos (visão geral), Relatórios, as outras abas da ficha (só o Extrato está desenhado), as janelas de Falta, Remarcar e Cancelar, e a versão de celular de todas.
+
+### Agenda (variação C, escolhida)
+
+Em três variações (A semana e lista do dia, B dia em linha do tempo, C mistura). **A C é a adotada.**
 
 - **Topo:** título, navegação de semana (Semana anterior, Próxima semana, Hoje), alternador "Semana e dia | Só a semana" e botão primário "Nova aula".
-- **Semana:** seis colunas (seg a sáb) com chips de aula (`AulaChip`). O dia de hoje tem número em `accent`; o dia selecionado tem contorno de 2px em `accent`. O cabeçalho de cada dia é um botão que troca o dia mostrado embaixo. Aula passada sem registro usa `pending` (⏳ e contorno tracejado).
+- **Semana:** seis colunas (seg a sáb) com chips de aula (`AulaChip`). O dia de hoje tem o número em `accent`; o dia selecionado tem contorno de 2px em `accent`. O cabeçalho de cada dia é um botão que troca o dia mostrado embaixo. Aula passada sem registro usa `pending` (⏳ e contorno tracejado).
 - **Dia selecionado:** linha do tempo por hora, com cartão grande por aula (barra lateral na cor do aluno, nome e horário, duração e créditos, `SaldoBadge`, `Badge` "Agendada" e os botões Realizada, Falta, Remarcar e Cancelar). Horário sem aula mostra "Livre".
 - **Coluna à direita:** cartão "Resumo do dia" (aulas, créditos previstos, registradas) e cartão "Ações necessárias" com `ActionRow` (sem registro, saldo baixo, aniversário). A faixa amarela de pendência no topo deixa de existir: o contador do menu e este cartão a substituem.
-- **Responsivo:** menu de 210px à esquerda; abaixo de 1100px o menu vira faixa e as colunas empilham.
-- **Pendente:** versão "Só a semana" do alternador, versão de celular e escolha dos ícones.
+- **Pendente:** versão "Só a semana" do alternador.
 
-## Tela: Ficha do aluno (variação B, com abas)
+### Ficha do aluno (variação B, com abas)
 
-Redesenhada no Design com duas variações (A página única, B com abas). **A B é a adotada.**
+Em duas variações (A página única, B com abas). **A B é a adotada.**
 
 - **Cabeçalho:** link "Voltar para Alunos", cor do aluno, nome, selo `Badge` "Ativa", escola, série, idade e "aluno desde". Ações: Editar dados, Desativar aluno e o botão primário "Registrar pagamento".
 - **Faixa de resumo (4 cartões):** `SaldoBox`; próxima aula; resumo do mês (aulas, pagamentos, valor recebido e diferença para o nominal); responsável pagador (celular, forma de pagamento e dia de vencimento). O resumo do mês é calculado a partir dos lançamentos, sem campo novo no banco.
-- **Abas:** Extrato de créditos (aberta por padrão), Horários fixos, Dados do aluno e Responsável. A aba ativa usa `accent` com sublinhado de 3px.
-- **Extrato:** filtros por tipo (Tudo, Aulas, Pagamentos, Estornos e ajustes), botão "Ajuste manual", tabela com data, tipo (`Badge`), descrição, créditos, valor pago e saldo após cada lançamento, botão "Estornar" por linha e "Ver lançamentos anteriores". Créditos positivos em `accent`, negativos em `ink`, sempre com sinal. Aviso fixo: lançamentos nunca são editados nem apagados.
-- **Pendente:** conteúdo das outras três abas, versão de celular e ícones.
+- **Abas:** Extrato de créditos (aberta por padrão), Horários fixos, Dados do aluno e Responsável. A aba ativa usa `accent-ink` com sublinhado de 3px.
+- **Extrato:** filtros por tipo (Tudo, Aulas, Pagamentos, Estornos e ajustes), botão "Ajuste manual", tabela com data, tipo (`Badge`), descrição, créditos, valor pago e saldo após cada lançamento, botão "Estornar" por linha e "Ver lançamentos anteriores". Créditos positivos em `ok`, negativos em `ink`, sempre com sinal. Aviso fixo: lançamentos nunca são editados nem apagados.
 
-## Ajustes em relação ao protótipo (por contraste, WCAG)
+## Ajustes em relação ao protótipo (contraste, WCAG)
 
-- `ink-muted` de `#6b7280` para `#626977` (4,4:1 para 5,1:1 sobre `bg`).
-- `warn` de `#b45309` para `#9a4a06` no texto (4,5:1 para 5,6:1 sobre `warn-soft`); `#b45309` ficou só como cor do aluno 2.
-- Borda de campos de `line` para `line-strong` (1,3:1 para 3,4:1).
-- Contador de pendências com texto `ink` em vez de branco sobre `notice-mark` (2,4:1 para 6,6:1).
+- Paleta trocada pela baseada em lavanda, pêssego, ciano e rosa; fundo creme `#FFF7EE`.
+- O **roxo da marca foi dividido em dois**: `accent` (claro, `#ab47bc`) para preencher o botão e `accent-ink` (escuro, `#7b1fa2`) para texto, links e foco. Foi escolhido entre três opções, e o `#ab47bc` é o roxo mais claro que ainda mantém o texto branco legível (4,5:1).
+- O **estado bom deixou de usar a cor da marca**: passou para o teal `ok`.
+- Texto secundário, atenção (`warn`) e borda de campos (`line-strong`) ajustados para ao menos 4,5:1 (texto) e 3:1 (bordas).
+- Contador de pendências com texto `ink` em vez de branco sobre `notice-mark` (2,4:1 para 9,2:1).
 - Linhas de ação com selo de estado, em vez de borda colorida só de um lado.
 
 ## Pendências
 
-Sem tema escuro nem de alto contraste; família de ícones a escolher; telas ainda não redesenhadas em alta fidelidade (Agenda, Alunos e ficha, Horários, Login).
+Sem tema escuro nem de alto contraste; família de ícones a escolher; versão de celular; telas listadas acima como "ainda sem tela". No sistema há um token `rose` (`#ea8484eb`, sem uso nem descrição) que alguém adicionou: remover ou documentar.
