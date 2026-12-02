@@ -2,6 +2,10 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { SessaoContexto, type EstadoDaSessao } from '../../auth/sessao-contexto'
+import {
+  definirAvisoDeAcesso,
+  lerAvisoDeAcesso,
+} from '../../layout/acesso-contexto'
 import { rotas } from '../../rotas'
 import { ToastProvider } from '../../ui'
 
@@ -103,6 +107,22 @@ describe('Entrar', () => {
         refresh_token: 'r',
       }),
     )
+  })
+
+  it('o aviso de senha alterada aparece uma vez só', async () => {
+    definirAvisoDeAcesso('Senha alterada. Entre com a nova senha.')
+    const r = abrir('/entrar')
+    expect(
+      await screen.findByText('Senha alterada. Entre com a nova senha.'),
+    ).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('link', { name: 'Criar conta' }))
+    await screen.findByLabelText('Nome completo')
+    expect(lerAvisoDeAcesso()).toBeNull()
+    await r.navigate('/entrar')
+    await screen.findByLabelText('Usuário ou e-mail')
+    expect(
+      screen.queryByText('Senha alterada. Entre com a nova senha.'),
+    ).not.toBeInTheDocument()
   })
 
   it('o botão mostrar/ocultar alterna o tipo do campo de senha', async () => {
