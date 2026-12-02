@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router'
 import { z } from 'zod'
@@ -24,7 +24,9 @@ type Dados = z.infer<typeof esquema>
 export function Entrar() {
   const navegar = useNavigate()
   const { definirPendente } = useAcesso()
-  const aviso = lerAvisoDeAcesso()
+  // Lido uma vez só: o aviso some quando a pessoa sai da tela.
+  const [aviso] = useState(() => lerAvisoDeAcesso())
+  useEffect(() => () => definirAvisoDeAcesso(null), [])
   const [erro, setErro] = useState<string | null>(null)
   const {
     register,

@@ -9,6 +9,7 @@ import { CriarConta } from './telas/acesso/CriarConta'
 import { Entrar } from './telas/acesso/Entrar'
 import { RecuperarSenha } from './telas/acesso/RecuperarSenha'
 import { RedefinirSenha } from './telas/acesso/RedefinirSenha'
+import { Alunos } from './telas/alunos/Alunos'
 import { Pagina } from './telas/Pagina'
 
 export const rotas: RouteObject[] = [
@@ -52,7 +53,7 @@ export const rotas: RouteObject[] = [
         children: [
           { path: '/agenda', element: <Pagina titulo="Agenda" /> },
           { path: '/notificacoes', element: <Pagina titulo="Notificações" /> },
-          { path: '/alunos', element: <Pagina titulo="Alunos" /> },
+          { path: '/alunos', element: <Alunos /> },
           { path: '/alunos/:id', element: <Pagina titulo="Ficha do aluno" /> },
           { path: '/pagamentos', element: <Pagina titulo="Pagamentos" /> },
           { path: '/relatorios', element: <Pagina titulo="Relatórios" /> },
