@@ -173,3 +173,8 @@ Registro das decisões de modelagem do Kanima, com o motivo de cada uma. Novas d
 **Data:** 2026-12-02 · **Autor:** Rodrigo
 **Decisão:** toda tela nova ou mudança em componente visual é conferida no navegador antes do PR, em 1366×768 (notebook, medida principal), 1920×1080, 1024×768 (abaixo do ponto de quebra de 1100px) e 375×812 (celular, só para garantir que nada estoura a largura enquanto o layout próprio não existe), com capturas anexadas ao PR. O 1440×900 dos desenhos serve só para comparar. Detalhe na regra de ouro 15 e na seção 6.1 do plano.
 **Motivo:** os desenhos foram feitos em 1440×900, mas o professor usa a tela do próprio computador. Na conferência das Etapas 6 e 7, a janela "Novo aluno" em 1366×768 escondia o botão Salvar no fim da rolagem, algo que não aparecia no tamanho dos desenhos.
+
+### Largura máxima do conteúdo
+**Data:** 2026-12-02 · **Autor:** Rodrigo
+**Decisão:** a área de conteúdo das telas logadas tem largura máxima de 1230px, centralizada à direita do menu lateral (210px + 1230px = 1440px, o tamanho dos desenhos). Abaixo disso, nada muda. Escolhida entre três opções vistas em 1920×1080 (1230px, 1070px e tela toda).
+**Motivo:** em monitor Full HD a tabela de Alunos esticava e as colunas ficavam longe do nome do aluno, difíceis de seguir na linha. Com o limite, qualquer monitor mostra a proporção dos desenhos aprovados, e a Agenda (seis dias e coluna lateral) continua com espaço.
