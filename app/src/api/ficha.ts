@@ -238,6 +238,23 @@ export function useRegistrarPagamento() {
   })
 }
 
+/** Saldo atual do aluno, lido da view `saldo_aluno` (nunca calculado no front). */
+async function lerSaldo(alunoId: string): Promise<number> {
+  const { data, error } = await supabase
+    .from('saldo_aluno')
+    .select('saldo')
+    .eq('aluno_id', alunoId)
+    .maybeSingle()
+  if (error) throw error
+  return Number(data?.saldo ?? 0)
+}
+
+/** Resultado de uma operação de lançamento: créditos gravados e saldo novo. */
+export interface ResultadoDoLancamento {
+  creditos: number
+  saldo: number
+}
+
 export function useRegistrarAjuste() {
   const invalidar = useInvalidarDinheiro()
   return useMutation({
@@ -254,7 +271,10 @@ export function useRegistrarAjuste() {
         p_descricao: p.descricao,
       })
       if (error) throw error
-      return data
+      return {
+        creditos: Number(data.creditos),
+        saldo: await lerSaldo(p.alunoId),
+      } satisfies ResultadoDoLancamento
     },
     onSuccess: invalidar,
   })
@@ -263,12 +283,15 @@ export function useRegistrarAjuste() {
 export function useEstornarLancamento() {
   const invalidar = useInvalidarDinheiro()
   return useMutation({
-    mutationFn: async (lancamentoId: string) => {
+    mutationFn: async (p: { lancamentoId: string; alunoId: string }) => {
       const { data, error } = await supabase.rpc('estornar_lancamento', {
-        p_lancamento_id: lancamentoId,
+        p_lancamento_id: p.lancamentoId,
       })
       if (error) throw error
-      return data
+      return {
+        creditos: Number(data.creditos),
+        saldo: await lerSaldo(p.alunoId),
+      } satisfies ResultadoDoLancamento
     },
     onSuccess: invalidar,
   })

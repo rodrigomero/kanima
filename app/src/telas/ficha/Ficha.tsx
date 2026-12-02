@@ -301,7 +301,11 @@ function FichaCarregada({ ficha }: { ficha: FichaDoAluno }) {
         <AjusteModal aluno={ficha} onClose={fechar} />
       )}
       {janela?.tipo === 'estorno' && (
-        <EstornoModal lancamento={janela.lancamento} onClose={fechar} />
+        <EstornoModal
+          lancamento={janela.lancamento}
+          alunoNome={ficha.nome}
+          onClose={fechar}
+        />
       )}
       {janela?.tipo === 'editar' && (
         <AlunoModal aluno={ficha} onClose={fechar} />

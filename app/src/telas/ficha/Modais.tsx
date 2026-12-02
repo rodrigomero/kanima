@@ -8,6 +8,7 @@ import {
   validarComprovante,
   type FichaDoAluno,
   type LinhaDoExtrato,
+  type ResultadoDoLancamento,
 } from '../../api/ficha'
 import { useSessao } from '../../auth/sessao-contexto'
 import { formatarDiaCurto, hojeSP } from '../../lib/datas'
@@ -26,7 +27,12 @@ import {
   type DadosDoAjuste,
   type DadosDoPagamento,
 } from './esquemas'
-import { calcularAviso, sugerirCreditos, textoDoAviso } from './pagamento'
+import {
+  calcularAviso,
+  sugerirCreditos,
+  textoDoAviso,
+  textoDosCreditos,
+} from './pagamento'
 
 type AlunoDaJanela = Pick<FichaDoAluno, 'id' | 'nome' | 'valor_aula' | 'saldo'>
 
@@ -218,8 +224,9 @@ export function AjusteModal({ aluno, onClose }: AjusteModalProps) {
 
   async function enviar(dados: DadosDoAjuste) {
     setErro(null)
+    let resultado: ResultadoDoLancamento
     try {
-      await registrar.mutateAsync({
+      resultado = await registrar.mutateAsync({
         alunoId: aluno.id,
         creditos: lerDecimal(dados.creditos) ?? 0,
         data: dados.data,
@@ -229,7 +236,9 @@ export function AjusteModal({ aluno, onClose }: AjusteModalProps) {
       setErro(mensagemDeErro(e))
       return
     }
-    toast.mostrar('Ajuste registrado.')
+    toast.mostrar(
+      `Ajuste registrado: ${textoDosCreditos(resultado.creditos)} crédito(s). Saldo de ${aluno.nome}: ${formatarCreditos(resultado.saldo)}.`,
+    )
     onClose()
   }
 
@@ -291,11 +300,16 @@ export function AjusteModal({ aluno, onClose }: AjusteModalProps) {
 
 export interface EstornoModalProps {
   lancamento: LinhaDoExtrato
+  alunoNome: string
   onClose: () => void
 }
 
 /** Confirmação de estorno de um pagamento ou ajuste. */
-export function EstornoModal({ lancamento, onClose }: EstornoModalProps) {
+export function EstornoModal({
+  lancamento,
+  alunoNome,
+  onClose,
+}: EstornoModalProps) {
   const toast = useToast()
   const estornar = useEstornarLancamento()
   const [erro, setErro] = useState<string | null>(null)
@@ -305,13 +319,19 @@ export function EstornoModal({ lancamento, onClose }: EstornoModalProps) {
 
   async function confirmar() {
     setErro(null)
+    let resultado: ResultadoDoLancamento
     try {
-      await estornar.mutateAsync(lancamento.id)
+      resultado = await estornar.mutateAsync({
+        lancamentoId: lancamento.id,
+        alunoId: lancamento.aluno_id,
+      })
     } catch (e) {
       setErro(mensagemDeErro(e))
       return
     }
-    toast.mostrar('Estorno registrado. O lançamento original foi mantido.')
+    toast.mostrar(
+      `Estorno registrado: ${textoDosCreditos(resultado.creditos)} crédito(s). Saldo de ${alunoNome}: ${formatarCreditos(resultado.saldo)}. O lançamento original foi mantido.`,
+    )
     onClose()
   }
 
