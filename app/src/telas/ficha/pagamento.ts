@@ -58,3 +58,8 @@ export function textoDoAviso(
     `O saldo de ${p.nome} passa de ${formatarCreditos(p.saldoAtual)} para ${formatarCreditos(aviso.saldoDepois)}.`
   )
 }
+
+/** "+1" ou "−0,5": créditos com o sinal sempre à vista. */
+export function textoDosCreditos(creditos: number): string {
+  return `${creditos > 0 ? '+' : ''}${formatarCreditos(creditos)}`
+}

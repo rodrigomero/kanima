@@ -21,7 +21,7 @@ O Sonnet atualiza esta tabela no próprio PR da etapa (coluna Status e PR). O Op
 | 6 | Telas de acesso | ✅ aprovada | [#23](https://github.com/davicalheiros/Proj-Kanima/pull/23) |
 | 7 | Alunos: lista e cadastro | ✅ aprovada | [#24](https://github.com/davicalheiros/Proj-Kanima/pull/24) |
 | 8 | Ficha do aluno, pagamentos e extrato | 🟡 em revisão | [#26](https://github.com/davicalheiros/Proj-Kanima/pull/26) |
-| 9 | Horários fixos | ⬜ a fazer | — |
+| 9 | Horários fixos | 🟡 em revisão | [#28](https://github.com/davicalheiros/Proj-Kanima/pull/28) |
 | 10 | Agenda | ⬜ a fazer | — |
 | 11 | Notificações e boas-vindas | ⬜ a fazer | — |
 | 12 | Meu perfil | ⬜ a fazer | — |
