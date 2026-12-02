@@ -16,11 +16,11 @@ select is((select count(*) from pg_policies where schemaname = 'public' and tabl
 select is((select reloptions::text from pg_class where oid = 'public.saldo_aluno'::regclass), '{security_invoker=true}', 'view com security_invoker');
 
 -- ===== Cadastro =====
-select set_config('t.a', tests.criar_professor('davi')::text, true);
+select set_config('t.a', tests.criar_professor('profteste')::text, true);
 select set_config('t.b', tests.criar_professor('maria')::text, true);
 
-select is((select usuario from public.professor where id = current_setting('t.a')::uuid), 'davi', 'cadastro cria o professor');
-select is((select email from public.professor where id = current_setting('t.a')::uuid), 'davi@teste.local', 'e-mail copiado');
+select is((select usuario from public.professor where id = current_setting('t.a')::uuid), 'profteste', 'cadastro cria o professor');
+select is((select email from public.professor where id = current_setting('t.a')::uuid), 'profteste@teste.local', 'e-mail copiado');
 
 insert into auth.users (id, instance_id, aud, role, email, raw_user_meta_data)
 values (gen_random_uuid(), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
@@ -30,8 +30,8 @@ select is((select usuario from public.professor where email = 'carlos@teste.loca
 
 select throws_ok($$select tests.criar_professor('Davi!')$$, null, null, 'usuário com símbolo falha');
 select throws_ok($$select tests.criar_professor('ab')$$, null, null, 'usuário curto falha');
-select throws_ok($$select tests.criar_professor('davi')$$, null, null, 'usuário repetido falha');
-select throws_ok($$select tests.criar_professor('DAVI')$$, null, null, 'usuário repetido em maiúsculas falha');
+select throws_ok($$select tests.criar_professor('profteste')$$, null, null, 'usuário repetido falha');
+select throws_ok($$select tests.criar_professor('PROFTESTE')$$, null, null, 'usuário repetido em maiúsculas falha');
 
 -- Dados do professor A
 insert into public.responsavel (id, professor_id, nome) values
@@ -72,16 +72,17 @@ select throws_ok($$insert into public.lancamento (aluno_id, tipo, creditos, valo
   '42501', null, 'insert direto em lancamento é bloqueado');
 
 -- delete e update sem política: sem erro, mas nada muda
+-- (as contagens olham só os professores do teste, para passar também com a demonstração carregada)
 delete from public.aluno;
 delete from public.responsavel;
 update public.aluno set nome = 'Hackeado' where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
 update public.aula set conteudo = 'x';
 
 select tests.sair();
-select is((select count(*) from public.aluno), 2::bigint, 'delete em aluno não apagou nada');
-select is((select count(*) from public.responsavel), 2::bigint, 'delete em responsável não apagou nada');
+select is((select count(*) from public.aluno where professor_id in (current_setting('t.a')::uuid, current_setting('t.b')::uuid)), 2::bigint, 'delete em aluno não apagou nada');
+select is((select count(*) from public.responsavel where professor_id in (current_setting('t.a')::uuid, current_setting('t.b')::uuid)), 2::bigint, 'delete em responsável não apagou nada');
 select is((select nome from public.aluno where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'), 'Aluno B', 'update em aluno de B não teve efeito');
-select is((select count(*) from public.aula where conteudo is not null), 0::bigint, 'update direto em aula não teve efeito');
+select is((select count(*) from public.aula where conteudo = 'x'), 0::bigint, 'update direto em aula não teve efeito');
 
 -- ===== Anônimo =====
 select tests.entrar_como(current_setting('t.a')::uuid);
@@ -133,15 +134,15 @@ select is((select saldo from public.saldo_aluno where aluno_id = 'dddddddd-dddd-
 
 -- ===== usuario_disponivel =====
 set local role anon;
-select is(public.usuario_disponivel('davi'), false, 'usuário existente indisponível (anon)');
-select is(public.usuario_disponivel('DAVI'), false, 'usuário existente em maiúsculas indisponível');
+select is(public.usuario_disponivel('profteste'), false, 'usuário existente indisponível (anon)');
+select is(public.usuario_disponivel('PROFTESTE'), false, 'usuário existente em maiúsculas indisponível');
 select is(public.usuario_disponivel('Davi!'), false, 'formato inválido indisponível');
 select is(public.usuario_disponivel('livre123'), true, 'usuário livre disponível');
 reset role;
 
 -- ===== Trigger de e-mail =====
-update auth.users set email = 'davi.novo@teste.local' where id = current_setting('t.a')::uuid;
-select is((select email from public.professor where id = current_setting('t.a')::uuid), 'davi.novo@teste.local', 'e-mail do professor sincronizado');
+update auth.users set email = 'profteste.novo@teste.local' where id = current_setting('t.a')::uuid;
+select is((select email from public.professor where id = current_setting('t.a')::uuid), 'profteste.novo@teste.local', 'e-mail do professor sincronizado');
 
 select * from finish();
 rollback;
