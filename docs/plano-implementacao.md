@@ -18,8 +18,8 @@ O Sonnet atualiza esta tabela no próprio PR da etapa (coluna Status e PR). O Op
 | 3 | Banco: funções das regras de negócio | ✅ aprovada | [#18](https://github.com/davicalheiros/Proj-Kanima/pull/18) |
 | 4 | Login por usuário e dados de demonstração | ✅ aprovada | [#19](https://github.com/davicalheiros/Proj-Kanima/pull/19) |
 | 5 | Base do front: componentes, layout e rotas | ✅ aprovada | [#20](https://github.com/davicalheiros/Proj-Kanima/pull/20) |
-| 6 | Telas de acesso | 🟡 em revisão | [#23](https://github.com/davicalheiros/Proj-Kanima/pull/23) |
-| 7 | Alunos: lista e cadastro | 🟡 em revisão | [#24](https://github.com/davicalheiros/Proj-Kanima/pull/24) |
+| 6 | Telas de acesso | ✅ aprovada | [#23](https://github.com/davicalheiros/Proj-Kanima/pull/23) |
+| 7 | Alunos: lista e cadastro | ✅ aprovada | [#24](https://github.com/davicalheiros/Proj-Kanima/pull/24) |
 | 8 | Ficha do aluno, pagamentos e extrato | ⬜ a fazer | — |
 | 9 | Horários fixos | ⬜ a fazer | — |
 | 10 | Agenda | ⬜ a fazer | — |
@@ -91,6 +91,7 @@ Revise o PR <link> da Etapa N do Kanima.
 12. **Commits** com gitmoji em português (ver `CLAUDE.md`), pequenos e com mensagem clara. **Uma branch e um PR por etapa.** Nada direto na `main`.
 13. **Dependências:** instale a versão estável mais recente de cada biblioteca listada na seção 3.2 e não acrescente outras sem necessidade. Se precisar de outra, justifique no PR.
 14. **Se um comando falhar**, investigue a causa. Não contorne desligando verificações, apagando arquivos de lock ou rodando com `--force`. Se não conseguir resolver, pare e relate.
+15. **Toda tela nova ou mudança em componente visual é conferida no navegador nas resoluções comuns** (seção 6.1): nada cortado, sobreposto, escondido ou estourando a largura da página. Anexe as capturas ao PR.
 
 ---
 
@@ -405,6 +406,20 @@ supabase test db          # testes pgTAP
 cd app && npm run lint && npm run typecheck && npm test && npm run build
 ```
 
+**Conferência visual** (obrigatória quando a etapa cria tela ou mexe em componente visual). Abra o app no navegador, com `supabase functions serve` rodando e a demonstração carregada, e confira cada tela e janela tocada nestes tamanhos de janela:
+
+| Tamanho | Representa | O que conferir |
+|---|---|---|
+| **1366×768** | notebook comum (medida principal) | tudo cabe; janelas longas deixam os botões de ação visíveis |
+| **1920×1080** (área útil ~1920×950) | monitor Full HD | nada esticado a ponto de atrapalhar a leitura |
+| **1024×768** | tela pequena, abaixo do ponto de quebra de 1100px | menu no topo, colunas empilhadas |
+| **375×812** | celular | a página não passa da largura da tela (tabelas podem rolar dentro da própria caixa); o layout próprio de celular ainda não existe |
+| 1440×900 | tamanho dos desenhos | só para comparar com `docs/referencia/telas/` |
+
+Anexe ao PR uma captura por tamanho de cada tela tocada (a de 1440×900 é opcional) e descreva o que ajustou.
+
+Depois das verificações, deixe o banco com os dados de demonstração para testar na mão: `cd app && npm run db:reset` (recria o banco e roda o seed). Para abrir o app no navegador do Claude, deixe `supabase functions serve` rodando (sem ele o login falha) e use a configuração `kanima-app` de `.claude/launch.json`.
+
 Se a etapa mexeu no banco, rode `supabase gen types typescript --local > app/src/types/database.ts` e commite o resultado.
 
 ### 6.2 Modelo de descrição do PR
@@ -422,6 +437,7 @@ Se a etapa mexeu no banco, rode `supabase gen types typescript --local > app/src
 - [ ] supabase db reset
 - [ ] supabase test db (N testes)
 - [ ] npm run lint / typecheck / test / build
+- [ ] conferência visual em 1366×768, 1920×1080, 1024×768 e 375×812 (capturas anexadas), se a etapa mexeu em tela
 
 ### Desvios do plano e dúvidas
 - (nenhum) ou a lista, com o motivo

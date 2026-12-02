@@ -22,6 +22,7 @@ Nome escolhido entre ~90 opções (finalistas citadas: Prumo, Cadência, Lumio, 
 - Fluxo de git: cada um trabalha em **sua branch**, abre **pull request**, o outro revisa. Nada direto na `main`.
 - **Commits com gitmoji** no começo da mensagem, em português: `📝 docs:` documentação, `✨ feat:` funcionalidade nova, `🐛 fix:` correção, `♻️ refactor:` refatoração, `🗃️ db:` banco de dados, `🎨 style:` visual/telas, `✅ test:` testes, `🔧 chore:` configuração.
 - **Antes de começar qualquer tarefa:** `git pull` e leia este arquivo.
+- **Telas:** toda tela nova ou mudança visual é conferida no navegador em 1366×768, 1920×1080, 1024×768 e 375×812 antes do PR (seção 6.1 do plano).
 
 ### 🧠 Contexto compartilhado: regras para o Claude
 

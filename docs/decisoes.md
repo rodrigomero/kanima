@@ -168,3 +168,13 @@ Registro das decisões de modelagem do Kanima, com o motivo de cada uma. Novas d
 **Data:** 2026-12-01 · **Autor:** Rodrigo
 **Decisão:** como o repositório usa o formato de hash SHA-256, a CI não usa o `actions/checkout` (que só funciona com SHA-1) e faz um `git clone` manual pelo nome da branch; a CLI do Supabase na CI é fixada na mesma versão da máquina (3.5.0). No esqueleto, ficaram as ferramentas que vieram com os templates atuais: `oxlint` no lugar do ESLint e `supabase/config.jsonc` no lugar do `config.toml`.
 **Motivo:** converter o repositório para SHA-1 exigiria criar outro repositório e migrar o histórico; o clone manual resolve sem custo. Fixar a versão da CLI evita que uma atualização quebre a CI sem mudança no código.
+
+### Conferência visual nas resoluções comuns
+**Data:** 2026-12-02 · **Autor:** Rodrigo
+**Decisão:** toda tela nova ou mudança em componente visual é conferida no navegador antes do PR, em 1366×768 (notebook, medida principal), 1920×1080, 1024×768 (abaixo do ponto de quebra de 1100px) e 375×812 (celular, só para garantir que nada estoura a largura enquanto o layout próprio não existe), com capturas anexadas ao PR. O 1440×900 dos desenhos serve só para comparar. Detalhe na regra de ouro 15 e na seção 6.1 do plano.
+**Motivo:** os desenhos foram feitos em 1440×900, mas o professor usa a tela do próprio computador. Na conferência das Etapas 6 e 7, a janela "Novo aluno" em 1366×768 escondia o botão Salvar no fim da rolagem, algo que não aparecia no tamanho dos desenhos.
+
+### Largura máxima do conteúdo
+**Data:** 2026-12-02 · **Autor:** Rodrigo
+**Decisão:** a área de conteúdo das telas logadas tem largura máxima de 1230px, centralizada à direita do menu lateral (210px + 1230px = 1440px, o tamanho dos desenhos). Abaixo disso, nada muda. Escolhida entre três opções vistas em 1920×1080 (1230px, 1070px e tela toda).
+**Motivo:** em monitor Full HD a tabela de Alunos esticava e as colunas ficavam longe do nome do aluno, difíceis de seguir na linha. Com o limite, qualquer monitor mostra a proporção dos desenhos aprovados, e a Agenda (seis dias e coluna lateral) continua com espaço.

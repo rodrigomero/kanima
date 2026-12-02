@@ -55,7 +55,13 @@ Pré-requisitos (Etapa 0 do plano): Docker Desktop rodando, Node 22 ou mais (usa
    supabase status
    ```
 
-3. Instale e rode o app:
+3. Em outro terminal, sirva as Edge Functions (sem isso o login responde "Algo deu errado"):
+
+   ```bash
+   supabase functions serve
+   ```
+
+4. Instale e rode o app:
 
    ```bash
    cd app
@@ -63,7 +69,7 @@ Pré-requisitos (Etapa 0 do plano): Docker Desktop rodando, Node 22 ou mais (usa
    npm run dev
    ```
 
-4. Abra http://localhost:5173.
+5. Abra http://localhost:5173.
 
 Verificações: `npm run lint`, `npm run typecheck`, `npm test` e `npm run build` (dentro de `app/`).
 
@@ -75,7 +81,14 @@ As Edge Functions `login` e `reenviar-confirmacao` ficam em `supabase/functions/
 supabase functions serve
 ```
 
-Dados de demonstração (usuário `davi`, senha `demo1234`, cinco alunos com histórico; só funciona no Supabase local). Em `app/`, exporte as chaves a partir do `supabase status -o env` e rode o seed (para recomeçar do zero, rode antes `supabase db reset`):
+Dados de demonstração (usuário `davi`, senha `demo1234`, cinco alunos com histórico; só funciona no Supabase local). O jeito mais rápido recria o banco do zero e já carrega a demonstração:
+
+```bash
+cd app
+npm run db:reset
+```
+
+Para rodar só o seed, sem apagar o banco, exporte as chaves a partir do `supabase status -o env`:
 
 ```bash
 cd app

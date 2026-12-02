@@ -9,6 +9,7 @@ Fonte única das decisões visuais, para os dois devs e os dois Claudes. O siste
 
 - Ferramenta de trabalho calma, direta e confiável com dinheiro. Português do Brasil, tratando por "você".
 - **Computador primeiro**, depois celular. Menu lateral de 210px; abaixo de 1100px vira faixa no topo e as colunas empilham.
+- **Largura máxima do conteúdo: 1230px**, centralizado na área à direita do menu (menu + conteúdo = os 1440px dos desenhos). Em telas mais largas sobra fundo creme dos lados; em telas menores nada muda.
 - Cartões brancos com filete de 1px sobre fundo creme. **Sem sombras**, exceto no login e no modal.
 - Estado nunca só por cor: sempre uma palavra junto ("devendo aulas", "Sem registro").
 - Ícones: família de linha única (ex.: Lucide), traço 1,75px, 20px, sempre com rótulo. Os emojis do protótipo são provisórios.
