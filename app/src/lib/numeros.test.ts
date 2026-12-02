@@ -2,6 +2,7 @@ import {
   formatarCreditos,
   formatarReais,
   lerDecimal,
+  multiplicar,
   somarCreditos,
   subtrairCreditos,
 } from './numeros'
@@ -70,5 +71,13 @@ describe('somarCreditos / subtrairCreditos', () => {
     expect(somarCreditos(3, -1)).toBe(2)
     expect(somarCreditos(1.1, 2.2, 3.3)).toBe(6.6)
     expect(somarCreditos()).toBe(0)
+  })
+})
+
+describe('multiplicar', () => {
+  it('multiplica sem erro de ponto flutuante', () => {
+    expect(multiplicar(3, 100)).toBe(300)
+    expect(multiplicar(1.5, 92.5)).toBe(138.75)
+    expect(multiplicar(0.1, 0.3)).toBe(0.03)
   })
 })
