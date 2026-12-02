@@ -67,11 +67,13 @@ export function Modal({
       }}
     >
       <div className="kn-modal">
-        <h3 id={idTitulo} className="kn-modal__title">
-          {title}
-        </h3>
-        {subtitle && <div className="kn-modal__sub">{subtitle}</div>}
-        {children}
+        <div className="kn-modal__head">
+          <h3 id={idTitulo} className="kn-modal__title">
+            {title}
+          </h3>
+          {subtitle && <div className="kn-modal__sub">{subtitle}</div>}
+        </div>
+        <div className="kn-modal__body">{children}</div>
         {footer && <div className="kn-modal__foot">{footer}</div>}
       </div>
     </dialog>
