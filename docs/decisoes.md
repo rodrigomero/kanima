@@ -163,3 +163,8 @@ Registro das decisões de modelagem do Kanima, com o motivo de cada uma. Novas d
 - Fuso único `America/Sao_Paulo`; padrões do aluno: `cobrar_falta` falso, `limite_alerta` 1, `data_vinculo` hoje.
 - Detalhes (comprovantes, cor do aluno, botão "Parabenizar", dias da agenda, limite de tentativas de login) na seção 3 do plano.
 **Motivo:** o Rodrigo usa o Opus para planejar e revisar e o Sonnet para implementar; um plano detalhado, com contrato do banco e critérios de aceite por etapa, evita que o Sonnet invente regra ou altere o modelo. As quatro primeiras decisões foram escolhidas pelo Rodrigo; as demais preenchem lacunas entre as telas e o banco sem mudar o modelo.
+
+### CI com clone manual (repositório SHA-256) e ferramentas do esqueleto
+**Data:** 2026-12-01 · **Autor:** Rodrigo
+**Decisão:** como o repositório usa o formato de hash SHA-256, a CI não usa o `actions/checkout` (que só funciona com SHA-1) e faz um `git clone` manual pelo nome da branch; a CLI do Supabase na CI é fixada na mesma versão da máquina (3.5.0). No esqueleto, ficaram as ferramentas que vieram com os templates atuais: `oxlint` no lugar do ESLint e `supabase/config.jsonc` no lugar do `config.toml`.
+**Motivo:** converter o repositório para SHA-1 exigiria criar outro repositório e migrar o histórico; o clone manual resolve sem custo. Fixar a versão da CLI evita que uma atualização quebre a CI sem mudança no código.
