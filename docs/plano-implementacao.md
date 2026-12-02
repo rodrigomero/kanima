@@ -18,7 +18,7 @@ O Sonnet atualiza esta tabela no próprio PR da etapa (coluna Status e PR). O Op
 | 3 | Banco: funções das regras de negócio | ✅ aprovada | [#18](https://github.com/davicalheiros/Proj-Kanima/pull/18) |
 | 4 | Login por usuário e dados de demonstração | ✅ aprovada | [#19](https://github.com/davicalheiros/Proj-Kanima/pull/19) |
 | 5 | Base do front: componentes, layout e rotas | ✅ aprovada | [#20](https://github.com/davicalheiros/Proj-Kanima/pull/20) |
-| 6 | Telas de acesso | ⬜ a fazer | — |
+| 6 | Telas de acesso | 🟡 em revisão | [#23](https://github.com/davicalheiros/Proj-Kanima/pull/23) |
 | 7 | Alunos: lista e cadastro | ⬜ a fazer | — |
 | 8 | Ficha do aluno, pagamentos e extrato | ⬜ a fazer | — |
 | 9 | Horários fixos | ⬜ a fazer | — |
