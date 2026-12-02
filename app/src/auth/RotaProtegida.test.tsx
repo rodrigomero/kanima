@@ -86,7 +86,7 @@ describe('rotas protegidas', () => {
   it('/redefinir-senha com sessão (link de recuperação) fica na página', async () => {
     const r = renderizar({ sessao, professor }, '/redefinir-senha')
     expect(
-      await screen.findByRole('heading', { name: 'Redefinir senha' }),
+      await screen.findByRole('heading', { name: 'Criar nova senha' }),
     ).toBeInTheDocument()
     expect(r.state.location.pathname).toBe('/redefinir-senha')
   })
