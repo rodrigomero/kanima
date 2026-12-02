@@ -20,3 +20,7 @@
   color: var(--accent-ink);
   margin-bottom: var(--space-2);
 }
+
+.largo {
+  width: min(640px, 100%);
+}

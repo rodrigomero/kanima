@@ -83,7 +83,7 @@ select is((select count(*) from public.aula where horario_id = 'c0000000-0000-00
             and (extract(dow from data_hora at time zone 'America/Sao_Paulo') <> 4 or extract(hour from data_hora at time zone 'UTC') <> 19)),
           0::bigint, 'aulas futuras agora são às quintas, 16h (19:00 UTC)');
 select is((select count(*) from public.aula where id in ('d0000000-0000-0000-0000-000000000001', 'd0000000-0000-0000-0000-000000000002')
-            and extract(dow from data_hora at time zone 'America/Sao_Paulo') = 2 and extract(hour from data_hora at time zone 'UTC') = 18),
+            and extract(dow from data_hora at time zone 'America/Sao_Paulo') = extract(dow from tests.hoje()) and extract(hour from data_hora at time zone 'UTC') = 18),
           2::bigint, 'aula realizada e aula passada ficam intactas');
 select is(public.gerar_aulas_agendadas(tests.hoje() + 28), 0, 'próxima geração não duplica');
 

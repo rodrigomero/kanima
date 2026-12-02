@@ -4,6 +4,11 @@ import { RotaPublica } from './auth/RotaPublica'
 import { AppLayout } from './layout/AppLayout'
 import { AuthLayout } from './layout/AuthLayout'
 import { NaoEncontrada } from './telas/NaoEncontrada'
+import { ConfirmeEmail } from './telas/acesso/ConfirmeEmail'
+import { CriarConta } from './telas/acesso/CriarConta'
+import { Entrar } from './telas/acesso/Entrar'
+import { RecuperarSenha } from './telas/acesso/RecuperarSenha'
+import { RedefinirSenha } from './telas/acesso/RedefinirSenha'
 import { Pagina } from './telas/Pagina'
 
 export const rotas: RouteObject[] = [
@@ -14,16 +19,14 @@ export const rotas: RouteObject[] = [
       {
         element: <AuthLayout />,
         children: [
-          { path: '/entrar', element: <Pagina titulo="Entrar" /> },
-          { path: '/criar-conta', element: <Pagina titulo="Criar conta" /> },
+          { path: '/entrar', element: <Entrar /> },
           {
-            path: '/confirme-seu-email',
-            element: <Pagina titulo="Confirme seu e-mail" />,
+            path: '/criar-conta',
+            element: <CriarConta />,
+            handle: { largo: true },
           },
-          {
-            path: '/recuperar-senha',
-            element: <Pagina titulo="Recuperar senha" />,
-          },
+          { path: '/confirme-seu-email', element: <ConfirmeEmail /> },
+          { path: '/recuperar-senha', element: <RecuperarSenha /> },
         ],
       },
     ],
@@ -35,12 +38,7 @@ export const rotas: RouteObject[] = [
     children: [
       {
         element: <AuthLayout />,
-        children: [
-          {
-            path: '/redefinir-senha',
-            element: <Pagina titulo="Redefinir senha" />,
-          },
-        ],
+        children: [{ path: '/redefinir-senha', element: <RedefinirSenha /> }],
       },
     ],
   },
