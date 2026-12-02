@@ -40,7 +40,9 @@ export function AppLayout() {
         </div>
       </aside>
       <main className={estilos.conteudo}>
-        <Outlet />
+        <div className={estilos.miolo}>
+          <Outlet />
+        </div>
       </main>
     </div>
   )
