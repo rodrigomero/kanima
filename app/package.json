@@ -13,6 +13,7 @@
     "test:watch": "vitest",
     "format": "prettier --write .",
     "seed:demo": "tsx scripts/seed-demo.ts",
+    "db:reset": "bash scripts/db-reset.sh",
     "test:integracao": "vitest run --config vitest.integracao.config.ts"
   },
   "dependencies": {

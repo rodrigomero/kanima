@@ -405,6 +405,8 @@ supabase test db          # testes pgTAP
 cd app && npm run lint && npm run typecheck && npm test && npm run build
 ```
 
+Depois das verificações, deixe o banco com os dados de demonstração para testar na mão: `cd app && npm run db:reset` (recria o banco e roda o seed). Para abrir o app no navegador do Claude, use a configuração `kanima-app` de `.claude/launch.json`.
+
 Se a etapa mexeu no banco, rode `supabase gen types typescript --local > app/src/types/database.ts` e commite o resultado.
 
 ### 6.2 Modelo de descrição do PR

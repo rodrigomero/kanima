@@ -75,7 +75,14 @@ As Edge Functions `login` e `reenviar-confirmacao` ficam em `supabase/functions/
 supabase functions serve
 ```
 
-Dados de demonstração (usuário `davi`, senha `demo1234`, cinco alunos com histórico; só funciona no Supabase local). Em `app/`, exporte as chaves a partir do `supabase status -o env` e rode o seed (para recomeçar do zero, rode antes `supabase db reset`):
+Dados de demonstração (usuário `davi`, senha `demo1234`, cinco alunos com histórico; só funciona no Supabase local). O jeito mais rápido recria o banco do zero e já carrega a demonstração:
+
+```bash
+cd app
+npm run db:reset
+```
+
+Para rodar só o seed, sem apagar o banco, exporte as chaves a partir do `supabase status -o env`:
 
 ```bash
 cd app
