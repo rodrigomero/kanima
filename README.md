@@ -55,7 +55,13 @@ Pré-requisitos (Etapa 0 do plano): Docker Desktop rodando, Node 22 ou mais (usa
    supabase status
    ```
 
-3. Instale e rode o app:
+3. Em outro terminal, sirva as Edge Functions (sem isso o login responde "Algo deu errado"):
+
+   ```bash
+   supabase functions serve
+   ```
+
+4. Instale e rode o app:
 
    ```bash
    cd app
@@ -63,7 +69,7 @@ Pré-requisitos (Etapa 0 do plano): Docker Desktop rodando, Node 22 ou mais (usa
    npm run dev
    ```
 
-4. Abra http://localhost:5173.
+5. Abra http://localhost:5173.
 
 Verificações: `npm run lint`, `npm run typecheck`, `npm test` e `npm run build` (dentro de `app/`).
 
