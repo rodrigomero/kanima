@@ -159,6 +159,12 @@ isOneToOne: false
       foreignKeyName: "lancamento_estorno_de_id_professor_id_fkey"
       columns: ["estorno_de_id","professor_id"]
 isOneToOne: false
+      referencedRelation: "extrato_aluno"
+      referencedColumns: ["id","professor_id"]
+    },{
+      foreignKeyName: "lancamento_estorno_de_id_professor_id_fkey"
+      columns: ["estorno_de_id","professor_id"]
+isOneToOne: false
       referencedRelation: "lancamento"
       referencedColumns: ["id","professor_id"]
     },{
@@ -206,7 +212,51 @@ isOneToOne: false
                 }
           }
           Views: {
-            "saldo_aluno": {
+            "extrato_aluno": {
+                  Row: {
+                    "aluno_id": string,"aula_id": string | null,"comprovante_url": string | null,"creditos": number,"criado_em": string,"data": string,"descricao": string | null,"estornado": boolean | null,"estorno_de_id": string | null,"id": string,"professor_id": string,"saldo_apos": number | null,"tipo": Database["public"]['Enums']["tipo_lancamento"],"valor_esperado": number | null,"valor_nominal": number | null,"valor_pago": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "lancamento_aluno_id_professor_id_fkey"
+      columns: ["aluno_id","professor_id"]
+isOneToOne: false
+      referencedRelation: "aluno"
+      referencedColumns: ["id","professor_id"]
+    },{
+      foreignKeyName: "lancamento_aluno_id_professor_id_fkey"
+      columns: ["aluno_id","professor_id"]
+isOneToOne: false
+      referencedRelation: "saldo_aluno"
+      referencedColumns: ["aluno_id","professor_id"]
+    },{
+      foreignKeyName: "lancamento_aula_id_professor_id_fkey"
+      columns: ["aula_id","professor_id"]
+isOneToOne: false
+      referencedRelation: "aula"
+      referencedColumns: ["id","professor_id"]
+    },{
+      foreignKeyName: "lancamento_estorno_de_id_professor_id_fkey"
+      columns: ["estorno_de_id","professor_id"]
+isOneToOne: false
+      referencedRelation: "extrato_aluno"
+      referencedColumns: ["id","professor_id"]
+    },{
+      foreignKeyName: "lancamento_estorno_de_id_professor_id_fkey"
+      columns: ["estorno_de_id","professor_id"]
+isOneToOne: false
+      referencedRelation: "lancamento"
+      referencedColumns: ["id","professor_id"]
+    },{
+      foreignKeyName: "lancamento_professor_id_fkey"
+      columns: ["professor_id"]
+isOneToOne: false
+      referencedRelation: "professor"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"saldo_aluno": {
                   Row: {
                     "aluno_id": string,"professor_id": string,"saldo": number | null
                   }

@@ -113,3 +113,39 @@ export function proximoAniversario(
   const esteAno = aniversarioNoAno(m, d, ano)
   return esteAno >= hoje ? esteAno : aniversarioNoAno(m, d, ano + 1)
 }
+
+const MESES = [
+  'Janeiro',
+  'Fevereiro',
+  'Março',
+  'Abril',
+  'Maio',
+  'Junho',
+  'Julho',
+  'Agosto',
+  'Setembro',
+  'Outubro',
+  'Novembro',
+  'Dezembro',
+]
+
+/** "Dezembro", do mês da data de calendário. */
+export function nomeDoMes(data: string): string {
+  return MESES[Number(data.slice(5, 7)) - 1] ?? ''
+}
+
+/** Primeiro e último dia do mês da data de calendário. */
+export function limitesDoMes(data: string): { inicio: string; fim: string } {
+  const [a = 0, m = 1] = data.split('-').map(Number)
+  const inicio = `${a}-${String(m).padStart(2, '0')}-01`
+  const proximo =
+    m === 12 ? `${a + 1}-01-01` : `${a}-${String(m + 1).padStart(2, '0')}-01`
+  return { inicio, fim: adicionarDias(proximo, -1) }
+}
+
+/** Idade em anos completos na data `hoje`. */
+export function calcularIdade(dataNascimento: string, hoje: string): number {
+  const [an = 0, mn = 0, dn = 0] = dataNascimento.split('-').map(Number)
+  const [ah = 0, mh = 0, dh = 0] = hoje.split('-').map(Number)
+  return ah - an - (mh < mn || (mh === mn && dh < dn) ? 1 : 0)
+}

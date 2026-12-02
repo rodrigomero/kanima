@@ -6,7 +6,10 @@ import {
   formatarDiaCurto,
   formatarHora,
   hojeSP,
+  calcularIdade,
   inicioDaSemana,
+  limitesDoMes,
+  nomeDoMes,
   proximoAniversario,
 } from './datas'
 
@@ -82,5 +85,25 @@ describe('proximoAniversario', () => {
   it('29/02 fica 29/02 em ano bissexto', () => {
     expect(proximoAniversario('2016-02-29', '2027-12-01')).toBe('2028-02-29')
     expect(proximoAniversario('2016-02-29', '2028-01-10')).toBe('2028-02-29')
+  })
+})
+
+describe('mês e idade', () => {
+  it('limites e nome do mês', () => {
+    expect(limitesDoMes('2026-11-15')).toEqual({
+      inicio: '2026-11-01',
+      fim: '2026-11-30',
+    })
+    expect(limitesDoMes('2026-12-02')).toEqual({
+      inicio: '2026-12-01',
+      fim: '2026-12-31',
+    })
+    expect(limitesDoMes('2028-02-10').fim).toBe('2028-02-29')
+    expect(nomeDoMes('2026-11-15')).toBe('Novembro')
+  })
+  it('idade em anos completos', () => {
+    expect(calcularIdade('2017-03-10', '2026-12-02')).toBe(9)
+    expect(calcularIdade('2017-12-03', '2026-12-02')).toBe(8)
+    expect(calcularIdade('2017-12-02', '2026-12-02')).toBe(9)
   })
 })

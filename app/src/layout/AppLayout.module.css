@@ -55,6 +55,13 @@
 .conteudo {
   flex: 999 1 560px;
   min-width: 0;
+}
+
+/* Largura máxima do conteúdo (1230px), centralizado ao lado do menu */
+.miolo {
+  box-sizing: border-box;
+  max-width: 1230px;
+  margin: 0 auto;
   padding: var(--space-6) 28px;
 }
 
@@ -99,6 +106,9 @@
 
   .conteudo {
     flex-basis: 100%;
+  }
+
+  .miolo {
     padding: var(--space-5);
   }
 }

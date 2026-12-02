@@ -6,6 +6,7 @@ import {
   useSalvarAluno,
   useSalvarResponsavel,
   type AlunoDaLista,
+  type Responsavel,
 } from '../../api/alunos'
 import { hojeSP } from '../../lib/datas'
 import { mensagemDeErro } from '../../lib/erros'
@@ -59,8 +60,31 @@ export interface AlunoModalProps {
 
 /** Janela de novo aluno e de edição dos dados do aluno. */
 export function AlunoModal({ aluno, onClose }: AlunoModalProps) {
-  const toast = useToast()
   const responsaveis = useResponsaveis()
+  // Ao editar aluno com responsável, o formulário só nasce com a lista pronta:
+  // senão a caixa "Responsável" não acharia a opção e cairia em "Novo responsável".
+  if (aluno?.responsavel_id && responsaveis.isPending) {
+    return (
+      <Modal aberto onClose={onClose} title="Editar aluno">
+        <p className={estilos.resumo}>Carregando…</p>
+      </Modal>
+    )
+  }
+  return (
+    <FormularioDeAluno
+      aluno={aluno}
+      onClose={onClose}
+      responsaveis={responsaveis.data ?? []}
+    />
+  )
+}
+
+function FormularioDeAluno({
+  aluno,
+  onClose,
+  responsaveis,
+}: AlunoModalProps & { responsaveis: Responsavel[] }) {
+  const toast = useToast()
   const salvarAluno = useSalvarAluno()
   const salvarResponsavel = useSalvarResponsavel()
   const [erro, setErro] = useState<string | null>(null)
@@ -75,7 +99,7 @@ export function AlunoModal({ aluno, onClose }: AlunoModalProps) {
     defaultValues: valoresIniciais(aluno),
   })
   const escolhido = useWatch({ control, name: 'responsavel' })
-  const existente = responsaveis.data?.find((r) => r.id === escolhido)
+  const existente = responsaveis.find((r) => r.id === escolhido)
 
   async function enviar(dados: DadosDoFormulario) {
     setErro(null)
@@ -107,7 +131,7 @@ export function AlunoModal({ aluno, onClose }: AlunoModalProps) {
 
   const opcoesDeResponsavel = [
     { value: RESPONSAVEL_NOVO, label: 'Novo responsável' },
-    ...(responsaveis.data ?? []).map((r) => ({ value: r.id, label: r.nome })),
+    ...responsaveis.map((r) => ({ value: r.id, label: r.nome })),
     { value: RESPONSAVEL_NENHUM, label: 'Sem responsável (aluno adulto)' },
   ]
 

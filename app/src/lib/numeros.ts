@@ -56,3 +56,8 @@ export function somarCreditos(...valores: number[]): number {
 export function subtrairCreditos(a: number, b: number): number {
   return (emCentesimos(a) - emCentesimos(b)) / 100
 }
+
+/** Multiplica em centésimos inteiros: multiplicar(3, 100) → 300; multiplicar(1.5, 92.5) → 138.75. */
+export function multiplicar(a: number, b: number): number {
+  return Math.round((emCentesimos(a) * emCentesimos(b)) / 100) / 100
+}
