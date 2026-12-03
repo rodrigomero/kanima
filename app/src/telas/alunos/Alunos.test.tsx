@@ -38,6 +38,7 @@ const comSessao: EstadoDaSessao = {
   },
   carregando: false,
   sair: async () => {},
+  atualizarProfessor: async () => {},
 }
 
 function aluno(p: Partial<AlunoDaLista> & { id: string; nome: string }) {

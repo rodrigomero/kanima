@@ -54,6 +54,16 @@ export function SessaoProvider({ children }: { children: ReactNode }) {
   const professor =
     idDoUsuario && carregado?.id === idDoUsuario ? carregado.dados : undefined
 
+  const atualizarProfessor = useCallback(async () => {
+    if (!idDoUsuario) return
+    const { data } = await supabase
+      .from('professor')
+      .select('*')
+      .eq('id', idDoUsuario)
+      .maybeSingle()
+    if (data) setCarregado({ id: idDoUsuario, dados: data })
+  }, [idDoUsuario])
+
   const sair = useCallback(async () => {
     await supabase.auth.signOut()
   }, [])
@@ -65,8 +75,9 @@ export function SessaoProvider({ children }: { children: ReactNode }) {
       carregando:
         !inicialResolvida || (sessao !== null && professor === undefined),
       sair,
+      atualizarProfessor,
     }),
-    [sessao, professor, inicialResolvida, sair],
+    [sessao, professor, inicialResolvida, sair, atualizarProfessor],
   )
 
   return (

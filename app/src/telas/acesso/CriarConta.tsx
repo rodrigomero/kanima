@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router'
 import type { z } from 'zod'
@@ -9,27 +9,19 @@ import { supabase } from '../../lib/supabase'
 import { Button, Check, Field, Notice } from '../../ui'
 import estilos from './Acesso.module.css'
 import { CampoSenha } from './CampoSenha'
+import { useDisponibilidadeUsuario } from './useDisponibilidadeUsuario'
 import {
   esquemaCadastro,
-  ESPERA_USUARIO_MS,
   MSG_FALHA_CADASTRO,
   MSG_USUARIO_EM_USO,
-  REGRA_USUARIO,
 } from './esquemas'
 
 type Dados = z.infer<typeof esquemaCadastro>
-
-type Disponibilidade = 'verificando' | 'disponivel' | 'em_uso' | null
 
 export function CriarConta() {
   const navegar = useNavigate()
   const { definirPendente } = useAcesso()
   const [erro, setErro] = useState<string | null>(null)
-  // Resultado da checagem mais recente e para qual usuário ele vale
-  const [checagem, setChecagem] = useState<{
-    usuario: string
-    disponivel: boolean | null
-  } | null>(null)
   const {
     register,
     handleSubmit,
@@ -41,35 +33,7 @@ export function CriarConta() {
   })
 
   const usuario = useWatch({ control, name: 'usuario' }) ?? ''
-  const usuarioValido = REGRA_USUARIO.test(usuario)
-  useEffect(() => {
-    if (!usuarioValido) return
-    let cancelado = false
-    const espera = setTimeout(() => {
-      void supabase
-        .rpc('usuario_disponivel', { p_usuario: usuario })
-        .then(({ data, error }) => {
-          if (cancelado) return
-          setChecagem({ usuario, disponivel: error ? null : !!data })
-        })
-    }, ESPERA_USUARIO_MS)
-    return () => {
-      cancelado = true
-      clearTimeout(espera)
-    }
-  }, [usuario, usuarioValido])
-
-  let disponibilidade: Disponibilidade = null
-  if (usuarioValido) {
-    disponibilidade =
-      checagem?.usuario !== usuario
-        ? 'verificando'
-        : checagem.disponivel === null
-          ? null // não deu para checar: o banco decide ao enviar
-          : checagem.disponivel
-            ? 'disponivel'
-            : 'em_uso'
-  }
+  const disponibilidade = useDisponibilidadeUsuario(usuario)
 
   async function enviar(d: Dados) {
     setErro(null)
