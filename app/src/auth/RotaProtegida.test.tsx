@@ -3,6 +3,11 @@ import { createMemoryRouter, RouterProvider } from 'react-router'
 import { SessaoContexto, type EstadoDaSessao } from './sessao-contexto'
 import { rotas } from '../rotas'
 
+// Aqui só importa o roteamento: a tela da agenda tem o próprio teste.
+vi.mock('../telas/agenda/Agenda', () => ({
+  Agenda: () => <h1>Agenda</h1>,
+}))
+
 const base: EstadoDaSessao = {
   sessao: null,
   professor: null,
