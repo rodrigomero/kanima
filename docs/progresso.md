@@ -13,6 +13,18 @@ Formato de cada entrada:
 
 ---
 
+## 2026-12-03 · Rodrigo · rodrigo/etapa-15-docs-conta-teste (Etapa 15: app no ar)
+**Feito:**
+- **Repositório migrado para SHA-1:** `rodrigomero/kanima` (PR #1 mergeado, CI com `actions/checkout` passando). O `davicalheiros/Proj-Kanima` fica arquivado.
+- **App publicado em https://kanima.pages.dev:** Cloudflare Pages ligado ao GitHub (raiz `app`, `npm run build`, saída `dist`, `NODE_VERSION=24`), publica a cada merge na `main`. Conferido: rotas da SPA, só a chave publishable no pacote e CORS da função de login.
+- **Painel do Supabase:** Site URL e redirecionamento `https://kanima.pages.dev/**`, senha mínima 8 e troca de senha segura ligada.
+- **Teste manual na URL publicada** feito pelo Rodrigo: cadastro, confirmação por e-mail, login por usuário e uso das telas. Tudo funcionou.
+- `npm run seed:nuvem`: cria na nuvem uma conta de teste com os dados da demonstração (pede usuário, e-mail e senha na hora).
+**Em andamento:** SMTP próprio; teste do limite de tentativas de login (tarefa 4 da Etapa 15); domínio próprio.
+**Para o outro saber / decidir:**
+- Para percorrer o app publicado: `cd app && npm run seed:nuvem` (precisa de `supabase login`) cria sua própria conta de teste. Sem SMTP próprio, o cadastro pela tela só recebe e-mail de confirmação se o endereço for de alguém da equipe da organização no Supabase.
+- As contas de teste ficam no banco de produção: apagar antes do lançamento.
+
 ## 2026-12-02 · Rodrigo · rodrigo/etapa-15-publicacao (Etapa 15 em andamento)
 **Feito:**
 - **Supabase na nuvem:** organização e projeto **kanima** na região São Paulo (ref `shqqonjbxmcgmhuprvyw`, plano gratuito). `supabase link` feito; **12 migrations aplicadas** (`supabase db push --remote`, sem seeds) e Edge Functions `login` e `reenviar-confirmacao` publicadas (teste: usuário inexistente → `{"erro":"credenciais"}`, 401).
