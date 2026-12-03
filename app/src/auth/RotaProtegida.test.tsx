@@ -17,6 +17,7 @@ const base: EstadoDaSessao = {
   professor: null,
   carregando: false,
   sair: async () => {},
+  atualizarProfessor: async () => {},
 }
 
 function renderizar(estado: Partial<EstadoDaSessao>, caminho: string) {

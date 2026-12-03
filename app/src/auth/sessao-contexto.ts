@@ -10,6 +10,8 @@ export interface EstadoDaSessao {
   /** true até a sessão inicial estar resolvida (inclusive a troca do código dos links de e-mail). */
   carregando: boolean
   sair: () => Promise<void>
+  /** Recarrega os dados do professor (use depois de salvar o perfil, para o menu mostrar o valor novo). */
+  atualizarProfessor: () => Promise<void>
 }
 
 export const SessaoContexto = createContext<EstadoDaSessao | null>(null)

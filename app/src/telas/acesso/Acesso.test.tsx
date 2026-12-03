@@ -28,6 +28,7 @@ const semSessao: EstadoDaSessao = {
   professor: null,
   carregando: false,
   sair: async () => {},
+  atualizarProfessor: async () => {},
 }
 
 function abrir(caminho: string) {
