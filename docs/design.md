@@ -94,7 +94,7 @@ Redesenhadas no Design, com os componentes do sistema e a paleta final. As varia
 | Cadastros | Alunos (lista), Ficha do aluno, Horários fixos |
 | Conta e janelas | Meu perfil, Registrar pagamento, Registrar aula |
 
-Ainda sem tela desenhada: Pagamentos (visão geral), Relatórios, as outras abas da ficha (só o Extrato está desenhado), as janelas de Falta, Remarcar e Cancelar, e a versão de celular de todas.
+Sem desenho próprio, mas já implementadas no padrão do sistema: Pagamentos e Relatórios (visual aprovado pelas capturas do PR #32), as outras abas da ficha e as janelas de Falta, Remarcar e Cancelar (textos do protótipo). Ainda sem desenho: a versão de celular (hoje só o responsivo básico).
 
 ### Agenda (variação C, escolhida)
 
@@ -126,4 +126,4 @@ Em duas variações (A página única, B com abas). **A B é a adotada.**
 
 ## Pendências
 
-Sem tema escuro nem de alto contraste; família de ícones a escolher; versão de celular; telas listadas acima como "ainda sem tela". No sistema há um token `rose` (`#ea8484eb`, sem uso nem descrição) que alguém adicionou: remover ou documentar.
+Sem tema escuro nem de alto contraste; família de ícones a escolher; versão de celular desenhada. No sistema há um token `rose` (`#ea8484eb`, sem uso nem descrição) que alguém adicionou: remover ou documentar.

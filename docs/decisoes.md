@@ -178,3 +178,14 @@ Registro das decisões de modelagem do Kanima, com o motivo de cada uma. Novas d
 **Data:** 2026-12-02 · **Autor:** Rodrigo
 **Decisão:** a área de conteúdo das telas logadas tem largura máxima de 1230px, centralizada à direita do menu lateral (210px + 1230px = 1440px, o tamanho dos desenhos). Abaixo disso, nada muda. Escolhida entre três opções vistas em 1920×1080 (1230px, 1070px e tela toda).
 **Motivo:** em monitor Full HD a tabela de Alunos esticava e as colunas ficavam longe do nome do aluno, difíceis de seguir na linha. Com o limite, qualquer monitor mostra a proporção dos desenhos aprovados, e a Agenda (seis dias e coluna lateral) continua com espaço.
+
+### Visual de Pagamentos e Relatórios aprovado pelas capturas
+**Data:** 2026-12-02 · **Autor:** Rodrigo
+**Decisão:** as telas Pagamentos (visão do mês com cartões Recebido, Esperado e Diferença, e tabela de pagamentos) e Relatórios (diferença por aluno com total e receita por mês, com atalhos de período) ficam como implementadas na Etapa 13, sem desenho próprio. "Últimos 3 meses" vai do dia 1 do mês mais antigo até hoje; a janela de pagamento dessa tela lista só alunos ativos.
+**Motivo:** o plano previa montá-las com os componentes do sistema e aprovar pelas capturas do PR (#32); o Rodrigo aprovou.
+
+### Testes de ponta a ponta fora da CI e capturas em branches só de imagens
+**Data:** 2026-12-02 · **Autor:** Rodrigo
+**Decisão:** os testes de ponta a ponta (`npm run e2e`, Playwright) rodam só localmente, fora do `npm test` e da CI, e recriam o banco local com a demonstração. As capturas da conferência visual de cada PR ficam numa branch só de imagens (`rodrigo/etapa-NN-capturas`), que não entra na `main` e não deve ser apagada.
+**Motivo:** os e2e precisam de Docker, Supabase local e das Edge Functions servidas, o que a CI ainda não tem. Guardar as imagens fora da `main` evita pesar o repositório, mas os links dos PRs dependem dessas branches.
+

@@ -13,6 +13,19 @@ Formato de cada entrada:
 
 ---
 
+## 2026-12-02 · Rodrigo · rodrigo/etapa-06 a 14 e ajustes (PRs #23 a #33)
+**Feito:**
+- **Etapas 6 a 14 concluídas e mergeadas** (Sonnet implementou, Opus revisou cada PR): telas de acesso (#23), alunos (#24), ficha com pagamentos, ajuste, estorno e extrato (#26), horários fixos (#28), agenda com as seis janelas de aula (#29), notificações, contador do menu e guia de boas-vindas (#30), meu perfil (#31), pagamentos e relatórios (#32) e acabamento com estados de erro, sem conexão, acessibilidade (axe sem violações) e 16 testes de ponta a ponta com Playwright (#33). **Todas as telas do MVP funcionam localmente.**
+- **Ambiente** (#25, #27): `cd app && npm run db:reset` recria o banco com a demonstração; `.claude/launch.json` abre o app no navegador do Claude; os testes do banco passam com ou sem a demonstração.
+- **Regras novas:** conferência visual em 1366×768, 1920×1080, 1024×768 e 375×812 antes de cada PR de tela (regra de ouro 15); largura máxima de 1230px no conteúdo; rodapé fixo nas janelas. Visual de Pagamentos e Relatórios aprovado pelo Rodrigo pelas capturas.
+**Em andamento:** nada aberto. Próximo passo: **Etapa 15 (publicação)**, que depende do Rodrigo (contas no Supabase e na Cloudflare, painel do Supabase, SMTP próprio e talvez token da Cloudflare).
+**Para o outro saber / decidir:**
+- ⚠️ Os PRs #23 a #33 foram mergeados pelo Rodrigo após a revisão do Opus, **sem revisão formal do Davi**. Vale conferir o app rodando: `README.md`, seção "Como rodar localmente".
+- Para o login local funcionar, além do `supabase start` é preciso deixar `supabase functions serve` rodando em outro terminal.
+- `npm run e2e` **recria o banco local**; os e2e ficam fora do `npm test` e da CI.
+- As capturas de cada PR de tela ficam em branches só de imagens (`rodrigo/etapa-NN-capturas`): **não apagar**, as imagens dos PRs dependem delas.
+- Pequenas pendências anotadas nas revisões: aviso "React keys must be passed directly to JSX without using spread" no terminal; a checagem do `functions serve` no preparo dos e2e não detecta quando as funções estão paradas; contagem de "Aulas futuras" limitada a 1000 aulas pela API.
+
 ## 2026-12-01 · Rodrigo · rodrigo/plano-implementacao e rodrigo/etapa-01 a 05 (PRs #14 a #20)
 **Feito:**
 - **Plano de implementação** (`docs/plano-implementacao.md`, 16 etapas) e referências de design em `docs/referencia/`. Fluxo: o Sonnet implementa uma etapa por PR e o Opus revisa antes do merge.

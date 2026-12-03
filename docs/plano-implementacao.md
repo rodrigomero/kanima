@@ -20,13 +20,13 @@ O Sonnet atualiza esta tabela no próprio PR da etapa (coluna Status e PR). O Op
 | 5 | Base do front: componentes, layout e rotas | ✅ aprovada | [#20](https://github.com/davicalheiros/Proj-Kanima/pull/20) |
 | 6 | Telas de acesso | ✅ aprovada | [#23](https://github.com/davicalheiros/Proj-Kanima/pull/23) |
 | 7 | Alunos: lista e cadastro | ✅ aprovada | [#24](https://github.com/davicalheiros/Proj-Kanima/pull/24) |
-| 8 | Ficha do aluno, pagamentos e extrato | 🟡 em revisão | [#26](https://github.com/davicalheiros/Proj-Kanima/pull/26) |
-| 9 | Horários fixos | 🟡 em revisão | [#28](https://github.com/davicalheiros/Proj-Kanima/pull/28) |
-| 10 | Agenda | 🟡 em revisão | [#29](https://github.com/davicalheiros/Proj-Kanima/pull/29) |
-| 11 | Notificações e boas-vindas | 🟡 em revisão | [#30](https://github.com/davicalheiros/Proj-Kanima/pull/30) |
-| 12 | Meu perfil | 🟡 em revisão | [#31](https://github.com/davicalheiros/Proj-Kanima/pull/31) |
-| 13 | Pagamentos e relatório de diferença | 🟡 em revisão | [#32](https://github.com/davicalheiros/Proj-Kanima/pull/32) |
-| 14 | Acabamento, acessibilidade e teste de ponta a ponta | 🟡 em revisão | [#33](https://github.com/davicalheiros/Proj-Kanima/pull/33) |
+| 8 | Ficha do aluno, pagamentos e extrato | ✅ aprovada | [#26](https://github.com/davicalheiros/Proj-Kanima/pull/26) |
+| 9 | Horários fixos | ✅ aprovada | [#28](https://github.com/davicalheiros/Proj-Kanima/pull/28) |
+| 10 | Agenda | ✅ aprovada | [#29](https://github.com/davicalheiros/Proj-Kanima/pull/29) |
+| 11 | Notificações e boas-vindas | ✅ aprovada | [#30](https://github.com/davicalheiros/Proj-Kanima/pull/30) |
+| 12 | Meu perfil | ✅ aprovada | [#31](https://github.com/davicalheiros/Proj-Kanima/pull/31) |
+| 13 | Pagamentos e relatório de diferença | ✅ aprovada | [#32](https://github.com/davicalheiros/Proj-Kanima/pull/32) |
+| 14 | Acabamento, acessibilidade e teste de ponta a ponta | ✅ aprovada | [#33](https://github.com/davicalheiros/Proj-Kanima/pull/33) |
 | 15 | Publicação (Supabase na nuvem e Cloudflare Pages) | ⬜ a fazer | — |
 
 Legenda: ⬜ a fazer · 🟡 em revisão · ✅ aprovada.

@@ -47,3 +47,5 @@ Termos do domínio do Kanima. Veja o modelo completo em [`banco.md`](./banco.md)
 - **Motivo** — campo de texto da aula que explica por que ela não aconteceu (falta, cancelamento ou remarcação), incluindo quem pediu.
 
 - **Sistema de design** — conjunto de cores, tipografia, espaços e componentes que padroniza o visual do app, descrito em `docs/design.md`. O `accent` é o roxo de preenchimento do botão e o `accent-ink` é o roxo escuro usado para texto, links e foco.
+
+- **Guia de boas-vindas** — cartão no topo da Agenda de uma conta nova com quatro passos (cadastrar aluno, criar horário fixo, registrar pagamento e conferir o perfil). Some quando o professor o dispensa.

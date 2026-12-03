@@ -88,7 +88,8 @@ Lista completa com o motivo de cada uma em [`docs/decisoes.md`](./docs/decisoes.
 
 ## ❓ Em aberto — não decidir sem o usuário
 
-- Telas que faltam desenhar: **Pagamentos** (visão geral), **Relatórios**, as janelas de Falta/Remarcar/Cancelar, as outras abas da ficha e a versão de celular. As demais (12 telas do MVP) estão em `docs/design.md`.
+- **Publicação (Etapa 15):** contas no Supabase e na Cloudflare, SMTP próprio e domínio. O código das Etapas 0 a 14 está pronto e testado localmente.
+- Versão de celular desenhada (hoje só o responsivo básico da Etapa 14).
 - Família de ícones (hoje só texto; recomendação: ícones de linha, como Lucide).
 - Formato e conteúdo dos relatórios além do relatório de diferença.
 - Bot de WhatsApp (plano futuro): API oficial da Meta ou não oficial.
