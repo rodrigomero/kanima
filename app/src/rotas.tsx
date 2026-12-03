@@ -13,7 +13,9 @@ import { Agenda } from './telas/agenda/Agenda'
 import { Alunos } from './telas/alunos/Alunos'
 import { Ficha } from './telas/ficha/Ficha'
 import { Horarios } from './telas/horarios/Horarios'
+import { Notificacoes } from './telas/notificacoes/Notificacoes'
 import { Pagina } from './telas/Pagina'
+import { PerfilProvisorio } from './telas/PerfilProvisorio'
 
 export const rotas: RouteObject[] = [
   // Acesso: quem já tem sessão vai para a agenda
@@ -55,13 +57,13 @@ export const rotas: RouteObject[] = [
         element: <AppLayout />,
         children: [
           { path: '/agenda', element: <Agenda /> },
-          { path: '/notificacoes', element: <Pagina titulo="Notificações" /> },
+          { path: '/notificacoes', element: <Notificacoes /> },
           { path: '/alunos', element: <Alunos /> },
           { path: '/alunos/:id', element: <Ficha /> },
           { path: '/pagamentos', element: <Pagina titulo="Pagamentos" /> },
           { path: '/relatorios', element: <Pagina titulo="Relatórios" /> },
           { path: '/horarios', element: <Horarios /> },
-          { path: '/perfil', element: <Pagina titulo="Meu perfil" /> },
+          { path: '/perfil', element: <PerfilProvisorio /> },
         ],
       },
     ],

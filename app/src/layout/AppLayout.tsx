@@ -1,20 +1,19 @@
 import { Link, Outlet } from 'react-router'
+import { useNotificacoes } from '../api/notificacoes'
 import { useSessao } from '../auth/sessao-contexto'
 import { NavItem } from '../ui'
 import estilos from './AppLayout.module.css'
 
-// Contador de pendências: fixo em 0 por enquanto (preenchido na Etapa 11).
-const PENDENCIAS = 0
-
 export function AppLayout() {
   const { professor, sair } = useSessao()
+  const pendencias = useNotificacoes().total
   return (
     <div className={estilos.raiz}>
       <aside className={estilos.menu}>
         <div className={estilos.marca}>Kanima</div>
         <nav aria-label="Principal" className={estilos.nav}>
           <NavItem to="/agenda">Agenda</NavItem>
-          <NavItem to="/notificacoes" badge={PENDENCIAS}>
+          <NavItem to="/notificacoes" badge={pendencias}>
             Notificações
           </NavItem>
           <NavItem to="/alunos">Alunos</NavItem>
