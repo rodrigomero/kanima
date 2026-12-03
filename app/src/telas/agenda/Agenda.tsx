@@ -1,4 +1,4 @@
-import { Plus } from 'iconoir-react'
+import { CheckCircle, Plus } from 'iconoir-react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
@@ -106,10 +106,16 @@ export function Agenda() {
     : ''
 
   // Ações necessárias: uma aba por tipo, cada uma com rolagem própria.
-  const abas: { id: Aba; rotulo: string; itens: React.ReactNode[] }[] = [
+  const abas: {
+    id: Aba
+    rotulo: string
+    vazio: string
+    itens: React.ReactNode[]
+  }[] = [
     {
       id: 'semRegistro',
       rotulo: 'Sem registro',
+      vazio: 'Todas as aulas que já passaram estão registradas.',
       itens: notificacoes.semRegistro.map((a) => (
         <LinhaSemRegistro
           key={`aula-${a.id}`}
@@ -122,6 +128,7 @@ export function Agenda() {
     {
       id: 'saldos',
       rotulo: 'Saldo',
+      vazio: 'Nenhum aluno com saldo para cobrar.',
       itens: notificacoes.saldos.map((s) => (
         <LinhaSaldo key={`saldo-${s.aluno.id}`} item={s} onPagar={setPagando} />
       )),
@@ -129,6 +136,7 @@ export function Agenda() {
     {
       id: 'aniversarios',
       rotulo: 'Aniversários',
+      vazio: 'Nenhum aniversário chegando.',
       itens: notificacoes.aniversarios.map((n) => (
         <LinhaAniversario
           key={`aniversario-${n.aluno.id}`}
@@ -348,11 +356,14 @@ export function Agenda() {
                   consultas={notificacoes.consultas}
                 />
               ) : totalDeAcoes === 0 ? (
-                <div className={estilos.vazio}>
-                  {notificacoes.carregando
-                    ? 'Carregando…'
-                    : 'Nenhuma ação necessária.'}
-                </div>
+                notificacoes.carregando ? (
+                  <div className={estilos.vazio}>Carregando…</div>
+                ) : (
+                  <TudoEmDia
+                    titulo="Pendências concluídas!"
+                    texto="Nada a fazer por aqui. Aproveite para preparar as próximas aulas."
+                  />
+                )
               ) : (
                 <>
                   <div
@@ -386,7 +397,7 @@ export function Agenda() {
                     className={estilos.acoes}
                   >
                     {abaAtual.itens.length === 0 ? (
-                      <div className={estilos.vazio}>Nada por aqui.</div>
+                      <TudoEmDia titulo="Tudo em dia!" texto={abaAtual.vazio} />
                     ) : (
                       abaAtual.itens
                     )}
@@ -411,6 +422,17 @@ export function Agenda() {
         <PagamentoModal aluno={pagando} onClose={() => setPagando(null)} />
       )}
     </>
+  )
+}
+
+/** Estado vazio das Ações necessárias: nada pendente. */
+function TudoEmDia({ titulo, texto }: { titulo: string; texto: string }) {
+  return (
+    <div className={estilos.tudoEmDia} role="status">
+      <CheckCircle className={estilos.iconeTudoEmDia} />
+      <b>{titulo}</b>
+      <span>{texto}</span>
+    </div>
   )
 }
 
