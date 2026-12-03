@@ -1,5 +1,11 @@
 import type { AlunoDaLista } from '../../api/alunos'
-import { filtrarAlunos, textoDosHorarios } from './filtros'
+import {
+  contarPorFiltro,
+  filtrarAlunos,
+  horariosResumidos,
+  textoDosHorarios,
+  type OpcoesDaLista,
+} from './filtros'
 
 function aluno(p: Partial<AlunoDaLista> & { nome: string }): AlunoDaLista {
   return {
@@ -37,55 +43,109 @@ const todos = [
   aluno({ nome: 'Lia', saldo: -1, ativo: false }),
   aluno({ nome: 'Bruno', saldo: 1, limite_alerta: 2 }),
 ]
-const base = { busca: '', soComSaldoParaCobrar: false, mostrarInativos: false }
+const base: OpcoesDaLista = {
+  busca: '',
+  filtro: 'ativos',
+  ordem: 'nome',
+  hoje: '2026-12-03',
+}
+const nomes = (o: Partial<OpcoesDaLista>, lista = todos) =>
+  filtrarAlunos(lista, { ...base, ...o }).map((a) => a.nome)
 
 describe('filtrarAlunos', () => {
-  it('ordena por nome e esconde inativos por padrão', () => {
-    expect(filtrarAlunos(todos, base).map((a) => a.nome)).toEqual([
-      'Ana',
-      'Bruno',
-      'Pedro',
-    ])
+  it('"Ativos" esconde os inativos; ordem por nome', () => {
+    expect(nomes({})).toEqual(['Ana', 'Bruno', 'Pedro'])
   })
-  it('mostra inativos quando pedido', () => {
-    expect(
-      filtrarAlunos(todos, { ...base, mostrarInativos: true }).map(
-        (a) => a.nome,
-      ),
-    ).toEqual(['Ana', 'Bruno', 'Lia', 'Pedro'])
+  it('"Inativos" mostra só os inativos', () => {
+    expect(nomes({ filtro: 'inativos' })).toEqual(['Lia'])
   })
   it('busca pelo nome do aluno, sem diferenciar maiúsculas', () => {
-    expect(
-      filtrarAlunos(todos, { ...base, busca: 'aNa' }).map((a) => a.nome),
-    ).toEqual(['Ana'])
+    expect(nomes({ busca: 'aNa' })).toEqual(['Ana'])
   })
-  it('busca pelo nome do responsável, ignorando acentos', () => {
-    expect(
-      filtrarAlunos(todos, { ...base, busca: 'julia' }).map((a) => a.nome),
-    ).toEqual(['Pedro'])
+  it('busca pelo nome do responsável e pela escola, ignorando acentos', () => {
+    expect(nomes({ busca: 'julia' })).toEqual(['Pedro'])
+    const comEscola = [aluno({ nome: 'Clara', escola: 'Escola Aquarela' })]
+    expect(nomes({ busca: 'aquarela' }, comEscola)).toEqual(['Clara'])
   })
-  it('saldo para cobrar: saldo abaixo do limite do próprio aluno', () => {
+  it('"Saldo para cobrar": ativos com saldo abaixo do próprio limite', () => {
     // Ana (0,5 < 1) e Bruno (1 < 2); Pedro (2 ≥ 1) não; Lia é inativa
-    expect(
-      filtrarAlunos(todos, { ...base, soComSaldoParaCobrar: true }).map(
-        (a) => a.nome,
-      ),
-    ).toEqual(['Ana', 'Bruno'])
+    expect(nomes({ filtro: 'saldo' })).toEqual(['Ana', 'Bruno'])
   })
   it('saldo igual ao limite não precisa cobrar', () => {
     const um = [aluno({ nome: 'X', saldo: 1, limite_alerta: 1 })]
-    expect(filtrarAlunos(um, { ...base, soComSaldoParaCobrar: true })).toEqual(
-      [],
-    )
+    expect(nomes({ filtro: 'saldo' }, um)).toEqual([])
   })
-  it('combina os filtros', () => {
+  it('"Aniversário perto": hoje ou nos próximos 7 dias', () => {
+    const lista = [
+      aluno({ nome: 'Hoje', data_nascimento: '2017-12-03' }),
+      aluno({ nome: 'Semana', data_nascimento: '2019-12-10' }),
+      aluno({ nome: 'Longe', data_nascimento: '2019-12-11' }),
+    ]
+    expect(nomes({ filtro: 'aniversario' }, lista)).toEqual(['Hoje', 'Semana'])
+  })
+  it('"Precisam de atenção": saldo abaixo do limite primeiro (menor saldo antes)', () => {
+    const lista = [
+      aluno({ nome: 'Ana', saldo: 3 }),
+      aluno({ nome: 'Bia', saldo: 0.5 }),
+      aluno({ nome: 'Caio', saldo: -1 }),
+      aluno({ nome: 'Duda', saldo: 2 }),
+    ]
+    expect(nomes({ ordem: 'atencao' }, lista)).toEqual([
+      'Caio',
+      'Bia',
+      'Ana',
+      'Duda',
+    ])
+  })
+  it('ordena por saldo (menor primeiro) e pela próxima aula (sem aula no fim)', () => {
+    expect(nomes({ ordem: 'saldo' })).toEqual(['Ana', 'Bruno', 'Pedro'])
+    const proximas = new Map([
+      ['Pedro', { data_hora: '2026-12-04T17:00:00Z' }],
+      ['Bruno', { data_hora: '2026-12-08T19:00:00Z' }],
+    ])
+    expect(nomes({ ordem: 'proxima', proximas })).toEqual([
+      'Pedro',
+      'Bruno',
+      'Ana',
+    ])
+  })
+})
+
+describe('contarPorFiltro', () => {
+  it('conta cada botão de filtro', () => {
+    expect(contarPorFiltro(todos, '2026-12-03')).toEqual({
+      ativos: 3,
+      saldo: 2,
+      aniversario: 0,
+      inativos: 1,
+    })
+  })
+})
+
+describe('horariosResumidos', () => {
+  const h = (dia: number, hora: string, ate: string | null = null) => ({
+    dia_semana: dia,
+    hora_inicio: hora,
+    vigente_ate: ate,
+  })
+  it('junta os dias com a mesma hora', () => {
     expect(
-      filtrarAlunos(todos, {
-        busca: 'a',
-        soComSaldoParaCobrar: true,
-        mostrarInativos: true,
-      }).map((a) => a.nome),
-    ).toEqual(['Ana', 'Lia'])
+      horariosResumidos(
+        [h(4, '15:00:00'), h(2, '15:00:00'), h(5, '09:00:00')],
+        '2026-12-01',
+      ),
+    ).toBe('Ter e Qui 15:00 · Sex 09:00')
+    expect(
+      horariosResumidos(
+        [h(1, '14:00:00'), h(3, '14:00:00'), h(5, '14:00:00')],
+        '2026-12-01',
+      ),
+    ).toBe('Seg, Qua e Sex 14:00')
+  })
+  it('ignora horários encerrados; sem nenhum, texto vazio', () => {
+    expect(
+      horariosResumidos([h(2, '15:00:00', '2026-11-30')], '2026-12-01'),
+    ).toBe('')
   })
 })
 

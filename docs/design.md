@@ -108,6 +108,16 @@ Em três variações (A semana e lista do dia, B dia em linha do tempo, C mistur
 - **Coluna à direita:** cartão "Resumo do dia" (aulas, créditos previstos, registradas) e cartão "Ações necessárias" com abas por tipo (Sem registro, Saldo, Aniversários, com contadores) e lista de `ActionRow` de altura limitada, com rolagem própria. Sem pendências, mostra um estado vazio centralizado: ícone `CheckCircle` em `ok`, título ("Tudo em dia!" na aba, "Pendências concluídas!" no cartão todo) e uma frase em `ink-muted`. A faixa amarela de pendência no topo deixa de existir: o contador do menu e este cartão a substituem.
 - **Só a semana:** grade de horários, com os dias em colunas e as horas em linhas (sempre das 8h às 19h, estendendo se alguma aula sair desse horário). A altura de cada hora se ajusta para a grade caber inteira na tela (entre 40 e 96px); cada bloco mostra o nome e, se couber, o horário com a duração e o selo. Sem espaço para o selo, aparece só o ícone do status (círculo branco com borda na cor do status) ao lado do nome. Mouse ou foco num bloco abre um balão branco com nome, dia, horário, duração e selo; cada aula ocupa a altura da sua duração (nome, horário, duração e selo) e aulas no mesmo horário dividem a largura. Clicar numa aula ou no dia abre esse dia em "Semana e dia". Abaixo de 700px, mostra a lista por dia.
 
+### Alunos (lista)
+
+Redesenhada em 2026-12-03 a partir de uma proposta do Claude, aprovada pelo Rodrigo como estava.
+
+- **Topo:** título com a contagem de ativos e o botão primário "Novo aluno". Abaixo, a busca (aluno, responsável ou escola), os filtros em botões com contador (Ativos, Saldo para cobrar, Aniversário perto, Inativos) e o "Ordenar" (Precisam de atenção, Nome, Próxima aula, Saldo).
+- **Aviso de saldo:** caixa `warn` acima da lista. Com um aluno abaixo do limite, diz o nome e o saldo e oferece "Registrar pagamento"; com vários, oferece "Ver só eles" (liga o filtro).
+- **Linha do aluno:** avatar redondo com a inicial na cor do aluno, nome (link para a ficha), selo de aniversário (`BirthdayCake`), detalhes (escola, série, horários fixos resumidos e valor da aula); responsável com o celular como link do WhatsApp (`Whatsapp`, em `ok`); próxima aula ("Hoje" em `accent-ink`, "Amanhã" ou "Ter, 08/12", com hora e duração); saldo grande com "em dia", "abaixo do limite" (`warn`) ou "negativo" (`danger`); botão "Pagamento" e menu "⋯" (Ver extrato, Editar dados, Desativar aluno). Quem está abaixo do limite tem faixa `notice-line` à esquerda e fundo `warn-soft` em degradê. Clicar na linha abre a ficha.
+- **Rodapé:** quantidade de alunos e o total de créditos pagos e ainda não usados.
+- **Tamanhos:** entre 701 e 1180px some a coluna do responsável; no celular, cada aluno vira um cartão (saldo à direita, próxima aula no meio, responsável e ações embaixo) e o "Ordenar" some.
+
 ### Ficha do aluno (variação B, com abas)
 
 Em duas variações (A página única, B com abas). **A B é a adotada.**

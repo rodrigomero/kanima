@@ -5,9 +5,16 @@ import { SessaoContexto, type EstadoDaSessao } from '../../auth/sessao-contexto'
 import { rotas } from '../../rotas'
 import { ToastProvider } from '../../ui'
 import type { AlunoDaLista } from '../../api/alunos'
+import { hojeSP, instanteSP } from '../../lib/datas'
 
 const mocks = vi.hoisted(() => ({
-  alunos: { data: [] as unknown[], isPending: false, isError: false },
+  alunos: {
+    data: [] as unknown[],
+    isPending: false,
+    isError: false,
+    isSuccess: true,
+  },
+  proximas: new Map<string, { data_hora: string; duracao_min: number }>(),
   salvarResponsavel: vi.fn(),
   salvarAluno: vi.fn(),
 }))
@@ -16,6 +23,9 @@ vi.mock('../../api/notificacoes', () => ({
   useNotificacoes: () => ({ total: 0 }),
 }))
 vi.mock('../../lib/supabase', () => ({ supabase: {} }))
+vi.mock('../../api/aulas', () => ({
+  useProximasAulas: () => ({ data: mocks.proximas }),
+}))
 vi.mock('../../api/alunos', () => ({
   useAlunos: () => mocks.alunos,
   useResponsaveis: () => ({
@@ -80,9 +90,11 @@ function abrir() {
 
 beforeEach(() => {
   vi.clearAllMocks()
+  mocks.proximas = new Map()
   mocks.alunos = {
     isPending: false,
     isError: false,
+    isSuccess: true,
     data: [
       aluno({
         id: 'a1',
@@ -109,16 +121,58 @@ beforeEach(() => {
   mocks.salvarAluno.mockResolvedValue({ id: 'a-novo' })
 })
 
+const linhaDe = async (nome: string) =>
+  (await screen.findByRole('link', { name: nome })).closest('[role="row"]')!
+
 describe('lista de alunos', () => {
   it('mostra os alunos ativos com os dados da linha', async () => {
     abrir()
-    const linha = (await screen.findByText('Ana')).closest('tr')!
-    expect(linha).toHaveTextContent('Colégio Aurora · 3º ano')
-    expect(linha).toHaveTextContent('Marina Souza')
-    expect(linha).toHaveTextContent('Ter 15:00')
+    const linha = await linhaDe('Ana')
+    expect(linha).toHaveTextContent('Colégio Aurora · 3º ano · Ter 15:00')
     expect(linha).toHaveTextContent('R$ 100,00')
-    expect(screen.getByText('Bruno')).toBeInTheDocument()
-    expect(screen.queryByText('Lia')).not.toBeInTheDocument()
+    expect(linha).toHaveTextContent('Marina Souza')
+    expect(
+      within(linha as HTMLElement).getByRole('link', {
+        name: /WhatsApp de Marina Souza/,
+      }),
+    ).toHaveAttribute('href', 'https://wa.me/5511912345678')
+    expect(linha).toHaveTextContent('3créditos')
+    expect(linha).toHaveTextContent('em dia')
+    expect(linha).toHaveTextContent('Sem aula marcada')
+    expect(screen.getByRole('link', { name: 'Bruno' })).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Lia' })).not.toBeInTheDocument()
+  })
+
+  it('quem está abaixo do limite vem primeiro, com aviso e botão de pagamento', async () => {
+    abrir()
+    await linhaDe('Ana')
+    const nomes = screen
+      .getAllByRole('row')
+      .slice(1)
+      .map((r) => within(r).queryAllByRole('link')[0]?.textContent)
+    expect(nomes.slice(0, 2)).toEqual(['Bruno', 'Ana'])
+    const aviso = screen.getByRole('status')
+    expect(aviso).toHaveTextContent(
+      'Bruno está com 0,5 crédito, abaixo do limite de alerta.',
+    )
+    expect(
+      within(aviso).getByRole('button', { name: 'Registrar pagamento' }),
+    ).toBeInTheDocument()
+    expect(await linhaDe('Bruno')).toHaveTextContent('abaixo do limite')
+  })
+
+  it('mostra a próxima aula como "Hoje"', async () => {
+    mocks.proximas = new Map([
+      [
+        'a1',
+        {
+          data_hora: instanteSP(hojeSP(), '12:00').toISOString(),
+          duracao_min: 60,
+        },
+      ],
+    ])
+    abrir()
+    expect(await linhaDe('Ana')).toHaveTextContent('Hoje 12:00 · 60 min')
   })
 
   it('mostra o estado vazio', async () => {
@@ -129,28 +183,51 @@ describe('lista de alunos', () => {
     ).toBeInTheDocument()
   })
 
-  it('filtra por responsável, saldo para cobrar e inativos', async () => {
+  it('busca e filtra por saldo para cobrar e inativos', async () => {
     abrir()
     const u = userEvent.setup()
-    await screen.findByText('Ana')
-    await u.type(screen.getByLabelText('Buscar'), 'marina')
-    expect(screen.getByText('Ana')).toBeInTheDocument()
-    expect(screen.queryByText('Bruno')).not.toBeInTheDocument()
+    await linhaDe('Ana')
+    await u.type(screen.getByLabelText('Buscar aluno ou responsável'), 'marina')
+    expect(screen.getByRole('link', { name: 'Ana' })).toBeInTheDocument()
+    expect(
+      screen.queryByRole('link', { name: 'Bruno' }),
+    ).not.toBeInTheDocument()
 
-    await u.clear(screen.getByLabelText('Buscar'))
-    await u.click(screen.getByLabelText('Só com saldo para cobrar'))
-    expect(screen.queryByText('Ana')).not.toBeInTheDocument()
-    expect(screen.getByText('Bruno')).toBeInTheDocument()
+    await u.clear(screen.getByLabelText('Buscar aluno ou responsável'))
+    await u.click(screen.getByRole('button', { name: /Saldo para cobrar/ }))
+    expect(screen.queryByRole('link', { name: 'Ana' })).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Bruno' })).toBeInTheDocument()
 
-    await u.click(screen.getByLabelText('Mostrar inativos'))
-    expect(screen.getByText('Lia')).toBeInTheDocument()
+    await u.click(screen.getByRole('button', { name: /Inativos/ }))
+    expect(screen.getByRole('link', { name: 'Lia' })).toBeInTheDocument()
+    expect(
+      screen.queryByRole('link', { name: 'Bruno' }),
+    ).not.toBeInTheDocument()
     expect(screen.getByText('inativo')).toBeInTheDocument()
   })
 
   it('clicar na linha abre a ficha', async () => {
     const r = abrir()
-    await userEvent.click((await screen.findByText('Ana')).closest('tr')!)
+    await userEvent.click(
+      within((await linhaDe('Ana')) as HTMLElement).getByText(/Colégio Aurora/),
+    )
     await waitFor(() => expect(r.state.location.pathname).toBe('/alunos/a1'))
+  })
+
+  it('o menu ⋯ abre a edição sem sair da lista', async () => {
+    const r = abrir()
+    const u = userEvent.setup()
+    await linhaDe('Ana')
+    await u.click(screen.getByRole('button', { name: 'Mais ações para Ana' }))
+    const menu = screen.getByRole('menu')
+    expect(
+      within(menu)
+        .getAllByRole('menuitem')
+        .map((i) => i.textContent),
+    ).toEqual(['Ver extrato', 'Editar dados', 'Desativar aluno'])
+    await u.click(within(menu).getByRole('menuitem', { name: 'Editar dados' }))
+    expect(await screen.findByRole('dialog')).toHaveTextContent('Editar aluno')
+    expect(r.state.location.pathname).toBe('/alunos')
   })
 })
 

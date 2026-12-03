@@ -13,8 +13,10 @@ async function saldoNaLista(page: Page, nome: string): Promise<string> {
   await page.goto('/alunos')
   const linha = page.getByRole('row', { name: new RegExp(`^${nome}`) })
   await expect(linha).toBeVisible()
-  const texto = (await linha.getByLabel(/crédito\(s\)/).innerText()).trim()
-  return texto.replace('−', '-')
+  // O rótulo acessível do saldo é "Saldo em dia: 2 crédito(s)".
+  const rotulo =
+    (await linha.getByLabel(/crédito\(s\)/).getAttribute('aria-label')) ?? ''
+  return (/: (\S+) crédito/.exec(rotulo)?.[1] ?? '').replace('−', '-')
 }
 
 test.describe.serial('Fluxos do professor (demonstração)', () => {

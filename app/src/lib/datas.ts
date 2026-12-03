@@ -205,3 +205,10 @@ export function ehData(texto: string | null | undefined): texto is string {
   if (!texto || !/^\d{4}-\d{2}-\d{2}$/.test(texto)) return false
   return deUTC(paraUTC(texto)) === texto
 }
+
+/** "Hoje", "Amanhã" ou "Ter, 08/12" para um dia ("AAAA-MM-DD"). */
+export function diaRelativo(data: string, hoje: string): string {
+  if (data === hoje) return 'Hoje'
+  if (data === adicionarDias(hoje, 1)) return 'Amanhã'
+  return formatarDiaCurto(data)
+}

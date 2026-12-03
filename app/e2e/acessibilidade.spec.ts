@@ -37,13 +37,15 @@ test.describe('Telas do professor', () => {
 
   test('Alunos', async ({ page }) => {
     await page.goto('/alunos')
-    await expect(page.getByRole('link', { name: 'Lia' })).toBeVisible()
+    await expect(
+      page.getByRole('link', { name: 'Lia', exact: true }),
+    ).toBeVisible()
     await semViolacoes(page)
   })
 
   test('Ficha do aluno', async ({ page }) => {
     await page.goto('/alunos')
-    await page.getByRole('link', { name: 'Lia' }).click()
+    await page.getByRole('link', { name: 'Lia', exact: true }).click()
     await expect(page.getByRole('heading', { name: 'Lia' })).toBeVisible()
     await expect(page.getByText('Saldo', { exact: true })).toBeVisible()
     await semViolacoes(page)

@@ -2,7 +2,6 @@ import { HandCash } from 'iconoir-react'
 import { useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { useAlunos } from '../../api/alunos'
-import { useAtualizarAluno } from '../../api/alunos'
 import {
   useFicha,
   useProximaAula,
@@ -12,26 +11,18 @@ import {
 } from '../../api/ficha'
 import { corDoAluno } from '../../lib/cores'
 import {
-  adicionarDias,
   calcularIdade,
   formatarData,
   formatarDiaCurto,
   formatarHora,
+  diaRelativo,
   hojeSP,
   nomeDoMes,
 } from '../../lib/datas'
-import { mensagemDeErro } from '../../lib/erros'
 import { formatarCreditos, formatarReais } from '../../lib/numeros'
-import {
-  Badge,
-  Button,
-  ErroDeCarga,
-  Modal,
-  Notice,
-  SaldoBox,
-  useToast,
-} from '../../ui'
+import { Badge, Button, ErroDeCarga, Notice, SaldoBox } from '../../ui'
 import { AlunoModal } from '../alunos/AlunoModal'
+import { AtivoModal } from '../alunos/AtivoModal'
 import { DadosAba, HorariosAba, ResponsavelAba } from './Abas'
 import { ExtratoAba } from './ExtratoAba'
 import estilos from './Ficha.module.css'
@@ -88,27 +79,15 @@ export function Ficha() {
   return <FichaCarregada ficha={ficha.data} />
 }
 
-function diaRelativo(data: string, hoje: string): string {
-  if (data === hoje) return 'Hoje'
-  if (data === adicionarDias(hoje, 1)) return 'Amanhã'
-  return formatarDiaCurto(data)
-}
-
 function FichaCarregada({ ficha }: { ficha: FichaDoAluno }) {
   const hoje = hojeSP()
-  const toast = useToast()
-  const atualizar = useAtualizarAluno()
   const todos = useAlunos()
   const proxima = useProximaAula(ficha.id)
   const resumo = useResumoDoMes(ficha.id, hoje)
   const [params, setParams] = useSearchParams()
   const aba = abaDaUrl(params.get('aba'))
   const [janela, setJanela] = useState<Janela | null>(null)
-  const [erroDoAtivo, setErroDoAtivo] = useState<string | null>(null)
-  const fechar = () => {
-    setJanela(null)
-    setErroDoAtivo(null)
-  }
+  const fechar = () => setJanela(null)
 
   const idade = ficha.data_nascimento
     ? calcularIdade(ficha.data_nascimento, hoje)
@@ -120,22 +99,6 @@ function FichaCarregada({ ficha }: { ficha: FichaDoAluno }) {
         )
         .map((a) => a.nome)
     : []
-
-  async function alternarAtivo() {
-    setErroDoAtivo(null)
-    try {
-      await atualizar.mutateAsync({ id: ficha.id, ativo: !ficha.ativo })
-    } catch (e) {
-      setErroDoAtivo(mensagemDeErro(e))
-      return
-    }
-    toast.mostrar(
-      ficha.ativo
-        ? 'Aluno desativado. O histórico foi mantido.'
-        : 'Aluno reativado.',
-    )
-    fechar()
-  }
 
   const aula = proxima.data
   const diaDaAula = aula ? formatarDiaCurto(aula.data_hora) : ''
@@ -322,35 +285,7 @@ function FichaCarregada({ ficha }: { ficha: FichaDoAluno }) {
         <ResponsavelModal responsavel={ficha.responsavel} onClose={fechar} />
       )}
       {janela?.tipo === 'ativo' && (
-        <Modal
-          aberto
-          onClose={fechar}
-          title={ficha.ativo ? 'Desativar aluno?' : 'Reativar aluno?'}
-          subtitle={ficha.nome}
-          footer={
-            <>
-              <Button onClick={fechar}>Voltar</Button>
-              <Button
-                variant={ficha.ativo ? 'danger' : 'primary'}
-                disabled={atualizar.isPending}
-                onClick={() => void alternarAtivo()}
-              >
-                {ficha.ativo ? 'Desativar' : 'Reativar'}
-              </Button>
-            </>
-          }
-        >
-          <Notice tone="info">
-            {ficha.ativo
-              ? 'O histórico e o saldo são mantidos. Os horários fixos deixam de gerar aulas novas e o aluno some da lista (aparece em "Mostrar inativos").'
-              : 'O aluno volta para a lista e os horários fixos vigentes voltam a gerar aulas.'}
-          </Notice>
-          {erroDoAtivo && (
-            <div className={estilos.erro}>
-              <Notice tone="danger">{erroDoAtivo}</Notice>
-            </div>
-          )}
-        </Modal>
+        <AtivoModal aluno={ficha} onClose={fechar} />
       )}
     </>
   )

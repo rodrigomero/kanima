@@ -17,7 +17,9 @@ test.describe('Estados das telas', () => {
 
     await page.unroute('**/rest/v1/aluno?*')
     await page.getByRole('button', { name: 'Tentar de novo' }).click()
-    await expect(page.getByRole('link', { name: 'Lia' })).toBeVisible()
+    await expect(
+      page.getByRole('link', { name: 'Lia', exact: true }),
+    ).toBeVisible()
     await expect(page.getByText('Não foi possível carregar')).toBeHidden()
   })
 

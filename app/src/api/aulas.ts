@@ -17,6 +17,43 @@ export const chavesDeAulas = {
   dia: (alunoId: string, data: string) =>
     ['aulas', 'dia', alunoId, data] as const,
   semRegistro: ['notificacoes', 'sem-registro'] as const,
+  proximas: ['aulas', 'proximas'] as const,
+}
+
+export interface ProximaAula {
+  data_hora: string
+  duracao_min: number | null
+}
+
+/**
+ * Próxima aula `agendada` de cada aluno, a partir de agora (para a lista de
+ * Alunos). Uma consulta só, com as aulas futuras em ordem; fica a primeira de
+ * cada aluno.
+ */
+export function useProximasAulas() {
+  return useQuery({
+    queryKey: chavesDeAulas.proximas,
+    queryFn: async (): Promise<Map<string, ProximaAula>> => {
+      const { data, error } = await supabase
+        .from('aula')
+        .select('aluno_id, data_hora, duracao_min')
+        .eq('status', 'agendada')
+        .gte('data_hora', new Date().toISOString())
+        .order('data_hora')
+        .limit(1000)
+      if (error) throw error
+      const proximas = new Map<string, ProximaAula>()
+      for (const a of data) {
+        if (!proximas.has(a.aluno_id)) {
+          proximas.set(a.aluno_id, {
+            data_hora: a.data_hora,
+            duracao_min: a.duracao_min,
+          })
+        }
+      }
+      return proximas
+    },
+  })
 }
 
 /**
