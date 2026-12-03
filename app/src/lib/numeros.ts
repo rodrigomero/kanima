@@ -61,3 +61,6 @@ export function subtrairCreditos(a: number, b: number): number {
 export function multiplicar(a: number, b: number): number {
   return Math.round((emCentesimos(a) * emCentesimos(b)) / 100) / 100
 }
+
+/** Soma de valores em reais, em centésimos inteiros (mesmo cálculo dos créditos). */
+export const somarReais = somarCreditos

@@ -163,9 +163,16 @@ function useInvalidarDinheiro() {
   const cliente = useQueryClient()
   return () =>
     Promise.all(
-      [['alunos'], ['extrato'], ['resumo-mes'], ['notificacoes']].map(
-        (queryKey) => cliente.invalidateQueries({ queryKey }),
-      ),
+      [
+        ['alunos'],
+        ['extrato'],
+        ['resumo-mes'],
+        ['notificacoes'],
+        ['pagamentos'],
+        ['relatorio-totais'],
+        ['relatorio-diferenca'],
+        ['relatorio-receita'],
+      ].map((queryKey) => cliente.invalidateQueries({ queryKey })),
     )
 }
 

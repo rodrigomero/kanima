@@ -1,13 +1,8 @@
 import { useState } from 'react'
-import {
-  urlDoComprovante,
-  useExtrato,
-  type LinhaDoExtrato,
-} from '../../api/ficha'
+import { useExtrato, type LinhaDoExtrato } from '../../api/ficha'
 import { formatarDiaCurto } from '../../lib/datas'
-import { mensagemDeErro } from '../../lib/erros'
 import { formatarCreditos, formatarReais } from '../../lib/numeros'
-import { Badge, Button, Notice, useToast } from '../../ui'
+import { Badge, Button, Notice } from '../../ui'
 import {
   FILTROS_DO_EXTRATO,
   podeEstornar,
@@ -16,6 +11,7 @@ import {
   type FiltroDoExtrato,
 } from './extrato'
 import estilos from './Ficha.module.css'
+import { useVerComprovante } from './useVerComprovante'
 
 export interface ExtratoAbaProps {
   alunoId: string
@@ -24,24 +20,10 @@ export interface ExtratoAbaProps {
 }
 
 export function ExtratoAba({ alunoId, onAjuste, onEstornar }: ExtratoAbaProps) {
-  const toast = useToast()
+  const verComprovante = useVerComprovante()
   const [filtro, setFiltro] = useState<FiltroDoExtrato>('tudo')
   const extrato = useExtrato(alunoId, filtro)
   const linhas = extrato.data?.pages.flat() ?? []
-
-  async function verComprovante(caminho: string) {
-    // Abre a aba já no clique (senão o navegador bloqueia) e preenche depois.
-    const aba = window.open('about:blank', '_blank')
-    if (aba) aba.opener = null
-    try {
-      const url = await urlDoComprovante(caminho)
-      if (aba) aba.location.href = url
-      else window.location.assign(url)
-    } catch (e) {
-      aba?.close()
-      toast.mostrar(mensagemDeErro(e))
-    }
-  }
 
   return (
     <section
