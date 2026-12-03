@@ -7,6 +7,15 @@
   padding: 7px 12px;
   border-radius: var(--radius-md);
 }
+.kn-btn--icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.kn-btn--icone svg {
+  flex: none;
+}
 .kn-btn:hover {
   background: var(--hover);
 }
@@ -137,6 +146,9 @@ textarea.kn-input {
 }
 .kn-notice__text {
   flex: 1;
+}
+.kn-notice__icone {
+  flex: none;
 }
 .kn-notice--info {
   background: var(--accent-soft);
@@ -322,6 +334,12 @@ textarea.kn-input {
   cursor: pointer;
   text-decoration: none;
   margin-bottom: 2px;
+}
+.kn-nav svg {
+  flex: none;
+}
+.kn-nav__rotulo {
+  flex: 1;
 }
 .kn-nav:hover {
   background: var(--hover);

@@ -1,3 +1,4 @@
+import { Plus } from 'iconoir-react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
@@ -179,6 +180,7 @@ export function Agenda() {
         </div>
         <Button
           variant="primary"
+          icon={<Plus />}
           onClick={() => setJanela({ tipo: 'nova', dia })}
         >
           Nova aula

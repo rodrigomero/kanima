@@ -83,7 +83,7 @@ Lista completa com o motivo de cada uma em [`docs/decisoes.md`](./docs/decisoes.
 - UUID + Row Level Security no PostgreSQL.
 - Aulas recorrentes: tabela **Horário** (regra semanal por aluno) gera aulas `agendada` nas próximas 4 semanas; aulas da série são canceladas, nunca apagadas.
 - **Stack:** Supabase (Postgres + Auth + Storage + Edge Functions) + Vite + React + TypeScript. Login via Supabase Auth, comprovantes no Supabase Storage, regras críticas em funções SQL. Front hospedado na Cloudflare Pages (gratuito, a revisar antes do lançamento) em https://kanima.pages.dev, publicado a cada merge na `main`; Supabase na região São Paulo.
-- **Visual:** sistema de design em [`docs/design.md`](./docs/design.md): paleta lavanda, pêssego, ciano e rosa com fundo creme `#FFF7EE`; botão principal roxo claro `#AB47BC` (texto branco) e roxo escuro `#7B1FA2` para texto, links e foco; estado bom em teal. Agenda na variação C e Ficha do aluno na variação B.
+- **Visual:** sistema de design em [`docs/design.md`](./docs/design.md): paleta lavanda, pêssego, ciano e rosa com fundo creme `#FFF7EE`; botão principal roxo claro `#AB47BC` (texto branco) e roxo escuro `#7B1FA2` para texto, links e foco; estado bom em teal. Agenda na variação C e Ficha do aluno na variação B. Ícones **Iconoir** (linha, 20px, sempre com texto).
 - **Repositório:** migrado para SHA-1 em [`rodrigomero/kanima`](https://github.com/rodrigomero/kanima) (2026-12-03); o antigo `davicalheiros/Proj-Kanima` (SHA-256) fica arquivado, só para consultar os PRs #1 a #34.
 - **Foco atual: construir e solidificar a aplicação.** O app está no ar em https://kanima.pages.dev só para a dupla testar; o lançamento (SMTP próprio, domínio, proteção contra tentativas de senha, apagar contas de teste) fica para depois, no [`docs/backlog.md`](./docs/backlog.md). **Não lembrar desses itens a cada sessão.**
 - **Planos futuros (não decididos):** bot de WhatsApp para comprovantes e dados dos alunos; acesso de responsáveis é só uma ideia distante, fora da premissa atual (continuam sem login). Detalhe em [`docs/decisoes.md`](./docs/decisoes.md).
@@ -91,7 +91,6 @@ Lista completa com o motivo de cada uma em [`docs/decisoes.md`](./docs/decisoes.
 ## ❓ Em aberto — não decidir sem o usuário
 
 - Versão de celular desenhada (hoje só o responsivo básico da Etapa 14).
-- Família de ícones (hoje só texto; recomendação: ícones de linha, como Lucide).
 - Formato e conteúdo dos relatórios além do relatório de diferença.
 - Bot de WhatsApp (plano futuro): API oficial da Meta ou não oficial.
 

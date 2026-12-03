@@ -1,3 +1,4 @@
+import { Plus } from 'iconoir-react'
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { useAlunos } from '../../api/alunos'
@@ -105,7 +106,7 @@ export function Horarios() {
       <header className={estilos.cabecalho}>
         <h1 className={estilos.titulo}>Horários fixos</h1>
         <span className={estilos.espaco} />
-        <Button variant="primary" onClick={abrirNovo}>
+        <Button variant="primary" icon={<Plus />} onClick={abrirNovo}>
           Novo horário
         </Button>
       </header>
