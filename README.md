@@ -102,6 +102,20 @@ O seed imprime os cinco saldos e falha se algum não bater. A chave de serviço 
 
 Teste de integração do login (precisa do banco, das funções servidas e do seed, com as variáveis acima exportadas): `npm run test:integracao`.
 
+### Testes de ponta a ponta (Playwright)
+
+Os testes em `app/e2e/` abrem o app de verdade no navegador (Chromium) e incluem a verificação automática de acessibilidade (axe). Ficam **fora** do `npm test` e da CI por enquanto: rode na mão antes de abrir um PR que mexa em telas.
+
+Precisam de: Docker aberto, `supabase start` e `supabase functions serve` rodando (sem ele ninguém consegue entrar). Eles **recriam o banco sozinhos** com `npm run db:reset` (dados de demonstração) antes de começar, então não rode com dados que você queira guardar. Se o app não estiver no ar, o Playwright sobe o `npm run dev` por conta própria.
+
+```bash
+cd app
+npx playwright install chromium   # só na primeira vez
+npm run e2e
+```
+
+O cadastro de conta nova pega o link de confirmação na API do Mailpit local (`MAILPIT_URL`, padrão http://127.0.0.1:54324).
+
 E-mails de teste (confirmação de cadastro, recuperação de senha) não saem de verdade: o Supabase local tem uma caixa de entrada de teste, o Mailpit, no endereço `MAILPIT_URL` do `supabase status` (normalmente http://127.0.0.1:54324).
 
 ## Status
