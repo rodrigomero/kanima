@@ -14,7 +14,8 @@
     "format": "prettier --write .",
     "seed:demo": "tsx scripts/seed-demo.ts",
     "db:reset": "bash scripts/db-reset.sh",
-    "test:integracao": "vitest run --config vitest.integracao.config.ts"
+    "test:integracao": "vitest run --config vitest.integracao.config.ts",
+    "test:fusos": "TZ=UTC vitest run src/lib src/telas/agenda src/telas/horarios && TZ=Asia/Tokyo vitest run src/lib src/telas/agenda src/telas/horarios"
   },
   "dependencies": {
     "@date-fns/tz": "^1.5.0",

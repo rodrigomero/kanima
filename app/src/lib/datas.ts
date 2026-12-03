@@ -1,5 +1,6 @@
 // Tudo no fuso America/Sao_Paulo. Datas "de calendário" (sem hora) são textos
 // "AAAA-MM-DD", como o banco devolve; instantes são Date ou texto ISO com fuso.
+import { TZDate } from '@date-fns/tz'
 
 export const FUSO = 'America/Sao_Paulo'
 
@@ -148,4 +149,59 @@ export function calcularIdade(dataNascimento: string, hoje: string): number {
   const [an = 0, mn = 0, dn = 0] = dataNascimento.split('-').map(Number)
   const [ah = 0, mh = 0, dh = 0] = hoje.split('-').map(Number)
   return ah - an - (mh < mn || (mh === mn && dh < dn) ? 1 : 0)
+}
+
+/**
+ * Instante de "AAAA-MM-DD" + "HH:MM" no relógio de São Paulo, não importa o
+ * fuso do computador.
+ */
+export function instanteSP(data: string, hora = '00:00'): Date {
+  const [a = 0, m = 1, d = 1] = data.slice(0, 10).split('-').map(Number)
+  const [h = 0, mi = 0] = hora.split(':').map(Number)
+  return new Date(new TZDate(a, m - 1, d, h, mi, 0, FUSO).getTime())
+}
+
+/** Minutos desde a meia-noite (em São Paulo) de um instante. */
+export function minutosDoDia(instante: string | Date): number {
+  const [h = 0, m = 0] = formatarHora(instante).split(':').map(Number)
+  return h * 60 + m
+}
+
+/** Data de calendário (São Paulo) de um instante, "AAAA-MM-DD". */
+export function dataDoInstante(instante: string | Date): string {
+  return dataDe(instante)
+}
+
+const DIAS_LONGOS = [
+  'Domingo',
+  'Segunda',
+  'Terça',
+  'Quarta',
+  'Quinta',
+  'Sexta',
+  'Sábado',
+]
+
+/** "Terça, 01/12". */
+export function formatarDiaLongo(entrada: string | Date): string {
+  const data = dataDe(entrada)
+  const [, m = '', d = ''] = data.split('-')
+  return `${DIAS_LONGOS[paraUTC(data).getUTCDay()]}, ${d}/${m}`
+}
+
+/** "01/12", só dia e mês. */
+export function formatarDiaMes(entrada: string | Date): string {
+  const [, m = '', d = ''] = dataDe(entrada).split('-')
+  return `${d}/${m}`
+}
+
+/** Dia da semana de uma data de calendário (0 = domingo). */
+export function diaDaSemana(data: string): number {
+  return paraUTC(data).getUTCDay()
+}
+
+/** Data válida no formato AAAA-MM-DD? */
+export function ehData(texto: string | null | undefined): texto is string {
+  if (!texto || !/^\d{4}-\d{2}-\d{2}$/.test(texto)) return false
+  return deUTC(paraUTC(texto)) === texto
 }

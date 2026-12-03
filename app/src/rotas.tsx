@@ -9,6 +9,7 @@ import { CriarConta } from './telas/acesso/CriarConta'
 import { Entrar } from './telas/acesso/Entrar'
 import { RecuperarSenha } from './telas/acesso/RecuperarSenha'
 import { RedefinirSenha } from './telas/acesso/RedefinirSenha'
+import { Agenda } from './telas/agenda/Agenda'
 import { Alunos } from './telas/alunos/Alunos'
 import { Ficha } from './telas/ficha/Ficha'
 import { Horarios } from './telas/horarios/Horarios'
@@ -53,7 +54,7 @@ export const rotas: RouteObject[] = [
       {
         element: <AppLayout />,
         children: [
-          { path: '/agenda', element: <Pagina titulo="Agenda" /> },
+          { path: '/agenda', element: <Agenda /> },
           { path: '/notificacoes', element: <Pagina titulo="Notificações" /> },
           { path: '/alunos', element: <Alunos /> },
           { path: '/alunos/:id', element: <Ficha /> },

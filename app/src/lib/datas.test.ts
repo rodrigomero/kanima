@@ -6,6 +6,11 @@ import {
   formatarDiaCurto,
   formatarHora,
   hojeSP,
+  instanteSP,
+  minutosDoDia,
+  dataDoInstante,
+  formatarDiaLongo,
+  ehData,
   calcularIdade,
   inicioDaSemana,
   limitesDoMes,
@@ -105,5 +110,33 @@ describe('mês e idade', () => {
     expect(calcularIdade('2017-03-10', '2026-12-02')).toBe(9)
     expect(calcularIdade('2017-12-03', '2026-12-02')).toBe(8)
     expect(calcularIdade('2017-12-02', '2026-12-02')).toBe(9)
+  })
+})
+
+describe('instanteSP e leitura no relógio de São Paulo', () => {
+  it('monta o instante pelo relógio de São Paulo (UTC-3), em qualquer fuso do computador', () => {
+    expect(instanteSP('2026-12-01', '15:00').toISOString()).toBe(
+      '2026-12-01T18:00:00.000Z',
+    )
+    expect(instanteSP('2026-12-01', '23:30').toISOString()).toBe(
+      '2026-12-02T02:30:00.000Z',
+    )
+    expect(instanteSP('2026-12-01').toISOString()).toBe(
+      '2026-12-01T03:00:00.000Z',
+    )
+  })
+
+  it('lê dia e minutos no relógio de São Paulo', () => {
+    const i = '2026-12-02T02:30:00.000Z' // 01/12 às 23:30 em São Paulo
+    expect(dataDoInstante(i)).toBe('2026-12-01')
+    expect(minutosDoDia(i)).toBe(23 * 60 + 30)
+    expect(formatarDiaLongo(i)).toBe('Terça, 01/12')
+  })
+
+  it('ehData só aceita datas reais', () => {
+    expect(ehData('2026-12-01')).toBe(true)
+    expect(ehData('2026-02-30')).toBe(false)
+    expect(ehData('01/12/2026')).toBe(false)
+    expect(ehData(null)).toBe(false)
   })
 })

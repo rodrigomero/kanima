@@ -1,0 +1,326 @@
+.cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.titulo {
+  margin: 0 12px 0 0;
+  font: var(--text-title-page);
+}
+.rotuloSemana {
+  font-weight: 600;
+  min-width: 120px;
+  text-align: center;
+}
+.espaco {
+  flex: 1;
+}
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface);
+}
+.seg button {
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.seg button:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: -2px;
+}
+.seg button.ligado {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.semana {
+  display: grid;
+  grid-template-columns: repeat(var(--colunas, 6), minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.coluna {
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: 8px;
+  min-height: 150px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+.selecionada {
+  border-color: var(--accent-ink);
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+.cabecaDoDia {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 8px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  text-align: left;
+}
+.cabecaDoDia:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+.numero {
+  display: inline-block;
+  min-width: 26px;
+  text-align: center;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0;
+}
+.hoje .numero {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.semAulas {
+  font-size: 13px;
+  color: var(--ink-muted);
+  padding: 4px;
+}
+.chips {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.baixo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+}
+.dia {
+  flex: 999 1 560px;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: 16px 18px;
+}
+.tituloDoDia {
+  margin: 0 0 4px;
+  font: var(--text-title-section);
+}
+.subDoDia {
+  font: var(--text-body-small);
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+.hora {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 12px;
+  min-height: 76px;
+  border-top: 1px solid var(--row-line);
+  padding: 10px 0;
+}
+.hora:first-of-type {
+  border-top: 0;
+}
+.rotuloHora {
+  font: var(--text-body-small);
+  color: var(--ink-muted);
+  padding-top: 2px;
+}
+.livre {
+  font: var(--text-body-small);
+  color: var(--ink-muted);
+  padding-top: 2px;
+}
+.aulasDaHora {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.aula {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  border-left: 4px solid var(--c);
+  background: var(--cs);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+.info {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.nome {
+  font-weight: 600;
+}
+.horario {
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+.meta {
+  font: var(--text-body-small);
+  color: var(--ink-muted);
+}
+.texto {
+  font: var(--text-body-small);
+  color: var(--ink);
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.saldo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  margin-top: 6px;
+}
+.avisoDeSaldo {
+  color: var(--warn);
+}
+.botoes {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.vazio {
+  font: var(--text-body-small);
+  color: var(--ink-muted);
+  padding: 12px 0;
+}
+.lateral {
+  flex: 1 1 340px;
+  max-width: 420px;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.cartao {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: 16px 18px;
+}
+.tituloDoCartao {
+  margin: 0 0 8px;
+  font: var(--text-title-section);
+}
+.resumo {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-top: 1px solid var(--row-line);
+  font-size: 14px;
+}
+.resumo:first-of-type {
+  border-top: 0;
+}
+.acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.verTodas {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--accent-ink);
+}
+.par {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 12px;
+}
+.modo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 8px;
+}
+.modo label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 14px;
+  cursor: pointer;
+}
+.modo input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.modo .modoLigado {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.modo label:has(input:focus-visible) {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+.mensagem {
+  margin-top: 14px;
+}
+.mensagem > * + * {
+  margin-top: 8px;
+}
+.dica {
+  font: var(--text-body-small);
+  color: var(--ink-muted);
+  margin: 4px 0 0;
+}
+.check {
+  margin-top: 14px;
+}
+@media (max-width: 1100px) {
+  .semana {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .lateral {
+    max-width: none;
+  }
+}
+@media (max-width: 560px) {
+  .par {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .semana {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .coluna {
+    min-height: 0;
+  }
+  .hora {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 8px;
+  }
+}
