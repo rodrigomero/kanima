@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { entrarComoDavi } from './apoio'
+import { entrarComoDavi } from './apoio.ts'
 
 // Verificação automática (axe) com TODAS as regras ligadas, sem exceções.
 async function semViolacoes(page: Page) {

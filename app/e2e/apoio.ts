@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test'
-import { adicionarDias, hojeSP } from '../src/lib/datas'
+import { adicionarDias, hojeSP } from '../src/lib/datas.ts'
 
 export const USUARIO = 'davi'
 export const SENHA = 'demo1234'

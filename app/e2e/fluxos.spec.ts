@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
-import { formatarDiaLongo } from '../src/lib/datas'
-import { entrarComoDavi, linkDeConfirmacao, ontemSP } from './apoio'
+import { formatarDiaLongo } from '../src/lib/datas.ts'
+import { entrarComoDavi, linkDeConfirmacao, ontemSP } from './apoio.ts'
 
 /** Saldo da aluna na lista de Alunos, com o menos tipográfico trocado por "-". */
 async function saldoNaLista(page: Page, nome: string): Promise<string> {

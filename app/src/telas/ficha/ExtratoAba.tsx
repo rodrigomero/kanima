@@ -78,14 +78,16 @@ export function ExtratoAba({ alunoId, onAjuste, onEstornar }: ExtratoAbaProps) {
               {extrato.isPending && (
                 <tr>
                   <td colSpan={7} className={estilos.vazio}>
-                    Carregando…
+                    <div className="kn-vazio-fixo">Carregando…</div>
                   </td>
                 </tr>
               )}
               {!extrato.isPending && linhas.length === 0 && (
                 <tr>
                   <td colSpan={7} className={estilos.vazio}>
-                    Nenhum lançamento por aqui.
+                    <div className="kn-vazio-fixo">
+                      Nenhum lançamento por aqui.
+                    </div>
                   </td>
                 </tr>
               )}

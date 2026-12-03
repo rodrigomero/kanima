@@ -136,15 +136,17 @@ export function Pagamentos() {
                 {pagamentos.isPending && (
                   <tr>
                     <td colSpan={9} className={estilos.vazio}>
-                      Carregando…
+                      <div className="kn-vazio-fixo">Carregando…</div>
                     </td>
                   </tr>
                 )}
                 {!pagamentos.isPending && linhas.length === 0 && (
                   <tr>
                     <td colSpan={9} className={estilos.vazio}>
-                      Nenhum pagamento em {rotuloDoMes(mes)}
-                      {alunoId ? ' para este aluno' : ''}.
+                      <div className="kn-vazio-fixo">
+                        Nenhum pagamento em {rotuloDoMes(mes)}
+                        {alunoId ? ' para este aluno' : ''}.
+                      </div>
                     </td>
                   </tr>
                 )}

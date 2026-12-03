@@ -67,6 +67,10 @@
 
 /* Abaixo de 1100px o menu vira uma faixa no topo */
 @media (max-width: 1099px) {
+  .raiz {
+    align-content: flex-start; /* página curta não estica a faixa do menu */
+  }
+
   .menu {
     flex-basis: 100%;
     flex-direction: row;

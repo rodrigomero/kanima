@@ -204,7 +204,7 @@ export function Horarios() {
                 {(horarios.isPending || alunos.isPending) && (
                   <tr>
                     <td colSpan={8} className={estilos.vazio}>
-                      Carregando…
+                      <div className="kn-vazio-fixo">Carregando…</div>
                     </td>
                   </tr>
                 )}
@@ -213,7 +213,10 @@ export function Horarios() {
                   lista.length === 0 && (
                     <tr>
                       <td colSpan={8} className={estilos.vazio}>
-                        Nenhum horário fixo. Crie o primeiro com "Novo horário".
+                        <div className="kn-vazio-fixo">
+                          Nenhum horário fixo. Crie o primeiro com "Novo
+                          horário".
+                        </div>
                       </td>
                     </tr>
                   )}

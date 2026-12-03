@@ -127,14 +127,16 @@ export function Relatorios() {
                 {diferenca.isPending && (
                   <tr>
                     <td colSpan={6} className={estilos.vazio}>
-                      Carregando…
+                      <div className="kn-vazio-fixo">Carregando…</div>
                     </td>
                   </tr>
                 )}
                 {!diferenca.isPending && alunos.length === 0 && (
                   <tr>
                     <td colSpan={6} className={estilos.vazio}>
-                      Nenhum pagamento neste período.
+                      <div className="kn-vazio-fixo">
+                        Nenhum pagamento neste período.
+                      </div>
                     </td>
                   </tr>
                 )}
@@ -198,14 +200,16 @@ export function Relatorios() {
                 {receita.isPending && (
                   <tr>
                     <td colSpan={4} className={estilos.vazio}>
-                      Carregando…
+                      <div className="kn-vazio-fixo">Carregando…</div>
                     </td>
                   </tr>
                 )}
                 {!receita.isPending && meses.length === 0 && (
                   <tr>
                     <td colSpan={4} className={estilos.vazio}>
-                      Nenhum pagamento neste período.
+                      <div className="kn-vazio-fixo">
+                        Nenhum pagamento neste período.
+                      </div>
                     </td>
                   </tr>
                 )}

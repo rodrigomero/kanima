@@ -79,16 +79,18 @@ export function Alunos() {
               {alunos.isPending && (
                 <tr>
                   <td colSpan={5} className={estilos.vazio}>
-                    Carregando…
+                    <div className="kn-vazio-fixo">Carregando…</div>
                   </td>
                 </tr>
               )}
               {!alunos.isPending && lista.length === 0 && (
                 <tr>
                   <td colSpan={5} className={estilos.vazio}>
-                    {todos.length
-                      ? 'Nenhum aluno encontrado.'
-                      : 'Você ainda não tem alunos. Clique em + Novo aluno para começar.'}
+                    <div className="kn-vazio-fixo">
+                      {todos.length
+                        ? 'Nenhum aluno encontrado.'
+                        : 'Você ainda não tem alunos. Clique em + Novo aluno para começar.'}
+                    </div>
                   </td>
                 </tr>
               )}
