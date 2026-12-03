@@ -88,7 +88,9 @@ export function Notificacoes() {
                 item={s}
                 completo
                 onPagar={setPagando}
-                onVerExtrato={() => void navegar(`/alunos/${s.aluno.id}`)}
+                onVerExtrato={() =>
+                  void navegar(`/alunos/${s.aluno.id}?aba=extrato`)
+                }
               />
             ))}
           </Grupo>

@@ -12,7 +12,7 @@ export type JanelaDeAula =
       tipo: 'realizada' | 'falta' | 'cancelar' | 'remarcar' | 'alterar'
       aula: AulaDaAgenda
     }
-  | { tipo: 'nova'; dia: string }
+  | { tipo: 'nova'; dia: string; alunoId?: string }
 
 export interface JanelasDeAulaProps {
   janela: JanelaDeAula | null
@@ -38,6 +38,7 @@ export function JanelasDeAula({
       <NovaAulaModal
         alunosAtivos={todos.filter((a) => a.ativo)}
         diaInicial={janela.dia}
+        alunoInicial={janela.alunoId}
         onClose={onClose}
         onIrParaDia={(d) => onIrParaDia?.(d)}
         onRegistrarNessa={(aula) => onAbrir({ tipo: 'realizada', aula })}
@@ -46,17 +47,18 @@ export function JanelasDeAula({
   }
   const aluno = todos.find((a) => a.id === janela.aula.aluno_id)
   if (!aluno) return null
-  const base = { aula: janela.aula, aluno, onClose, key: janela.aula.id }
+  const base = { aula: janela.aula, aluno, onClose }
+  const key = janela.aula.id
   switch (janela.tipo) {
     case 'realizada':
-      return <RealizadaModal {...base} />
+      return <RealizadaModal key={key} {...base} />
     case 'falta':
-      return <FaltaModal {...base} />
+      return <FaltaModal key={key} {...base} />
     case 'cancelar':
-      return <CancelarModal {...base} />
+      return <CancelarModal key={key} {...base} />
     case 'remarcar':
-      return <RemarcarModal {...base} onIrParaDia={onIrParaDia} />
+      return <RemarcarModal key={key} {...base} onIrParaDia={onIrParaDia} />
     case 'alterar':
-      return <AlterarRegistroModal {...base} />
+      return <AlterarRegistroModal key={key} {...base} />
   }
 }

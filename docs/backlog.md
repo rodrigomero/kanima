@@ -24,3 +24,5 @@ Hoje o foco é **construir e solidificar a aplicação** (decisão de 2026-12-03
 ## 💡 Fora do escopo do MVP (decidir com o Davi antes)
 
 Lista completa na seção 8 de `docs/plano-implementacao.md`. Destaques: versão de celular desenhada, relatórios além do de diferença, bot de WhatsApp.
+
+- **Vocabulário em etiquetas na aba Aulas** (ideia de 2026-12-03): destacar palavras do conteúdo da aula (ex.: entre colchetes) como etiquetas. Fica para depois porque é útil sobretudo para professores de idiomas.

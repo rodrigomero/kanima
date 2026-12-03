@@ -11,6 +11,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useAlunos, type AlunoDaLista } from '../../api/alunos'
 import { useProximasAulas, type ProximaAula } from '../../api/aulas'
+import { linkDoWhatsapp } from '../../lib/contato'
 import { corDoAluno } from '../../lib/cores'
 import {
   dataDoInstante,
@@ -62,12 +63,6 @@ type Janela =
 /** "1 crédito", "0,5 crédito", "3 créditos". */
 function creditos(valor: number): string {
   return `${formatarCreditos(valor)} ${Math.abs(valor) < 2 ? 'crédito' : 'créditos'}`
-}
-
-/** Link do WhatsApp do responsável (só dígitos, com o 55 do Brasil). */
-function linkDoWhatsapp(celular: string | null | undefined): string | null {
-  const digitos = (celular ?? '').replace(/\D/g, '')
-  return digitos ? `https://wa.me/55${digitos}` : null
 }
 
 export function Alunos() {
@@ -244,6 +239,7 @@ export function Alunos() {
                 proxima={proximas.data?.get(a.id)}
                 aniversario={aniversarios.get(a.id)}
                 onAbrir={() => void navegar(`/alunos/${a.id}`)}
+                onVerExtrato={() => void navegar(`/alunos/${a.id}?aba=extrato`)}
                 onJanela={setJanela}
               />
             ))}
@@ -284,6 +280,7 @@ function LinhaDoAluno({
   proxima,
   aniversario,
   onAbrir,
+  onVerExtrato,
   onJanela,
 }: {
   aluno: AlunoDaLista
@@ -291,6 +288,7 @@ function LinhaDoAluno({
   proxima: ProximaAula | undefined
   aniversario: AniversarioProximo<AlunoDaLista> | undefined
   onAbrir: () => void
+  onVerExtrato: () => void
   onJanela: (j: Janela) => void
 }) {
   const cor = corDoAluno(a.id)
@@ -422,7 +420,7 @@ function LinhaDoAluno({
         <MenuDeAcoes
           rotulo={`Mais ações para ${a.nome}`}
           acoes={[
-            { rotulo: 'Ver extrato', onSelecionar: onAbrir },
+            { rotulo: 'Ver extrato', onSelecionar: onVerExtrato },
             {
               rotulo: 'Editar dados',
               onSelecionar: () => onJanela({ tipo: 'editar', aluno: a }),

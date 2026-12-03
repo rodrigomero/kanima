@@ -164,7 +164,7 @@ export function Pagamentos() {
                       <td>
                         <Link
                           className={estilos.nome}
-                          to={`/alunos/${l.aluno_id}`}
+                          to={`/alunos/${l.aluno_id}?aba=extrato`}
                         >
                           {nome}
                         </Link>
