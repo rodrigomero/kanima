@@ -25,7 +25,7 @@ O Sonnet atualiza esta tabela no próprio PR da etapa (coluna Status e PR). O Op
 | 10 | Agenda | 🟡 em revisão | [#29](https://github.com/davicalheiros/Proj-Kanima/pull/29) |
 | 11 | Notificações e boas-vindas | 🟡 em revisão | [#30](https://github.com/davicalheiros/Proj-Kanima/pull/30) |
 | 12 | Meu perfil | 🟡 em revisão | [#31](https://github.com/davicalheiros/Proj-Kanima/pull/31) |
-| 13 | Pagamentos e relatório de diferença | ⬜ a fazer | — |
+| 13 | Pagamentos e relatório de diferença | 🟡 em revisão | [#32](https://github.com/davicalheiros/Proj-Kanima/pull/32) |
 | 14 | Acabamento, acessibilidade e teste de ponta a ponta | ⬜ a fazer | — |
 | 15 | Publicação (Supabase na nuvem e Cloudflare Pages) | ⬜ a fazer | — |
 
