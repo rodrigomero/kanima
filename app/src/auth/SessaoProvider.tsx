@@ -1,8 +1,10 @@
 import type { Session } from '@supabase/supabase-js'
+import { useQueryClient } from '@tanstack/react-query'
 import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react'
@@ -14,6 +16,9 @@ import {
 } from './sessao-contexto'
 
 export function SessaoProvider({ children }: { children: ReactNode }) {
+  const cliente = useQueryClient()
+  // Usuário da última sessão vista (undefined = nenhuma ainda).
+  const usuarioAnterior = useRef<string | null | undefined>(undefined)
   const [sessao, setSessao] = useState<Session | null>(null)
   const [inicialResolvida, setInicialResolvida] = useState(false)
   // Professor carregado e de quem é (para não mostrar dados do usuário anterior)
@@ -27,11 +32,21 @@ export function SessaoProvider({ children }: { children: ReactNode }) {
     // de iniciar, o que inclui trocar o código (PKCE) dos links de e-mail.
     // Dentro do callback não se chama o Supabase (risco de travar): só guarda o estado.
     const { data } = supabase.auth.onAuthStateChange((_evento, nova) => {
+      // Saiu ou trocou de conta: apaga o cache das consultas, para a conta
+      // nova nunca ver (nem por um instante) os dados da anterior.
+      const usuario = nova?.user.id ?? null
+      if (
+        usuarioAnterior.current !== undefined &&
+        usuarioAnterior.current !== usuario
+      ) {
+        cliente.clear()
+      }
+      usuarioAnterior.current = usuario
       setSessao(nova)
       setInicialResolvida(true)
     })
     return () => data.subscription.unsubscribe()
-  }, [])
+  }, [cliente])
 
   const idDoUsuario = sessao?.user.id
   useEffect(() => {

@@ -1,6 +1,12 @@
 import { expect, test, type Page } from '@playwright/test'
 import { formatarDiaLongo } from '../src/lib/datas.ts'
-import { entrarComoDavi, linkDeConfirmacao, ontemSP } from './apoio.ts'
+import {
+  entrarComoDavi,
+  linkDeConfirmacao,
+  ontemSP,
+  SENHA,
+  USUARIO,
+} from './apoio.ts'
 
 /** Saldo da aluna na lista de Alunos, com o menos tipográfico trocado por "-". */
 async function saldoNaLista(page: Page, nome: string): Promise<string> {
@@ -59,7 +65,7 @@ test.describe.serial('Fluxos do professor (demonstração)', () => {
   })
 })
 
-test('cria uma conta nova, confirma pelo e-mail e chega ao guia de boas-vindas', async ({
+test('cria uma conta nova, chega ao guia e, ao trocar de conta, não mostra dados da anterior', async ({
   page,
 }) => {
   // Usuário e e-mail únicos por execução.
@@ -85,4 +91,14 @@ test('cria uma conta nova, confirma pelo e-mail e chega ao guia de boas-vindas',
   await expect(
     page.getByRole('heading', { name: /Bem-vindo\(a\), Professora/ }),
   ).toBeVisible()
+  // Sai e entra como o Davi sem recarregar a página: a lista de alunos
+  // (vazia) da conta nova não pode aparecer no lugar dos alunos do Davi.
+  await page.getByRole('button', { name: 'Sair' }).click()
+  await expect(page).toHaveURL(/\/entrar/)
+  await page.getByLabel('Usuário ou e-mail').fill(USUARIO)
+  await page.getByLabel('Senha', { exact: true }).fill(SENHA)
+  await page.getByRole('button', { name: 'Entrar' }).click()
+  await expect(page).toHaveURL(/\/agenda/)
+  await page.getByRole('link', { name: 'Alunos' }).click()
+  await expect(page.getByRole('row', { name: /^Lia/ })).toBeVisible()
 })
