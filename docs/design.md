@@ -118,14 +118,17 @@ Redesenhada em 2026-12-03 a partir de uma proposta do Claude, aprovada pelo Rodr
 - **Rodapé:** quantidade de alunos e o total de créditos pagos e ainda não usados.
 - **Tamanhos:** entre 701 e 1180px some a coluna do responsável; no celular, cada aluno vira um cartão (saldo à direita, próxima aula no meio, responsável e ações embaixo) e o "Ordenar" some.
 
-### Ficha do aluno (variação B, com abas)
+### Ficha do aluno
 
-Em duas variações (A página única, B com abas). **A B é a adotada.**
+Redesenhada em 2026-12-03 a partir de uma proposta do Claude (substitui a variação B, com o Extrato aberto primeiro).
 
-- **Cabeçalho:** link "Voltar para Alunos", cor do aluno, nome, selo `Badge` "Ativa", escola, série, idade e "aluno desde". Ações: Editar dados, Desativar aluno e o botão primário "Registrar pagamento".
-- **Faixa de resumo (4 cartões):** `SaldoBox`; próxima aula; resumo do mês (aulas, pagamentos, valor recebido e diferença para o nominal); responsável pagador (celular, forma de pagamento e dia de vencimento). O resumo do mês é calculado a partir dos lançamentos, sem campo novo no banco.
-- **Abas:** Extrato de créditos (aberta por padrão), Horários fixos, Dados do aluno e Responsável. A aba ativa usa `accent-ink` com sublinhado de 3px.
-- **Extrato:** filtros por tipo (Tudo, Aulas, Pagamentos, Estornos e ajustes), botão "Ajuste manual", tabela com data, tipo (`Badge`), descrição, créditos, valor pago e saldo após cada lançamento, botão "Estornar" por linha e "Ver lançamentos anteriores". Créditos positivos em `ok`, negativos em `ink`, sempre com sinal. Aviso fixo: lançamentos nunca são editados nem apagados.
+- **Coluna do perfil (300px, à esquerda, fixa ao rolar):** avatar com a inicial na cor do aluno, nome, selo Ativo/Inativo, série, escola, idade, próximo aniversário ("faz 10 em 12/03") e "desde". **Cuidados** (restrições) numa caixa `warn` logo abaixo. Botão "Editar dados" e menu "⋯" (Desativar/Reativar aluno). Blocos: **Para as aulas** (temas em etiquetas `accent-soft`, separados por vírgula no cadastro; objetivo, local, contato e observações, só os preenchidos), **Responsável pagador** (nome, celular, forma de pagamento e vencimento; botões WhatsApp e E-mail; "Editar"; "Também paga por" com links) e **Combinado** (valor da aula, se a falta desconta e o limite do aviso).
+- **Topo do conteúdo:** "Nova aula" (abre a janela da Agenda já com o aluno) e o primário "Registrar pagamento".
+- **Três cartões:** **Saldo** em fundo degradê no tom do saldo (`ok`, `warn`, `danger`), número grande, estado ("Em dia.", "Abaixo do limite.", "Devendo aulas.") e até quando o saldo dá ("Dá para 3 aulas, até Ter, 15/12", descontando antes as aulas sem registro); **Próxima aula** e a seguinte; **Mês** com setas ‹ › (aulas dadas, faltas, valor recebido e diferença para o nominal).
+- **Abas:** **Aulas** (padrão, com contador de aulas sem registro em `notice-mark`), **Extrato de créditos** e **Horários fixos**, com ícone. A aba fica na URL (`?aba=extrato`).
+- **Aba Aulas:** "Próximas" em até 4 blocos tracejados (link para o dia na Agenda; selo `warn` "sem crédito" nas que o saldo não cobre). "Já aconteceram" com filtros (Todas, Realizadas, Faltas, Canceladas e remarcadas) e uma linha por aula: data grande, dia e hora, `SeloDaAula`, disciplina e duração, o conteúdo (ou o motivo, ou "Remarcada para…"), "Alterar registro" e os créditos à direita ("−1 crédito", "não descontou" ou "—"). Aula sem registro tem faixa `notice-line` e os botões Realizada, Falta, Remarcar e Cancelar. "Ver aulas anteriores" carrega de 20 em 20.
+- **Extrato e Horários fixos:** iguais aos de antes.
+- **Tamanhos:** até 1180px o perfil vira uma faixa no topo, em três colunas (quem é; para as aulas e combinado; responsável). No celular, a faixa mostra só quem é e o responsável, com "Mais dados do aluno" para abrir o resto; os cartões ficam com o saldo na largura toda e os outros dois lado a lado, seguidos dos botões.
 
 ## Ajustes em relação ao protótipo (contraste, WCAG)
 

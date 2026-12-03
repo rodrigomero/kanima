@@ -145,7 +145,7 @@ export function Relatorios() {
                     <td>
                       <Link
                         className={estilos.nome}
-                        to={`/alunos/${l.aluno_id}`}
+                        to={`/alunos/${l.aluno_id}?aba=extrato`}
                       >
                         {l.aluno_nome}
                       </Link>

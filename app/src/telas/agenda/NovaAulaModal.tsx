@@ -38,6 +38,8 @@ export interface NovaAulaModalProps {
   alunosAtivos: AlunoDaLista[]
   /** Dia selecionado na agenda: data inicial do formulário. */
   diaInicial: string
+  /** Aluno já escolhido (ao abrir pela ficha). */
+  alunoInicial?: string
   onClose: () => void
   /** Leva a agenda para o dia da aula criada. */
   onIrParaDia: (data: string) => void
@@ -49,6 +51,7 @@ export interface NovaAulaModalProps {
 export function NovaAulaModal({
   alunosAtivos,
   diaInicial,
+  alunoInicial,
   onClose,
   onIrParaDia,
   onRegistrarNessa,
@@ -57,7 +60,9 @@ export function NovaAulaModal({
   const criar = useCriarAula()
   const hoje = hojeSP()
   const [modo, setModo] = useState<Modo>('agendar')
-  const [alunoId, setAlunoId] = useState(alunosAtivos[0]?.id ?? '')
+  const [alunoId, setAlunoId] = useState(
+    alunoInicial ?? alunosAtivos[0]?.id ?? '',
+  )
   const [data, setData] = useState(diaInicial)
   const [hora, setHora] = useState('15:00')
   const [duracao, setDuracao] = useState('60')

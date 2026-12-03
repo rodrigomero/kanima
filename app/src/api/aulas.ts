@@ -1,4 +1,9 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import {
+  useInfiniteQuery,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from '@tanstack/react-query'
 import { adicionarDias, instanteSP } from '../lib/datas'
 import { supabase } from '../lib/supabase'
 import type { Database } from '../types/database'
@@ -18,7 +23,19 @@ export const chavesDeAulas = {
     ['aulas', 'dia', alunoId, data] as const,
   semRegistro: ['notificacoes', 'sem-registro'] as const,
   proximas: ['aulas', 'proximas'] as const,
+  agendadasDoAluno: (alunoId: string) =>
+    ['aulas', 'aluno', alunoId, 'agendadas'] as const,
+  historicoDoAluno: (alunoId: string, status: readonly StatusDaAula[] | null) =>
+    [
+      'aulas',
+      'aluno',
+      alunoId,
+      'historico',
+      status?.join(',') ?? 'todas',
+    ] as const,
 }
+
+export const AULAS_POR_PAGINA = 20
 
 export interface ProximaAula {
   data_hora: string
@@ -84,6 +101,67 @@ async function normalizar(linhas: LinhaAula[]): Promise<AulaDaAgenda[]> {
       creditos: Number(a.creditos),
       remarcada_para: nova ? { data_hora: nova } : null,
     }
+  })
+}
+
+/**
+ * Aulas `agendada` de um aluno (as que já passaram, sem registro, e as
+ * futuras), da mais antiga para a mais nova. Serve para as próximas aulas da
+ * ficha e para saber até quando o saldo dá.
+ */
+export function useAulasAgendadasDoAluno(alunoId: string) {
+  return useQuery({
+    queryKey: chavesDeAulas.agendadasDoAluno(alunoId),
+    enabled: !!alunoId,
+    queryFn: async (): Promise<AulaDaAgenda[]> => {
+      const { data, error } = await supabase
+        .from('aula')
+        .select('*')
+        .eq('aluno_id', alunoId)
+        .eq('status', 'agendada')
+        .order('data_hora')
+        .limit(200)
+      if (error) throw error
+      return await normalizar(data)
+    },
+  })
+}
+
+/**
+ * Aulas do aluno que já passaram (qualquer status, ou só os de `status`), da
+ * mais recente para a mais antiga, de 20 em 20.
+ */
+export function useHistoricoDeAulas(
+  alunoId: string,
+  status: readonly StatusDaAula[] | null,
+) {
+  return useInfiniteQuery({
+    queryKey: chavesDeAulas.historicoDoAluno(alunoId, status),
+    enabled: !!alunoId,
+    initialPageParam: 0,
+    queryFn: async ({ pageParam }): Promise<AulaDaAgenda[]> => {
+      let consulta = supabase
+        .from('aula')
+        .select('*')
+        .eq('aluno_id', alunoId)
+        .lt('data_hora', new Date().toISOString())
+      if (status) consulta = consulta.in('status', [...status])
+      const { data, error } = await consulta
+        .order('data_hora', { ascending: false })
+        .order('id')
+        // uma a mais, só para saber se existem aulas anteriores
+        .range(pageParam, pageParam + AULAS_POR_PAGINA)
+      if (error) throw error
+      return await normalizar(data)
+    },
+    getNextPageParam: (ultima, todas) =>
+      ultima.length > AULAS_POR_PAGINA
+        ? todas.length * AULAS_POR_PAGINA
+        : undefined,
+    select: (dados) => ({
+      ...dados,
+      pages: dados.pages.map((p) => p.slice(0, AULAS_POR_PAGINA)),
+    }),
   })
 }
 

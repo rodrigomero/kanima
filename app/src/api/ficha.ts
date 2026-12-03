@@ -28,7 +28,6 @@ export const TAMANHO_DA_PAGINA = 20
 export const chavesDaFicha = {
   alunos: ['alunos'] as const,
   ficha: (id: string) => ['alunos', 'ficha', id] as const,
-  proximaAula: (id: string) => ['alunos', 'proxima-aula', id] as const,
   resumoDoMes: (id: string, inicio: string) =>
     ['resumo-mes', id, inicio] as const,
   extrato: (id: string, filtro: FiltroDoExtrato) =>
@@ -63,57 +62,42 @@ export function useFicha(id: string | undefined) {
   })
 }
 
-/** Próxima aula agendada no futuro, se houver. */
-export function useProximaAula(alunoId: string | undefined) {
-  return useQuery({
-    queryKey: chavesDaFicha.proximaAula(alunoId ?? ''),
-    enabled: !!alunoId,
-    queryFn: async (): Promise<Aula | null> => {
-      const { data, error } = await supabase
-        .from('aula')
-        .select('*')
-        .eq('aluno_id', alunoId ?? '')
-        .eq('status', 'agendada')
-        .gte('data_hora', new Date().toISOString())
-        .order('data_hora')
-        .limit(1)
-        .maybeSingle()
-      if (error) throw error
-      return data
-    },
-  })
-}
-
 export interface ResumoDoMes {
   aulasRealizadas: number
+  faltas: number
   pagamentos: number
   valorRecebido: number
   diferenca: number
 }
 
-/** Resumo do mês de `hoje`: aulas realizadas e pagamentos (relatorio_diferenca). */
-export function useResumoDoMes(alunoId: string | undefined, hoje: string) {
-  const { inicio, fim } = limitesDoMes(hoje)
+/** Resumo do mês do dia `dia`: aulas realizadas, faltas e pagamentos (relatorio_diferenca). */
+export function useResumoDoMes(alunoId: string | undefined, dia: string) {
+  const { inicio, fim } = limitesDoMes(dia)
   return useQuery({
     queryKey: chavesDaFicha.resumoDoMes(alunoId ?? '', inicio),
     enabled: !!alunoId,
     queryFn: async (): Promise<ResumoDoMes> => {
       // O fuso é único (America/Sao_Paulo, hoje sem horário de verão: -03:00).
-      const [aulas, relatorio] = await Promise.all([
+      const contar = (status: 'realizada' | 'falta_aluno') =>
         supabase
           .from('aula')
           .select('id', { count: 'exact', head: true })
           .eq('aluno_id', alunoId ?? '')
-          .eq('status', 'realizada')
+          .eq('status', status)
           .gte('data_hora', `${inicio}T00:00:00-03:00`)
-          .lte('data_hora', `${fim}T23:59:59.999-03:00`),
+          .lte('data_hora', `${fim}T23:59:59.999-03:00`)
+      const [aulas, faltas, relatorio] = await Promise.all([
+        contar('realizada'),
+        contar('falta_aluno'),
         supabase.rpc('relatorio_diferenca', { p_inicio: inicio, p_fim: fim }),
       ])
       if (aulas.error) throw aulas.error
+      if (faltas.error) throw faltas.error
       if (relatorio.error) throw relatorio.error
       const linha = relatorio.data.find((r) => r.aluno_id === alunoId)
       return {
         aulasRealizadas: aulas.count ?? 0,
+        faltas: faltas.count ?? 0,
         pagamentos: linha?.pagamentos ?? 0,
         valorRecebido: Number(linha?.valor_recebido ?? 0),
         diferenca: Number(linha?.diferenca ?? 0),
