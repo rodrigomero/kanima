@@ -36,13 +36,25 @@ import {
 
 type AlunoDaJanela = Pick<FichaDoAluno, 'id' | 'nome' | 'valor_aula' | 'saldo'>
 
-export interface PagamentoModalProps {
-  aluno: AlunoDaJanela & { responsavel: { nome: string } | null }
-  onClose: () => void
-}
+type AlunoDoPagamento = AlunoDaJanela & { responsavel: { nome: string } | null }
+
+export type PagamentoModalProps = { onClose: () => void } &
+  // Da ficha: o aluno já está definido.
+  (
+    | { aluno: AlunoDoPagamento; alunos?: undefined }
+    // Da tela Pagamentos: a janela pergunta qual é o aluno.
+    | { aluno?: undefined; alunos: AlunoDoPagamento[] }
+  )
 
 /** "Registrar pagamento": créditos sugeridos, aviso de diferença e comprovante. */
-export function PagamentoModal({ aluno, onClose }: PagamentoModalProps) {
+export function PagamentoModal({
+  aluno: alunoFixo,
+  alunos,
+  onClose,
+}: PagamentoModalProps) {
+  const [alunoId, setAlunoId] = useState('')
+  const aluno: AlunoDoPagamento | undefined =
+    alunoFixo ?? alunos?.find((a) => a.id === alunoId)
   const toast = useToast()
   const { professor } = useSessao()
   const registrar = useRegistrarPagamento()
@@ -62,11 +74,12 @@ export function PagamentoModal({ aluno, onClose }: PagamentoModalProps) {
   const [valor, creditos] = useWatch({ control, name: ['valor', 'creditos'] })
   const valorPago = lerDecimal(valor)
   const creditosLidos = lerDecimal(creditos)
-  const aviso =
-    valorPago !== null &&
-    valorPago > 0 &&
-    creditosLidos !== null &&
-    creditosLidos > 0
+  const aviso = !aluno
+    ? 'Escolha o aluno para ver os créditos sugeridos e o saldo.'
+    : valorPago !== null &&
+        valorPago > 0 &&
+        creditosLidos !== null &&
+        creditosLidos > 0
       ? textoDoAviso(
           {
             creditos: creditosLidos,
@@ -89,6 +102,10 @@ export function PagamentoModal({ aluno, onClose }: PagamentoModalProps) {
   async function enviar(dados: DadosDoPagamento) {
     setErro(null)
     if (!professor) return
+    if (!aluno) {
+      setErro('Escolha o aluno.')
+      return
+    }
     if (arquivo) {
       const problema = validarComprovante(arquivo)
       if (problema) {
@@ -121,8 +138,12 @@ export function PagamentoModal({ aluno, onClose }: PagamentoModalProps) {
     <Modal
       aberto
       onClose={onClose}
-      title={`Registrar pagamento · ${aluno.nome}`}
-      subtitle={`Responsável: ${aluno.responsavel?.nome ?? '—'} · aula a ${formatarReais(aluno.valor_aula)}`}
+      title={`Registrar pagamento${alunoFixo ? ` · ${alunoFixo.nome}` : ''}`}
+      subtitle={
+        aluno
+          ? `Responsável: ${aluno.responsavel?.nome ?? '—'} · aula a ${formatarReais(aluno.valor_aula)}`
+          : 'Escolha o aluno que recebeu os créditos.'
+      }
       footer={
         <>
           <Button onClick={onClose}>Voltar</Button>
@@ -142,6 +163,28 @@ export function PagamentoModal({ aluno, onClose }: PagamentoModalProps) {
         onSubmit={(e) => void handleSubmit(enviar)(e)}
         noValidate
       >
+        {alunos && (
+          <Field
+            as="select"
+            label="Aluno"
+            value={alunoId}
+            options={[
+              { value: '', label: 'Escolher aluno…' },
+              ...alunos.map((a) => ({ value: a.id, label: a.nome })),
+            ]}
+            onChange={(e) => {
+              setAlunoId(e.target.value)
+              const escolhido = alunos.find((a) => a.id === e.target.value)
+              if (escolhido && !creditosEditados.current) {
+                const sugestao = sugerirCreditos(
+                  lerDecimal(valor) ?? 0,
+                  escolhido.valor_aula,
+                )
+                setValue('creditos', sugestao ? formatarCreditos(sugestao) : '')
+              }
+            }}
+          />
+        )}
         <div className={estilos.par}>
           <Field
             label="Valor pago (R$)"
@@ -153,7 +196,7 @@ export function PagamentoModal({ aluno, onClose }: PagamentoModalProps) {
               if (!creditosEditados.current) {
                 const sugestao = sugerirCreditos(
                   lerDecimal(e.target.value) ?? 0,
-                  aluno.valor_aula,
+                  aluno?.valor_aula ?? 0,
                 )
                 setValue('creditos', sugestao ? formatarCreditos(sugestao) : '')
               }

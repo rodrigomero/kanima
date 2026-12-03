@@ -14,8 +14,9 @@ import { Alunos } from './telas/alunos/Alunos'
 import { Ficha } from './telas/ficha/Ficha'
 import { Horarios } from './telas/horarios/Horarios'
 import { Notificacoes } from './telas/notificacoes/Notificacoes'
-import { Pagina } from './telas/Pagina'
+import { Pagamentos } from './telas/pagamentos/Pagamentos'
 import { Perfil } from './telas/perfil/Perfil'
+import { Relatorios } from './telas/relatorios/Relatorios'
 
 export const rotas: RouteObject[] = [
   // Acesso: quem já tem sessão vai para a agenda
@@ -60,8 +61,8 @@ export const rotas: RouteObject[] = [
           { path: '/notificacoes', element: <Notificacoes /> },
           { path: '/alunos', element: <Alunos /> },
           { path: '/alunos/:id', element: <Ficha /> },
-          { path: '/pagamentos', element: <Pagina titulo="Pagamentos" /> },
-          { path: '/relatorios', element: <Pagina titulo="Relatórios" /> },
+          { path: '/pagamentos', element: <Pagamentos /> },
+          { path: '/relatorios', element: <Relatorios /> },
           { path: '/horarios', element: <Horarios /> },
           { path: '/perfil', element: <Perfil /> },
         ],
