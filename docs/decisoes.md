@@ -200,3 +200,8 @@ Registro das decisões de modelagem do Kanima, com o motivo de cada uma. Novas d
 **Data:** 2026-12-03 · **Autor:** Rodrigo
 **Decisão:** o front é publicado pelo Cloudflare Pages ligado direto ao `rodrigomero/kanima` (o app do GitHub só enxerga esse repositório): cada merge na `main` publica em https://kanima.pages.dev, com `NODE_VERSION=24` e a chave **publishable** (`sb_publishable_`) do Supabase. Contas de teste na nuvem só pelo `npm run seed:nuvem`, que pede usuário, e-mail e senha na hora (a senha não aparece nem fica salva) e recusa a senha da demonstração local; o `seed:demo` continua só local por padrão.
 **Motivo:** com o repositório em SHA-1, a integração do Git dispensa o `wrangler` na CI. A conta de teste com dados da demonstração permite percorrer o app publicado atrás de erros sem criar na nuvem uma conta com senha conhecida. As contas de teste ficam no banco de produção: apagar em Authentication → Users antes do lançamento.
+
+### Foco em construir a aplicação; lançamento no backlog
+**Data:** 2026-12-03 · **Autor:** Rodrigo
+**Decisão:** a Etapa 15 fecha com o app no ar em https://kanima.pages.dev, só para a dupla testar. SMTP próprio, domínio próprio, proteção contra tentativas de senha (o teste do limite foi feito, e o resultado está no backlog) e limpeza das contas de teste vão para o `docs/backlog.md`, na seção "Antes do lançamento", e não devem ser lembrados a cada sessão. A prioridade agora é construir e solidificar a aplicação.
+**Motivo:** o lançamento para professores de fora só vai acontecer depois de a aplicação estar mais madura. Esses itens só fazem diferença com clientes reais. O teste manual na URL publicada e o percurso na conta de teste não acharam erros.

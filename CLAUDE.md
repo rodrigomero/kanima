@@ -85,11 +85,11 @@ Lista completa com o motivo de cada uma em [`docs/decisoes.md`](./docs/decisoes.
 - **Stack:** Supabase (Postgres + Auth + Storage + Edge Functions) + Vite + React + TypeScript. Login via Supabase Auth, comprovantes no Supabase Storage, regras críticas em funções SQL. Front hospedado na Cloudflare Pages (gratuito, a revisar antes do lançamento) em https://kanima.pages.dev, publicado a cada merge na `main`; Supabase na região São Paulo.
 - **Visual:** sistema de design em [`docs/design.md`](./docs/design.md): paleta lavanda, pêssego, ciano e rosa com fundo creme `#FFF7EE`; botão principal roxo claro `#AB47BC` (texto branco) e roxo escuro `#7B1FA2` para texto, links e foco; estado bom em teal. Agenda na variação C e Ficha do aluno na variação B.
 - **Repositório:** migrado para SHA-1 em [`rodrigomero/kanima`](https://github.com/rodrigomero/kanima) (2026-12-03); o antigo `davicalheiros/Proj-Kanima` (SHA-256) fica arquivado, só para consultar os PRs #1 a #34.
+- **Foco atual: construir e solidificar a aplicação.** O app está no ar em https://kanima.pages.dev só para a dupla testar; o lançamento (SMTP próprio, domínio, proteção contra tentativas de senha, apagar contas de teste) fica para depois, no [`docs/backlog.md`](./docs/backlog.md). **Não lembrar desses itens a cada sessão.**
 - **Planos futuros (não decididos):** bot de WhatsApp para comprovantes e dados dos alunos; acesso de responsáveis é só uma ideia distante, fora da premissa atual (continuam sem login). Detalhe em [`docs/decisoes.md`](./docs/decisoes.md).
 
 ## ❓ Em aberto — não decidir sem o usuário
 
-- **Publicação (Etapa 15), em andamento:** app **no ar em https://kanima.pages.dev** (Cloudflare Pages + Supabase `kanima` em São Paulo, testado). Faltam SMTP próprio (sem ele, só e-mails da equipe do Supabase recebem confirmação), testar o limite de tentativas de login e domínio próprio.
 - Versão de celular desenhada (hoje só o responsivo básico da Etapa 14).
 - Família de ícones (hoje só texto; recomendação: ícones de linha, como Lucide).
 - Formato e conteúdo dos relatórios além do relatório de diferença.
@@ -97,10 +97,11 @@ Lista completa com o motivo de cada uma em [`docs/decisoes.md`](./docs/decisoes.
 
 ## 📚 Documentação detalhada
 
-- [`docs/plano-implementacao.md`](./docs/plano-implementacao.md) — **plano da fase de código**, em 16 etapas: o Sonnet implementa uma etapa por vez e o Opus revisa cada PR. Comece por ele antes de escrever código.
+- [`docs/plano-implementacao.md`](./docs/plano-implementacao.md) — **plano da fase de código**, em 16 etapas (0 a 15): o Sonnet implementa uma etapa por vez e o Opus revisa cada PR. Comece por ele antes de escrever código.
 - [`docs/referencia/`](./docs/referencia/) — cópias fiéis do sistema de design e das 12 telas, para quem implementa.
 - [`prototipo/index.html`](./prototipo/index.html) — protótipo clicável das telas (abrir no navegador; dados fictícios, nada é salvo; conta de teste `davi` / `demo1234`).
 
+- [`docs/backlog.md`](./docs/backlog.md) — o que vamos fazer, mas não agora (lançamento, pequenas pendências técnicas).
 - [`docs/design.md`](./docs/design.md) — sistema de design: cores, tipografia, espaços, componentes e regras visuais.
 - [`docs/banco.md`](./docs/banco.md) — modelo completo do banco, campos, relações, regras de negócio, exemplo de extrato e dados de teste.
 - [`docs/decisoes.md`](./docs/decisoes.md) — registro de decisões (ADR simplificado), uma entrada por decisão, com o motivo.
