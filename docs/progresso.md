@@ -13,6 +13,15 @@ Formato de cada entrada:
 
 ---
 
+## 2026-12-02 · Rodrigo · rodrigo/etapa-15-publicacao (Etapa 15 em andamento)
+**Feito:**
+- **Supabase na nuvem:** organização e projeto **kanima** na região São Paulo (ref `shqqonjbxmcgmhuprvyw`, plano gratuito). `supabase link` feito; **12 migrations aplicadas** (`supabase db push --remote`, sem seeds) e Edge Functions `login` e `reenviar-confirmacao` publicadas (teste: usuário inexistente → `{"erro":"credenciais"}`, 401).
+- Branch `rodrigo/etapa-15-publicacao` com `app/public/_redirects` para as rotas da SPA no Cloudflare Pages. Conta na Cloudflare criada (falta verificar o e-mail).
+**Em andamento:** projeto no Cloudflare Pages; login no painel do Supabase (Site URL, redirecionamentos, senha mínima 8, troca de senha segura); SMTP próprio; teste completo na URL publicada.
+**Para o outro saber / decidir:**
+- ✅ **Repositório migrado para SHA-1** (decidido com o Davi em 2026-12-03): agora é `rodrigomero/kanima`, com todo o histórico e as branches convertidos. O `davicalheiros/Proj-Kanima` fica arquivado com os PRs #1 a #34. **Para continuar:** clone de novo (`git clone git@github.com:rodrigomero/kanima.git`) e aceite o convite de colaborador. Os hashes dos commits mudaram.
+- A senha do banco da nuvem foi colada no chat do Claude: **trocar** em Project Settings → Database e guardar só no gerenciador de senhas.
+
 ## 2026-12-02 · Rodrigo · rodrigo/etapa-06 a 14 e ajustes (PRs #23 a #33)
 **Feito:**
 - **Etapas 6 a 14 concluídas e mergeadas** (Sonnet implementou, Opus revisou cada PR): telas de acesso (#23), alunos (#24), ficha com pagamentos, ajuste, estorno e extrato (#26), horários fixos (#28), agenda com as seis janelas de aula (#29), notificações, contador do menu e guia de boas-vindas (#30), meu perfil (#31), pagamentos e relatórios (#32) e acabamento com estados de erro, sem conexão, acessibilidade (axe sem violações) e 16 testes de ponta a ponta com Playwright (#33). **Todas as telas do MVP funcionam localmente.**
