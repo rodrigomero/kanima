@@ -3,6 +3,7 @@ import { useNotificacoes } from '../api/notificacoes'
 import { useSessao } from '../auth/sessao-contexto'
 import { NavItem } from '../ui'
 import estilos from './AppLayout.module.css'
+import { SemConexao } from './SemConexao'
 
 export function AppLayout() {
   const { professor, sair } = useSessao()
@@ -40,6 +41,7 @@ export function AppLayout() {
       </aside>
       <main className={estilos.conteudo}>
         <div className={estilos.miolo}>
+          <SemConexao />
           <Outlet />
         </div>
       </main>

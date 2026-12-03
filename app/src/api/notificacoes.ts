@@ -8,6 +8,7 @@ import {
   type AniversarioProximo,
   type SaldoParaCobrar,
 } from '../lib/notificacoes'
+import type { ConsultaComErro } from '../ui'
 import { useAlunos, type AlunoDaLista } from './alunos'
 import { useAulasSemRegistro, type AulaDaAgenda } from './aulas'
 
@@ -43,6 +44,8 @@ export interface Notificacoes {
   alunos: AlunoDaLista[]
   carregando: boolean
   erro: boolean
+  /** Consultas de base, para o "Tentar de novo". */
+  consultas: ConsultaComErro[]
   /** Soma dos três grupos. */
   total: number
   dispensarAniversario: (a: AniversarioProximo<AlunoDaLista>) => void
@@ -94,6 +97,7 @@ export function useNotificacoes(): Notificacoes {
     alunos: dados,
     carregando: alunos.isPending || semRegistro.isPending,
     erro: alunos.isError || semRegistro.isError,
+    consultas: [alunos, semRegistro],
     total: lista.length + saldos.length + aniversarios.length,
     dispensarAniversario,
   }

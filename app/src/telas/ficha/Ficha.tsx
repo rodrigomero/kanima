@@ -21,7 +21,15 @@ import {
 } from '../../lib/datas'
 import { mensagemDeErro } from '../../lib/erros'
 import { formatarCreditos, formatarReais } from '../../lib/numeros'
-import { Badge, Button, Modal, Notice, SaldoBox, useToast } from '../../ui'
+import {
+  Badge,
+  Button,
+  ErroDeCarga,
+  Modal,
+  Notice,
+  SaldoBox,
+  useToast,
+} from '../../ui'
 import { AlunoModal } from '../alunos/AlunoModal'
 import { DadosAba, HorariosAba, ResponsavelAba } from './Abas'
 import { ExtratoAba } from './ExtratoAba'
@@ -62,9 +70,7 @@ export function Ficha() {
         <Link className={estilos.voltar} to="/alunos">
           Voltar para Alunos
         </Link>
-        <Notice tone="danger">
-          Não foi possível carregar o aluno. Tente de novo.
-        </Notice>
+        <ErroDeCarga oQue="o aluno" consultas={[ficha]} />
       </>
     )
   }

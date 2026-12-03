@@ -19,7 +19,7 @@ import {
   minutosDoDia,
 } from '../../lib/datas'
 import { formatarCreditos } from '../../lib/numeros'
-import { AulaChip, Badge, Button, Notice, SaldoBadge } from '../../ui'
+import { AulaChip, Badge, Button, ErroDeCarga, SaldoBadge } from '../../ui'
 import { PagamentoModal } from '../ficha/Modais'
 import {
   LinhaAniversario,
@@ -194,9 +194,7 @@ export function Agenda() {
       )}
 
       {aulasDaSemana.isError && (
-        <Notice tone="danger">
-          Não foi possível carregar a agenda. Tente de novo.
-        </Notice>
+        <ErroDeCarga oQue="a agenda" consultas={[aulasDaSemana]} />
       )}
 
       <section
@@ -222,10 +220,10 @@ export function Agenda() {
                 className={estilos.cabecaDoDia}
                 aria-current={ehHoje ? 'date' : undefined}
                 aria-pressed={selecionado}
-                aria-label={`Ver ${formatarDiaLongo(d.data)}`}
+                aria-label={`${ehHoje ? `${nome} · hoje` : nome} ${Number(d.data.slice(8, 10))}, ver ${formatarDiaLongo(d.data)}`}
                 onClick={() => irPara(d.data)}
               >
-                <span>{ehHoje ? `${nome} · hoje` : nome}</span>
+                <span>{ehHoje ? `${nome} · hoje` : nome}</span>{' '}
                 <span className={estilos.numero}>
                   {Number(d.data.slice(8, 10))}
                 </span>
@@ -243,8 +241,10 @@ export function Agenda() {
                     onClick={() => irPara(d.data)}
                   />
                 ))}
-                {d.aulas.length === 0 && (
-                  <div className={estilos.semAulas}>Sem aulas</div>
+                {d.aulas.length === 0 && !aulasDaSemana.isError && (
+                  <div className={estilos.semAulas}>
+                    {aulasDaSemana.isPending ? 'Carregando…' : 'Sem aulas'}
+                  </div>
                 )}
               </div>
             </div>
@@ -257,7 +257,13 @@ export function Agenda() {
           <section aria-label={formatarDiaLongo(dia)} className={estilos.dia}>
             <h2 className={estilos.tituloDoDia}>{formatarDiaLongo(dia)}</h2>
             {doDia.length === 0 ? (
-              <div className={estilos.vazio}>Sem aulas neste dia.</div>
+              <div className={estilos.vazio}>
+                {aulasDaSemana.isPending
+                  ? 'Carregando…'
+                  : aulasDaSemana.isError
+                    ? ''
+                    : 'Sem aulas neste dia.'}
+              </div>
             ) : (
               <>
                 <div className={estilos.subDoDia}>
@@ -316,9 +322,10 @@ export function Agenda() {
             <section className={estilos.cartao}>
               <h2 className={estilos.tituloDoCartao}>Ações necessárias</h2>
               {notificacoes.erro ? (
-                <Notice tone="danger">
-                  Não foi possível carregar as ações. Tente de novo.
-                </Notice>
+                <ErroDeCarga
+                  oQue="as ações"
+                  consultas={notificacoes.consultas}
+                />
               ) : acoes.length === 0 ? (
                 <div className={estilos.vazio}>
                   {notificacoes.carregando

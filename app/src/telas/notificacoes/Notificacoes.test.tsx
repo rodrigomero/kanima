@@ -20,6 +20,7 @@ function dados(extra: Partial<Dados> = {}): Dados {
     alunos: [],
     carregando: false,
     erro: false,
+    consultas: [],
     total: 0,
     dispensarAniversario: mocks.dispensar,
     ...extra,

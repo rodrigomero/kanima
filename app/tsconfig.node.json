@@ -24,7 +24,10 @@
   "include": [
     "vite.config.ts",
     "vitest.integracao.config.ts",
+    "playwright.config.ts",
+    "e2e",
     "scripts",
-    "src/integracao"
+    "src/integracao",
+    "src/lib/datas.ts"
   ]
 }

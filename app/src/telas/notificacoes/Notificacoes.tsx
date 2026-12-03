@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router'
 import type { AlunoDaLista } from '../../api/alunos'
 import { useNotificacoes } from '../../api/notificacoes'
 import { dataDoInstante } from '../../lib/datas'
-import { Badge, Notice } from '../../ui'
+import { Badge, ErroDeCarga, Notice } from '../../ui'
 import { JanelasDeAula, type JanelaDeAula } from '../agenda/JanelasDeAula'
 import { PagamentoModal } from '../ficha/Modais'
 import { LinhaAniversario, LinhaSaldo, LinhaSemRegistro } from './Linhas'
@@ -51,9 +51,7 @@ export function Notificacoes() {
       </div>
 
       {n.erro ? (
-        <Notice tone="danger">
-          Não foi possível carregar as notificações. Tente de novo.
-        </Notice>
+        <ErroDeCarga oQue="as notificações" consultas={n.consultas} />
       ) : n.carregando ? (
         <div className={estilos.sub}>Carregando…</div>
       ) : (

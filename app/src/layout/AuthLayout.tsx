@@ -6,6 +6,7 @@ import {
   type PendenteDeConfirmacao,
 } from './acesso-contexto'
 import estilos from './AuthLayout.module.css'
+import { SemConexao } from './SemConexao'
 
 /** Cartão central das telas de acesso. Cada página traz o próprio <h1>. */
 export function AuthLayout() {
@@ -28,6 +29,7 @@ export function AuthLayout() {
           largo ? `${estilos.cartao} ${estilos.largo}` : estilos.cartao
         }
       >
+        <SemConexao />
         <div className={estilos.logo}>Kanima</div>
         <AcessoContexto.Provider value={estado}>
           <Outlet />

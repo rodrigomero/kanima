@@ -10,7 +10,7 @@ import {
   type Periodo,
 } from '../../lib/periodos'
 import { formatarCreditos, formatarReais, somarReais } from '../../lib/numeros'
-import { Field, Notice } from '../../ui'
+import { ErroDeCarga, Field, Notice } from '../../ui'
 import { Diferenca } from '../pagamentos/Diferenca'
 import estilos from './Relatorios.module.css'
 
@@ -101,9 +101,7 @@ export function Relatorios() {
         </Notice>
       )}
       {erro && (
-        <Notice tone="danger">
-          Não foi possível carregar os relatórios. Tente de novo.
-        </Notice>
+        <ErroDeCarga oQue="os relatórios" consultas={[diferenca, receita]} />
       )}
 
       {consultar && !erro && (
@@ -129,14 +127,16 @@ export function Relatorios() {
                 {diferenca.isPending && (
                   <tr>
                     <td colSpan={6} className={estilos.vazio}>
-                      Carregando…
+                      <div className="kn-vazio-fixo">Carregando…</div>
                     </td>
                   </tr>
                 )}
                 {!diferenca.isPending && alunos.length === 0 && (
                   <tr>
                     <td colSpan={6} className={estilos.vazio}>
-                      Nenhum pagamento neste período.
+                      <div className="kn-vazio-fixo">
+                        Nenhum pagamento neste período.
+                      </div>
                     </td>
                   </tr>
                 )}
@@ -200,14 +200,16 @@ export function Relatorios() {
                 {receita.isPending && (
                   <tr>
                     <td colSpan={4} className={estilos.vazio}>
-                      Carregando…
+                      <div className="kn-vazio-fixo">Carregando…</div>
                     </td>
                   </tr>
                 )}
                 {!receita.isPending && meses.length === 0 && (
                   <tr>
                     <td colSpan={4} className={estilos.vazio}>
-                      Nenhum pagamento neste período.
+                      <div className="kn-vazio-fixo">
+                        Nenhum pagamento neste período.
+                      </div>
                     </td>
                   </tr>
                 )}

@@ -14,6 +14,7 @@
     "format": "prettier --write .",
     "seed:demo": "tsx scripts/seed-demo.ts",
     "db:reset": "bash scripts/db-reset.sh",
+    "e2e": "playwright test",
     "test:integracao": "vitest run --config vitest.integracao.config.ts",
     "test:fusos": "TZ=UTC vitest run src/lib src/telas/agenda src/telas/horarios && TZ=Asia/Tokyo vitest run src/lib src/telas/agenda src/telas/horarios"
   },
@@ -30,6 +31,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",

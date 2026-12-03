@@ -67,7 +67,9 @@ export function HorariosAba({
             {horarios.length === 0 && (
               <tr>
                 <td colSpan={5} className={estilos.vazio}>
-                  Nenhum horário fixo. Use "Gerenciar horários" para criar.
+                  <div className="kn-vazio-fixo">
+                    Nenhum horário fixo. Use "Gerenciar horários" para criar.
+                  </div>
                 </td>
               </tr>
             )}

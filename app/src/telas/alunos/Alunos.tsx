@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router'
 import { useAlunos } from '../../api/alunos'
 import { corDoAluno } from '../../lib/cores'
 import { formatarReais } from '../../lib/numeros'
-import { Badge, Button, Check, Field, Notice, SaldoBadge } from '../../ui'
+import { Badge, Button, Check, ErroDeCarga, Field, SaldoBadge } from '../../ui'
 import { AlunoModal } from './AlunoModal'
 import estilos from './Alunos.module.css'
 import { filtrarAlunos, textoDosHorarios } from './filtros'
@@ -61,11 +61,7 @@ export function Alunos() {
         </div>
       </div>
 
-      {alunos.isError && (
-        <Notice tone="danger">
-          Não foi possível carregar os alunos. Tente de novo.
-        </Notice>
-      )}
+      {alunos.isError && <ErroDeCarga oQue="os alunos" consultas={[alunos]} />}
 
       {!alunos.isError && (
         <div className={estilos.tabela}>
@@ -83,16 +79,18 @@ export function Alunos() {
               {alunos.isPending && (
                 <tr>
                   <td colSpan={5} className={estilos.vazio}>
-                    Carregando…
+                    <div className="kn-vazio-fixo">Carregando…</div>
                   </td>
                 </tr>
               )}
               {!alunos.isPending && lista.length === 0 && (
                 <tr>
                   <td colSpan={5} className={estilos.vazio}>
-                    {todos.length
-                      ? 'Nenhum aluno encontrado.'
-                      : 'Você ainda não tem alunos. Clique em + Novo aluno para começar.'}
+                    <div className="kn-vazio-fixo">
+                      {todos.length
+                        ? 'Nenhum aluno encontrado.'
+                        : 'Você ainda não tem alunos. Clique em + Novo aluno para começar.'}
+                    </div>
                   </td>
                 </tr>
               )}

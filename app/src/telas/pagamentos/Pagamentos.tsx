@@ -9,7 +9,7 @@ import { formatarDiaCurto, hojeSP, limitesDoMes } from '../../lib/datas'
 import { diferencaEntre } from '../../lib/diferenca'
 import { formatarCreditos, formatarReais } from '../../lib/numeros'
 import { deslocarMes, rotuloDoMes } from '../../lib/periodos'
-import { Badge, Button, Field, Notice } from '../../ui'
+import { Badge, Button, ErroDeCarga, Field } from '../../ui'
 import { PagamentoModal } from '../ficha/Modais'
 import { useVerComprovante } from '../ficha/useVerComprovante'
 import { CartoesDeTotais } from './CartoesDeTotais'
@@ -107,9 +107,10 @@ export function Pagamentos() {
       </div>
 
       {erro && (
-        <Notice tone="danger">
-          Não foi possível carregar os pagamentos. Tente de novo.
-        </Notice>
+        <ErroDeCarga
+          oQue="os pagamentos"
+          consultas={[totais, pagamentos, alunos]}
+        />
       )}
 
       {!erro && (
@@ -135,15 +136,17 @@ export function Pagamentos() {
                 {pagamentos.isPending && (
                   <tr>
                     <td colSpan={9} className={estilos.vazio}>
-                      Carregando…
+                      <div className="kn-vazio-fixo">Carregando…</div>
                     </td>
                   </tr>
                 )}
                 {!pagamentos.isPending && linhas.length === 0 && (
                   <tr>
                     <td colSpan={9} className={estilos.vazio}>
-                      Nenhum pagamento em {rotuloDoMes(mes)}
-                      {alunoId ? ' para este aluno' : ''}.
+                      <div className="kn-vazio-fixo">
+                        Nenhum pagamento em {rotuloDoMes(mes)}
+                        {alunoId ? ' para este aluno' : ''}.
+                      </div>
                     </td>
                   </tr>
                 )}

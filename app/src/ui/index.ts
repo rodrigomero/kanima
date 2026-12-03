@@ -15,3 +15,8 @@ export { Steps, type Passo } from './Steps'
 export { Table, type ColunaDeTabela } from './Table'
 export { Toast, ToastProvider } from './Toast'
 export { useToast } from './toast-contexto'
+export {
+  ErroDeCarga,
+  type ConsultaComErro,
+  type ErroDeCargaProps,
+} from './ErroDeCarga'
