@@ -13,6 +13,16 @@ Formato de cada entrada:
 
 ---
 
+## 2026-12-03 · Rodrigo · rodrigo/fim-sessao-2026-12-03 (fim de sessão)
+**Feito:** sessão fechada; o resumo do dia está nas três entradas abaixo (migração para SHA-1, app no ar, conta de teste, backlog e teste do limite de login). PRs #1 a #3 do `rodrigomero/kanima` mergeados.
+**Em andamento:** nada.
+**Para o outro saber / decidir (Davi):**
+- Aceitar o convite do `rodrigomero/kanima`. A permissão é de **escrita**: em repositório de conta pessoal o GitHub não dá admin a colaborador, então só o Rodrigo mexe nas configurações (segredos, integrações).
+- **Arquivar** o `davicalheiros/Proj-Kanima` (Settings → Archive this repository, **sem apagar**: os PRs #1 a #34 e as capturas ficam lá). Só o Davi consegue, porque é o dono.
+- Clonar de novo (`git clone git@github.com:rodrigomero/kanima.git`), copiar o `app/.env.local` da pasta antiga e rodar `npm install` em `app/`.
+- Para percorrer o app publicado com dados prontos: `cd app && npm run seed:nuvem`, que cria a sua própria conta de teste.
+- Decidir juntos **o que construir a seguir**: todas as etapas do plano (0 a 15) estão concluídas.
+
 ## 2026-12-03 · Rodrigo · rodrigo/backlog-publicacao (Etapa 15 fechada)
 **Feito:** Etapa 15 fechada com o app no ar em https://kanima.pages.dev. Conta de teste `teste` criada na nuvem (`npm run seed:nuvem`) e percorrida pelo Rodrigo sem erros. Criado o `docs/backlog.md`. **Teste do limite de tentativas de login:** 37 senhas erradas pela função não bloquearam ninguém (o bloqueio geral temido não acontece), mas 40 direto na API também não dispararam o limite; a proteção contra quem tenta adivinhar senhas ficou no backlog, antes do lançamento.
 **Em andamento:** nada. **Todas as etapas do plano (0 a 15) estão concluídas.**
