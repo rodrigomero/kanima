@@ -21,5 +21,10 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts", "vitest.integracao.config.ts", "scripts", "src/integracao"]
+  "include": [
+    "vite.config.ts",
+    "vitest.integracao.config.ts",
+    "scripts",
+    "src/integracao"
+  ]
 }
