@@ -14,6 +14,6 @@ export default defineConfig({
       VITE_SUPABASE_URL: 'http://127.0.0.1:54321',
       VITE_SUPABASE_ANON_KEY: 'chave-de-teste',
     },
-    exclude: ['**/node_modules/**', 'src/integracao/**'],
+    exclude: ['**/node_modules/**', 'src/integracao/**', 'e2e/**'],
   },
 })
