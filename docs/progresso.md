@@ -13,6 +13,13 @@ Formato de cada entrada:
 
 ---
 
+## 2026-12-03 · Rodrigo · rodrigo/backlog-publicacao (Etapa 15 fechada)
+**Feito:** Etapa 15 fechada com o app no ar em https://kanima.pages.dev. Conta de teste `teste` criada na nuvem (`npm run seed:nuvem`) e percorrida pelo Rodrigo sem erros. Criado o `docs/backlog.md`.
+**Em andamento:** nada. **Todas as etapas do plano (0 a 15) estão concluídas.**
+**Para o outro saber / decidir:**
+- Decisão: o foco agora é **construir e solidificar a aplicação**. O lançamento (SMTP próprio, domínio, limite de login, apagar contas de teste) foi para o `docs/backlog.md` e não precisa ser lembrado a cada sessão.
+- Próximo passo a decidir juntos: o que construir a seguir (itens da seção 8 do plano ou ideias novas).
+
 ## 2026-12-03 · Rodrigo · rodrigo/etapa-15-docs-conta-teste (Etapa 15: app no ar)
 **Feito:**
 - **Repositório migrado para SHA-1:** `rodrigomero/kanima` (PR #1 mergeado, CI com `actions/checkout` passando). O `davicalheiros/Proj-Kanima` fica arquivado.
