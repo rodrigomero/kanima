@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  :root{--bg:#fff7ee;--surface:#fff;--ink:#261f2b;--muted:#6a5f73;--line:#ebddec;--accent:#ab47bc;--accent-ink:#7b1fa2;--accent-soft:#f3e5f5;--warn:#8d4a00;--warn-soft:#fff0d9;--notice-line:#e0a04a;--mark:#ffb74d;--ok:#00616b;--info-soft:#f3e5f5;--scrim:rgba(38,31,43,.35)}
+  *{box-sizing:border-box}
+  body{margin:0;padding:28px;background:#f4eef5;font:14px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink)}
+  h1{margin:0 0 4px;font-size:22px}
+  .sub{color:var(--muted);margin-bottom:24px}
+  .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .op h2{margin:0 0 4px;font-size:17px}
+  .op p{margin:0 0 10px;color:var(--muted);font-size:13px;min-height:54px}
+  .tela{position:relative;height:420px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);display:flex}
+  .menu{width:96px;background:var(--surface);border-right:1px solid var(--line);padding:10px 8px;font-size:10px}
+  .menu b{color:var(--accent-ink);display:block;font-size:12px;margin-bottom:10px}
+  .menu div{padding:5px 6px;border-radius:6px;margin-bottom:3px;display:flex;justify-content:space-between;align-items:center}
+  .menu .on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+  .cnt{background:var(--mark);border-radius:999px;padding:0 5px;font-weight:700;font-size:9px;color:var(--ink)}
+  .conteudo{flex:1;padding:12px;position:relative}
+  .fantasma{background:var(--surface);border:1px solid var(--line);border-radius:8px;height:54px;margin-bottom:8px}
+  .fantasma.alto{height:150px}
+  .titulo{font-weight:700;font-size:13px;margin-bottom:8px}
+  .fab{position:absolute;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(123,31,162,.35);font-size:20px}
+  .fab .cnt{position:absolute;top:-3px;right:-3px;font-size:10px;padding:1px 6px;border:2px solid #fff}
+  .scrim{position:absolute;inset:0;background:var(--scrim)}
+  .gaveta{position:absolute;top:0;right:0;bottom:0;width:250px;background:var(--surface);border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(0,0,0,.12);padding:12px;font-size:11px}
+  .pop{position:absolute;right:14px;bottom:70px;width:240px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:12px;font-size:11px}
+  .pop.topo{bottom:auto;top:40px;right:12px}
+  .cab{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px;margin-bottom:8px}
+  .x{color:var(--muted);font-weight:400}
+  .abas{display:flex;gap:8px;border-bottom:1px solid var(--line);margin-bottom:8px;font-size:10px;color:var(--muted)}
+  .abas span{padding:3px 0 5px}
+  .abas .on{color:var(--accent-ink);font-weight:700;border-bottom:2px solid var(--accent)}
+  .abas i{font-style:normal;background:#eee8ef;border-radius:999px;padding:0 4px;margin-left:2px}
+  .item{border:1px solid var(--notice-line);border-radius:8px;padding:7px 8px;margin-bottom:6px}
+  .item.niver{border-color:var(--line)}
+  .item small{display:block;color:var(--muted);font-size:10px}
+  .tag{display:inline-block;background:var(--warn-soft);color:var(--warn);border-radius:999px;padding:0 6px;font-size:9px;margin-right:4px}
+  .tag.n{background:var(--info-soft);color:var(--accent-ink)}
+  .bt{display:inline-block;margin-top:5px;background:var(--accent);color:#fff;border-radius:6px;padding:2px 7px;font-size:10px}
+  .bt.s{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .vertodas{color:var(--accent-ink);text-decoration:underline;font-size:10px}
+  .sino{position:absolute;top:10px;right:12px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 8px;font-size:11px;display:flex;gap:5px;align-items:center}
+  .nota{margin-top:10px;font-size:12px}
+  .nota li{margin-bottom:3px}
+  .pro{color:var(--ok)} .con{color:#b42318}
+  .pergunta{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .pergunta h2{margin:0 0 6px;font-size:16px}
+</style>
+</head>
+<body>
+<h1>Notificações · opções</h1>
+<div class="sub">Hoje: item "Notificações" no menu leva a uma página com 3 grupos. A Agenda já tem um cartão "Ações necessárias" com o mesmo conteúdo, em abas.</div>
+
+<div class="grade">
+  <div class="op">
+    <h2>A · Botão flutuante + gaveta lateral</h2>
+    <p>Botão redondo no canto inferior direito, em todas as telas, com o contador. Abre uma gaveta à direita com as abas (Sem registro, Saldo, Aniversários). O item do menu e a página saem.</p>
+    <div class="tela">
+      <div class="menu"><b>Kanima</b><div class="on">Agenda</div><div>Alunos</div><div>Pagamentos</div><div>Relatórios</div><div>Horários</div></div>
+      <div class="conteudo"><div class="titulo">Agenda</div><div class="fantasma"></div><div class="fantasma alto"></div><div class="fantasma"></div></div>
+      <div class="scrim"></div>
+      <div class="gaveta">
+        <div class="cab">Notificações <span class="x">✕</span></div>
+        <div class="abas"><span class="on">Sem registro <i>2</i></span><span>Saldo <i>1</i></span><span>Aniversários <i>2</i></span></div>
+        <div class="item"><span class="tag">Sem registro</span><b>Lia</b><small>Qua, 02/12 às 14:00</small><span class="bt">Realizada</span> <span class="bt s">Falta</span> <span class="bt s">Ver na agenda</span></div>
+        <div class="item"><span class="tag">Sem registro</span><b>Ana</b><small>Qui, 03/12 às 15:00</small><span class="bt">Realizada</span> <span class="bt s">Falta</span> <span class="bt s">Ver na agenda</span></div>
+      </div>
+      <div class="fab">🔔<span class="cnt">5</span></div>
+    </div>
+    <ul class="nota"><li class="pro">Sempre à mão, sem ocupar o menu</li><li class="pro">Espaço para os botões completos</li><li class="con">Pode cobrir botões no canto da tela (tabelas, "Salvar")</li></ul>
+  </div>
+
+  <div class="op">
+    <h2>B · Botão flutuante + balão</h2>
+    <p>Mesmo botão flutuante, mas abre um balão compacto acima dele, sem escurecer a tela. Itens mais curtos; "Ver tudo" abre a lista completa.</p>
+    <div class="tela">
+      <div class="menu"><b>Kanima</b><div class="on">Agenda</div><div>Alunos</div><div>Pagamentos</div><div>Relatórios</div><div>Horários</div></div>
+      <div class="conteudo"><div class="titulo">Agenda</div><div class="fantasma"></div><div class="fantasma alto"></div><div class="fantasma"></div></div>
+      <div class="pop">
+        <div class="cab">Notificações <span class="x">✕</span></div>
+        <div class="abas"><span class="on">Sem registro <i>2</i></span><span>Saldo <i>1</i></span><span>Aniver. <i>2</i></span></div>
+        <div class="item"><span class="tag">Sem registro</span><b>Lia</b><small>Qua, 02/12 às 14:00</small><span class="bt">Realizada</span> <span class="bt s">Falta</span></div>
+        <div class="item"><span class="tag">Sem registro</span><b>Ana</b><small>Qui, 03/12 às 15:00</small><span class="bt">Realizada</span> <span class="bt s">Falta</span></div>
+      </div>
+      <div class="fab">🔔<span class="cnt">5</span></div>
+    </div>
+    <ul class="nota"><li class="pro">Leve, a tela continua visível atrás</li><li class="con">Pouco espaço: botões resumidos</li><li class="con">Também pode cobrir o canto da tela</li></ul>
+  </div>
+
+  <div class="op">
+    <h2>C · Sino no topo + balão</h2>
+    <p>Em vez de flutuar, um sino fixo no canto superior direito (onde apps costumam pôr notificações), com o contador. Abre o mesmo balão para baixo. O item do menu e a página saem.</p>
+    <div class="tela">
+      <div class="menu"><b>Kanima</b><div class="on">Agenda</div><div>Alunos</div><div>Pagamentos</div><div>Relatórios</div><div>Horários</div></div>
+      <div class="conteudo"><div class="titulo">Agenda</div><div class="fantasma"></div><div class="fantasma alto"></div><div class="fantasma"></div>
+        <div class="sino">🔔 <span class="cnt">5</span></div>
+      </div>
+      <div class="pop topo">
+        <div class="cab">Notificações <span class="x">✕</span></div>
+        <div class="abas"><span class="on">Sem registro <i>2</i></span><span>Saldo <i>1</i></span><span>Aniver. <i>2</i></span></div>
+        <div class="item"><span class="tag">Sem registro</span><b>Lia</b><small>Qua, 02/12 às 14:00</small><span class="bt">Realizada</span> <span class="bt s">Falta</span></div>
+        <div class="item"><span class="tag">Sem registro</span><b>Ana</b><small>Qui, 03/12 às 15:00</small><span class="bt">Realizada</span> <span class="bt s">Falta</span></div>
+      </div>
+    </div>
+    <ul class="nota"><li class="pro">Padrão conhecido (Gmail, GitHub…)</li><li class="pro">Nunca cobre o conteúdo</li><li class="con">Divide o topo com os botões de cada tela</li></ul>
+  </div>
+</div>
+
+<div class="pergunta">
+  <h2>E o cartão "Ações necessárias" da Agenda?</h2>
+  Com as notificações sempre à mão, ele fica repetido. Dá para <b>manter</b> (o professor vê as pendências ao abrir a agenda, sem clicar) ou <b>remover</b> (o "Dia selecionado" ganha a largura toda e o "Resumo do dia" sobe para o topo).
+</div>
+</body>
+</html>
