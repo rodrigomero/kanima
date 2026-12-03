@@ -165,17 +165,23 @@ describe('resumirDia', () => {
 })
 
 describe('faixaDaGrade', () => {
-  it('da hora cheia da primeira aula até a hora em que a última termina', () => {
+  it('sempre das 7h às 20h quando as aulas cabem nesse horário', () => {
     expect(
       faixaDaGrade([
         aula('2026-12-01', '09:30'),
         aula('2026-12-03', '16:00', { duracao_min: 90 }),
       ]),
-    ).toEqual({ de: 9, ate: 18 })
+    ).toEqual({ de: 7, ate: 20 })
+    expect(faixaDaGrade([])).toEqual({ de: 7, ate: 20 })
   })
 
-  it('sem aulas, das 8h às 18h', () => {
-    expect(faixaDaGrade([])).toEqual({ de: 8, ate: 18 })
+  it('estende para aulas antes das 7h ou que terminam depois das 20h', () => {
+    expect(
+      faixaDaGrade([
+        aula('2026-12-01', '06:30'),
+        aula('2026-12-03', '20:00', { duracao_min: 90 }),
+      ]),
+    ).toEqual({ de: 6, ate: 22 })
   })
 })
 

@@ -15,7 +15,7 @@ import {
 } from './semana'
 
 /** Altura de uma hora na grade, em px. */
-const ALTURA_DA_HORA = 84
+const ALTURA_DA_HORA = 64
 
 /**
  * "Só a semana": grade de horários com os dias em colunas e as horas em
@@ -81,6 +81,9 @@ export function GradeDaSemana({
             {rotuloDaHora(h)}
           </div>
         ))}
+        {ate < 24 && (
+          <div className={estilos.gradeRotuloFinal}>{rotuloDaHora(ate)}</div>
+        )}
       </div>
       {semana.map((d) => (
         <div
@@ -95,6 +98,8 @@ export function GradeDaSemana({
             ({ aula, inicio, fim, coluna, colunas }) => {
               const cor = corDoAluno(aula.aluno_id)
               const nome = nomes.get(aula.aluno_id) ?? 'Aluno'
+              // Aula curta (menos de 45 min): nome e horário numa linha só.
+              const curta = fim - inicio < 45
               const riscada =
                 aula.status === 'cancelada' || aula.status === 'remarcada'
               return (
@@ -103,6 +108,7 @@ export function GradeDaSemana({
                   type="button"
                   className={[
                     estilos.gradeAula,
+                    curta ? estilos.gradeAulaCurta : '',
                     riscada ? estilos.gradeAulaRiscada : '',
                   ].join(' ')}
                   style={
@@ -123,9 +129,11 @@ export function GradeDaSemana({
                 >
                   <span className={estilos.gradeNome}>{nome}</span>
                   <span className={estilos.gradeMeta}>
-                    {formatarHora(aula.data_hora)} · {fim - inicio}min
+                    {curta
+                      ? formatarHora(aula.data_hora)
+                      : `${formatarHora(aula.data_hora)} · ${fim - inicio}min`}
                   </span>
-                  {fim - inicio >= 45 && (
+                  {!curta && (
                     <span className={estilos.gradeSelo}>
                       <SeloDaAula aula={aula} agora={agora} />
                     </span>

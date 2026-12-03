@@ -112,24 +112,24 @@ export function resumirDia(aulas: AulaBase[]): ResumoDoDia {
   }
 }
 
+/** Horário que a grade da semana sempre mostra: das 7h às 20h. */
+export const GRADE_PADRAO = { de: 7, ate: 20 } as const
+
 /**
- * Faixa de horas da grade da semana: da hora cheia em que começa a primeira
- * aula até a hora cheia em que termina a última (arredondada para cima). Sem
- * aulas, das 8h às 18h.
+ * Faixa de horas da grade da semana: sempre das 7h às 20h e, se alguma aula
+ * começar antes ou terminar depois, estende até a hora cheia que a contém.
  */
 export function faixaDaGrade(
   aulas: { data_hora: string; duracao_min: number | null }[],
 ): { de: number; ate: number } {
-  if (aulas.length === 0) return { de: 8, ate: 18 }
-  let primeira = Infinity
-  let ultima = -Infinity
+  let de: number = GRADE_PADRAO.de
+  let ate: number = GRADE_PADRAO.ate
   for (const a of aulas) {
     const inicio = minutosDoDia(a.data_hora)
-    primeira = Math.min(primeira, inicio)
-    ultima = Math.max(ultima, inicio + (a.duracao_min ?? 60))
+    de = Math.min(de, Math.floor(inicio / 60))
+    ate = Math.max(ate, Math.ceil((inicio + (a.duracao_min ?? 60)) / 60))
   }
-  const de = Math.floor(primeira / 60)
-  return { de, ate: Math.min(24, Math.max(de + 1, Math.ceil(ultima / 60))) }
+  return { de, ate: Math.min(24, ate) }
 }
 
 export interface NaGrade<T> {
