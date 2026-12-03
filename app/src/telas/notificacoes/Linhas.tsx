@@ -1,3 +1,4 @@
+import { HandCash } from 'iconoir-react'
 import type { AlunoDaLista } from '../../api/alunos'
 import type { AulaDaAgenda } from '../../api/aulas'
 import { formatarDiaCurto, formatarHora } from '../../lib/datas'
@@ -93,7 +94,12 @@ export function LinhaSaldo({
       title={aluno.nome}
       meta={textoDoSaldo(tom, aluno.saldo, aluno.limite_alerta)}
     >
-      <Button size="sm" variant="primary" onClick={() => onPagar(aluno)}>
+      <Button
+        size="sm"
+        variant="primary"
+        icon={<HandCash />}
+        onClick={() => onPagar(aluno)}
+      >
         Registrar pagamento
       </Button>
       {completo && (

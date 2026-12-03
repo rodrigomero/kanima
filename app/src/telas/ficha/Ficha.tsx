@@ -1,3 +1,4 @@
+import { HandCash } from 'iconoir-react'
 import { useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { useAlunos } from '../../api/alunos'
@@ -183,6 +184,7 @@ function FichaCarregada({ ficha }: { ficha: FichaDoAluno }) {
           </Button>
           <Button
             variant="primary"
+            icon={<HandCash />}
             onClick={() => setJanela({ tipo: 'pagamento' })}
           >
             Registrar pagamento

@@ -205,3 +205,8 @@ Registro das decisões de modelagem do Kanima, com o motivo de cada uma. Novas d
 **Data:** 2026-12-03 · **Autor:** Rodrigo
 **Decisão:** a Etapa 15 fecha com o app no ar em https://kanima.pages.dev, só para a dupla testar. SMTP próprio, domínio próprio, proteção contra tentativas de senha (o teste do limite foi feito, e o resultado está no backlog) e limpeza das contas de teste vão para o `docs/backlog.md`, na seção "Antes do lançamento", e não devem ser lembrados a cada sessão. A prioridade agora é construir e solidificar a aplicação.
 **Motivo:** o lançamento para professores de fora só vai acontecer depois de a aplicação estar mais madura. Esses itens só fazem diferença com clientes reais. O teste manual na URL publicada e o percurso na conta de teste não acharam erros.
+
+### Família de ícones: Iconoir
+**Data:** 2026-12-03 · **Autor:** Rodrigo
+**Decisão:** o Kanima usa os ícones **Iconoir** (`iconoir-react`), de linha, com traço 1,75px e 20px, sempre ao lado do texto e escondidos dos leitores de tela. Entram no menu e no Meu perfil, nos quatro tipos de aviso e nos botões principais (Nova aula, Novo aluno, Novo horário e Registrar pagamento). Em Relatórios, o ícone é o `GraphUp`, porque o Iconoir não tem um gráfico de barras sem moldura.
+**Motivo:** escolhido pelo Rodrigo depois de comparar, numa prévia com o menu, os avisos e os botões do Kanima, sete opções: Lucide, Phosphor regular e duotone, Tabler, Heroicons, Material Symbols Rounded e Iconoir. É fino e minimalista, combina com a tipografia, e o pacote aumentou o site em só cerca de 3 KB compactados.
