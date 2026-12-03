@@ -82,6 +82,8 @@ Button, Field (e Check), Badge (e SaldoBadge), Notice, Card, Table, Modal, Toast
 - Aula: agendada `info`, realizada `ok`, falta `warn`, cancelada e remarcada `neutral`.
 - Lançamento: pagamento `ok`, aula `info`, estorno `warn`, ajuste `plum`.
 - Saldo: em dia `ok`, abaixo do limite `warn`, negativo `danger`.
+- Botão de perigo (`danger`, ex.: Cancelar): contorno e texto `danger` em negrito, fundo `danger-soft` no hover.
+- `Badge outline`: fundo branco, borda de 1,5px e texto na cor do tom, com ícone opcional. Usado no status da aula sobre o fundo colorido do cartão (Sem registro com ampulheta, Agendada com calendário, Realizada, Falta, Cancelada, Remarcada).
 
 ## Telas do MVP
 
@@ -102,9 +104,9 @@ Em três variações (A semana e lista do dia, B dia em linha do tempo, C mistur
 
 - **Topo:** título, navegação de semana (Semana anterior, Próxima semana, Hoje), alternador "Semana e dia | Só a semana" e botão primário "Nova aula".
 - **Semana:** seis colunas (seg a sáb) com chips de aula (`AulaChip`). O dia de hoje tem o número em `accent`; o dia selecionado tem contorno de 2px em `accent`. O cabeçalho de cada dia é um botão que troca o dia mostrado embaixo. Aula passada sem registro usa `pending` (⏳ e contorno tracejado).
-- **Dia selecionado:** linha do tempo por hora, com cartão grande por aula (barra lateral na cor do aluno, nome e horário, duração e créditos, `SaldoBadge`, `Badge` "Agendada" e os botões Realizada, Falta, Remarcar e Cancelar). Horário sem aula mostra "Livre".
-- **Coluna à direita:** cartão "Resumo do dia" (aulas, créditos previstos, registradas) e cartão "Ações necessárias" com `ActionRow` (sem registro, saldo baixo, aniversário). A faixa amarela de pendência no topo deixa de existir: o contador do menu e este cartão a substituem.
-- **Pendente:** versão "Só a semana" do alternador.
+- **Dia selecionado:** linha do tempo por hora, com cartão grande por aula (barra lateral na cor do aluno, nome e horário, duração e créditos, `SaldoBadge`, selo de status com contorno (`SeloDaAula`) e os botões Realizada, Falta, Remarcar e Cancelar). Horário sem aula mostra "Livre".
+- **Coluna à direita:** cartão "Resumo do dia" (aulas, créditos previstos, registradas) e cartão "Ações necessárias" com abas por tipo (Sem registro, Saldo, Aniversários, com contadores) e lista de `ActionRow` de altura limitada, com rolagem própria. Sem pendências, mostra um estado vazio centralizado: ícone `CheckCircle` em `ok`, título ("Tudo em dia!" na aba, "Pendências concluídas!" no cartão todo) e uma frase em `ink-muted`. A faixa amarela de pendência no topo deixa de existir: o contador do menu e este cartão a substituem.
+- **Só a semana:** grade de horários, com os dias em colunas e as horas em linhas (sempre das 8h às 19h, estendendo se alguma aula sair desse horário). A altura de cada hora se ajusta para a grade caber inteira na tela (entre 40 e 96px); cada bloco mostra o nome e, se couber, o horário com a duração e o selo. Sem espaço para o selo, aparece só o ícone do status (círculo branco com borda na cor do status) ao lado do nome. Mouse ou foco num bloco abre um balão branco com nome, dia, horário, duração e selo; cada aula ocupa a altura da sua duração (nome, horário, duração e selo) e aulas no mesmo horário dividem a largura. Clicar numa aula ou no dia abre esse dia em "Semana e dia". Abaixo de 700px, mostra a lista por dia.
 
 ### Ficha do aluno (variação B, com abas)
 

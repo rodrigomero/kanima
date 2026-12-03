@@ -37,6 +37,11 @@
 }
 .kn-btn--danger {
   color: var(--danger);
+  border-color: var(--danger);
+  font-weight: 600;
+}
+.kn-btn--danger:hover {
+  background: var(--danger-soft);
 }
 .kn-btn--sm {
   padding: 5px 10px;
@@ -134,6 +139,49 @@ textarea.kn-input {
 .kn-badge--neutral {
   background: var(--neutral-soft);
   color: var(--ink-muted);
+}
+/* Selo com contorno: fundo branco, para não sumir sobre o fundo colorido do cartão. */
+.kn-badge--contorno {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--surface);
+  border: 1.5px solid var(--borda-do-selo, var(--line-strong));
+  font-weight: 600;
+  padding: 2px 9px;
+}
+.kn-badge--contorno svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+.kn-badge--so-icone {
+  flex: none;
+  padding: 1px;
+  border-width: 1px;
+  line-height: 0;
+}
+.kn-badge--so-icone svg {
+  width: 12px;
+  height: 12px;
+}
+.kn-badge--contorno.kn-badge--ok {
+  --borda-do-selo: #4fb3bf;
+}
+.kn-badge--contorno.kn-badge--warn {
+  --borda-do-selo: var(--notice-line);
+}
+.kn-badge--contorno.kn-badge--danger {
+  --borda-do-selo: var(--danger);
+}
+.kn-badge--contorno.kn-badge--info {
+  --borda-do-selo: #ce93d8;
+}
+.kn-badge--contorno.kn-badge--plum {
+  --borda-do-selo: #e88bbf;
+}
+.kn-badge--contorno.kn-badge--neutral {
+  --borda-do-selo: var(--line-strong);
 }
 
 .kn-notice {
