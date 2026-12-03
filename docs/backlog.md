@@ -8,7 +8,10 @@ Hoje o foco é **construir e solidificar a aplicação** (decisão de 2026-12-03
 
 - **SMTP próprio** no Supabase (ex.: Resend ou Brevo, que têm plano gratuito). Sem ele, só e-mails de quem é da organização no Supabase recebem confirmação de cadastro e recuperação de senha, com limite baixo por hora.
 - **Domínio próprio** (hoje `kanima.pages.dev`). Ao trocar, atualizar o Site URL e os redirecionamentos no painel do Supabase.
-- **Testar o limite de tentativas de login** (tarefa 4 da Etapa 15): como a função `login` entra a partir do servidor, o Supabase pode contar as tentativas de todos como vindas do mesmo endereço.
+- **Proteção contra tentativas de senha** (resultado do teste da tarefa 4 da Etapa 15, em 2026-12-03): o risco temido **não aconteceu**. 37 tentativas erradas pela função `login` não bloquearam ninguém. Mas o limite também não disparou em 40 tentativas erradas seguidas direto na API, do mesmo IP, com o painel configurado em 30 a cada 5 minutos. Ou seja, hoje não há proteção visível contra quem tenta adivinhar senhas. Opções para decidir antes do lançamento:
+  - CAPTCHA do Cloudflare Turnstile no login (gratuito, e o Supabase Auth já suporta);
+  - um limite próprio na função `login`, contando as falhas por usuário;
+  - ligar "IP address forwarding" no painel e fazer a função repassar o IP do usuário, usando a chave secreta.
 - **Apagar as contas de teste** do banco da nuvem (Authentication → Users), como a `teste` criada pelo `npm run seed:nuvem`.
 - Revisar a hospedagem gratuita (Cloudflare Pages e plano free do Supabase) para o volume esperado.
 
