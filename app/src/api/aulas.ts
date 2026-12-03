@@ -19,14 +19,35 @@ export const chavesDeAulas = {
   semRegistro: ['notificacoes', 'sem-registro'] as const,
 }
 
-const COLUNAS =
-  '*, remarcada_para:aula!aula_remarcada_para_id_professor_id_fkey(data_hora)'
-
-function normalizar(linhas: unknown[]): AulaDaAgenda[] {
-  return (linhas as AulaDaAgenda[]).map((a) => ({
-    ...a,
-    creditos: Number(a.creditos),
-  }))
+/**
+ * Junta a data da aula nova às aulas remarcadas. (O PostgREST não acha a
+ * ligação da aula com ela mesma por `select`, por isso a busca é à parte.)
+ */
+async function normalizar(linhas: LinhaAula[]): Promise<AulaDaAgenda[]> {
+  const ids = [
+    ...new Set(
+      linhas.flatMap((a) => (a.remarcada_para_id ? [a.remarcada_para_id] : [])),
+    ),
+  ]
+  const datas = new Map<string, string>()
+  if (ids.length > 0) {
+    const { data, error } = await supabase
+      .from('aula')
+      .select('id, data_hora')
+      .in('id', ids)
+    if (error) throw error
+    for (const n of data) datas.set(n.id, n.data_hora)
+  }
+  return linhas.map((a) => {
+    const nova = a.remarcada_para_id
+      ? datas.get(a.remarcada_para_id)
+      : undefined
+    return {
+      ...a,
+      creditos: Number(a.creditos),
+      remarcada_para: nova ? { data_hora: nova } : null,
+    }
+  })
 }
 
 /** Aulas da semana que começa em `segunda` (segunda 00:00 até a próxima segunda), no relógio de São Paulo. */
@@ -36,12 +57,12 @@ export function useAulasDaSemana(segunda: string) {
     queryFn: async (): Promise<AulaDaAgenda[]> => {
       const { data, error } = await supabase
         .from('aula')
-        .select(COLUNAS)
+        .select('*')
         .gte('data_hora', instanteSP(segunda).toISOString())
         .lt('data_hora', instanteSP(adicionarDias(segunda, 7)).toISOString())
         .order('data_hora')
       if (error) throw error
-      return normalizar(data)
+      return await normalizar(data)
     },
   })
 }
@@ -58,14 +79,14 @@ export function useAulasAgendadasDoAlunoNoDia(
     queryFn: async (): Promise<AulaDaAgenda[]> => {
       const { data: linhas, error } = await supabase
         .from('aula')
-        .select(COLUNAS)
+        .select('*')
         .eq('aluno_id', alunoId)
         .eq('status', 'agendada')
         .gte('data_hora', instanteSP(data).toISOString())
         .lt('data_hora', instanteSP(adicionarDias(data, 1)).toISOString())
         .order('data_hora')
       if (error) throw error
-      return normalizar(linhas)
+      return await normalizar(linhas)
     },
   })
 }
@@ -77,13 +98,13 @@ export function useAulasSemRegistro() {
     queryFn: async (): Promise<AulaDaAgenda[]> => {
       const { data, error } = await supabase
         .from('aula')
-        .select(COLUNAS)
+        .select('*')
         .eq('status', 'agendada')
         .lt('data_hora', new Date().toISOString())
         .order('data_hora')
         .limit(500)
       if (error) throw error
-      return normalizar(data)
+      return await normalizar(data)
     },
   })
 }
