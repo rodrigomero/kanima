@@ -2,6 +2,7 @@ import {
   aniversariosProximos,
   chaveDoAniversarioDispensado,
   linkDeParabens,
+  rotuloDoAniversario,
   saldosParaCobrar,
   textoDoAniversario,
   textoDoSaldo,
@@ -133,5 +134,13 @@ describe('dispensa e parabéns', () => {
     )
     expect(linkDeParabens(null, 'Ana')).toBeNull()
     expect(linkDeParabens('abc', 'Ana')).toBeNull()
+  })
+})
+
+describe('rotuloDoAniversario', () => {
+  it('hoje, amanhã e em N dias', () => {
+    expect(rotuloDoAniversario(0)).toBe('Hoje')
+    expect(rotuloDoAniversario(1)).toBe('Amanhã')
+    expect(rotuloDoAniversario(4)).toBe('Em 4 dias')
   })
 })

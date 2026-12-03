@@ -4,7 +4,9 @@ import { Link, useSearchParams } from 'react-router'
 import type { AlunoDaLista } from '../../api/alunos'
 import { useAulasDaSemana, type AulaDaAgenda } from '../../api/aulas'
 import { gerarAulasAgendadas } from '../../api/horarios'
+import { useGuia } from '../../api/guia'
 import { useNotificacoes } from '../../api/notificacoes'
+import { useSessao } from '../../auth/sessao-contexto'
 import { corDoAluno } from '../../lib/cores'
 import {
   adicionarDias,
@@ -16,23 +18,16 @@ import {
   hojeSP,
   minutosDoDia,
 } from '../../lib/datas'
-import {
-  linkDeParabens,
-  rotuloDoSaldo,
-  textoDoAniversario,
-  textoDoSaldo,
-} from '../../lib/notificacoes'
 import { formatarCreditos } from '../../lib/numeros'
-import {
-  ActionRow,
-  AulaChip,
-  Badge,
-  Button,
-  Notice,
-  SaldoBadge,
-} from '../../ui'
+import { AulaChip, Badge, Button, Notice, SaldoBadge } from '../../ui'
 import { PagamentoModal } from '../ficha/Modais'
+import {
+  LinhaAniversario,
+  LinhaSaldo,
+  LinhaSemRegistro,
+} from '../notificacoes/Linhas'
 import estilos from './Agenda.module.css'
+import { BoasVindas } from './BoasVindas'
 import { useAgora } from './useAgora'
 import { JanelasDeAula, type JanelaDeAula } from './JanelasDeAula'
 import {
@@ -90,6 +85,8 @@ export function Agenda() {
   const segunda = segundaDaSemana(dia)
   const aulasDaSemana = useAulasDaSemana(segunda)
   const notificacoes = useNotificacoes()
+  const guia = useGuia()
+  const { professor } = useSessao()
 
   // Ao abrir, completa as aulas das próximas 4 semanas (uma vez por abertura).
   useEffect(() => {
@@ -124,76 +121,26 @@ export function Agenda() {
     : ''
 
   // Ações necessárias: sem registro, saldo, aniversário (no máximo 5).
-  const acoes: React.ReactNode[] = []
-  for (const a of notificacoes.semRegistro) {
-    const aluno = alunos.get(a.aluno_id)
-    acoes.push(
-      <ActionRow
+  const acoes: React.ReactNode[] = [
+    ...notificacoes.semRegistro.map((a) => (
+      <LinhaSemRegistro
         key={`aula-${a.id}`}
-        tone="pending"
-        badge="Sem registro"
-        title={aluno?.nome ?? 'Aluno'}
-        meta={`${formatarDiaCurto(a.data_hora)} às ${formatarHora(a.data_hora)} · já passou e não foi marcada`}
-      >
-        <Button
-          size="sm"
-          variant="primary"
-          onClick={() => setJanela({ tipo: 'realizada', aula: a })}
-        >
-          Realizada
-        </Button>
-        <Button size="sm" onClick={() => setJanela({ tipo: 'falta', aula: a })}>
-          Falta
-        </Button>
-      </ActionRow>,
-    )
-  }
-  for (const s of notificacoes.saldos) {
-    acoes.push(
-      <ActionRow
-        key={`saldo-${s.aluno.id}`}
-        tone={s.tom}
-        badge={rotuloDoSaldo(s.tom)}
-        title={s.aluno.nome}
-        meta={textoDoSaldo(s.tom, s.aluno.saldo, s.aluno.limite_alerta)}
-      >
-        <Button size="sm" variant="primary" onClick={() => setPagando(s.aluno)}>
-          Registrar pagamento
-        </Button>
-      </ActionRow>,
-    )
-  }
-  for (const n of notificacoes.aniversarios) {
-    const parabens = linkDeParabens(n.aluno.responsavel?.celular, n.aluno.nome)
-    acoes.push(
-      <ActionRow
+        aula={a}
+        nome={alunos.get(a.aluno_id)?.nome ?? 'Aluno'}
+        onAbrir={setJanela}
+      />
+    )),
+    ...notificacoes.saldos.map((s) => (
+      <LinhaSaldo key={`saldo-${s.aluno.id}`} item={s} onPagar={setPagando} />
+    )),
+    ...notificacoes.aniversarios.map((n) => (
+      <LinhaAniversario
         key={`aniversario-${n.aluno.id}`}
-        tone="info"
-        badge="Aniversário"
-        title={textoDoAniversario(n)}
-        meta={
-          n.aluno.temas_interesses
-            ? `Temas favoritos: ${n.aluno.temas_interesses}`
-            : undefined
-        }
-      >
-        {parabens && (
-          <Button
-            size="sm"
-            variant="primary"
-            onClick={() =>
-              window.open(parabens, '_blank', 'noopener,noreferrer')
-            }
-          >
-            Parabenizar
-          </Button>
-        )}
-        <Button size="sm" onClick={() => notificacoes.dispensarAniversario(n)}>
-          Dispensar
-        </Button>
-      </ActionRow>,
-    )
-  }
+        item={n}
+        onDispensar={() => notificacoes.dispensarAniversario(n)}
+      />
+    )),
+  ]
 
   return (
     <>
@@ -237,6 +184,14 @@ export function Agenda() {
           Nova aula
         </Button>
       </header>
+
+      {guia.visivel && (
+        <BoasVindas
+          guia={guia}
+          nome={professor?.nome ?? ''}
+          onRegistrarPagamento={setPagando}
+        />
+      )}
 
       {aulasDaSemana.isError && (
         <Notice tone="danger">

@@ -12,6 +12,9 @@ const mocks = vi.hoisted(() => ({
   salvarAluno: vi.fn(),
 }))
 
+vi.mock('../../api/notificacoes', () => ({
+  useNotificacoes: () => ({ total: 0 }),
+}))
 vi.mock('../../lib/supabase', () => ({ supabase: {} }))
 vi.mock('../../api/alunos', () => ({
   useAlunos: () => mocks.alunos,

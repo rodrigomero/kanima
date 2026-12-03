@@ -4,6 +4,10 @@ import { SessaoContexto, type EstadoDaSessao } from './sessao-contexto'
 import { rotas } from '../rotas'
 
 // Aqui só importa o roteamento: a tela da agenda tem o próprio teste.
+// O contador do menu tem teste próprio.
+vi.mock('../api/notificacoes', () => ({
+  useNotificacoes: () => ({ total: 0 }),
+}))
 vi.mock('../telas/agenda/Agenda', () => ({
   Agenda: () => <h1>Agenda</h1>,
 }))

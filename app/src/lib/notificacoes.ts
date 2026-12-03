@@ -121,3 +121,10 @@ export function linkDeParabens(
   if (!digitos) return null
   return `https://wa.me/55${digitos}?text=${encodeURIComponent(`Feliz aniversário, ${nome}!`)}`
 }
+
+/** "Hoje" / "Amanhã" / "Em 4 dias": selo da linha de aniversário. */
+export function rotuloDoAniversario(dias: number): string {
+  if (dias === 0) return 'Hoje'
+  if (dias === 1) return 'Amanhã'
+  return `Em ${dias} dias`
+}

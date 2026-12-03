@@ -324,3 +324,29 @@
     gap: 8px;
   }
 }
+
+.guia {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  max-width: 760px;
+}
+.tituloDoGuia {
+  margin: 0;
+  font-size: 19px;
+  line-height: 26px;
+  font-weight: 700;
+}
+.subDoGuia {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+.fecharGuia {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
