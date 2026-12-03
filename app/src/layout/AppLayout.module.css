@@ -35,7 +35,9 @@
 }
 
 .perfil {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   color: var(--accent-ink);
   margin-top: var(--space-2);
 }
@@ -106,6 +108,11 @@
   .sair {
     margin-top: 0;
     display: inline;
+  }
+
+  .perfil {
+    display: inline-flex;
+    align-self: center;
   }
 
   .conteudo {

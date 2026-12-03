@@ -23,4 +23,4 @@ Hoje o foco é **construir e solidificar a aplicação** (decisão de 2026-12-03
 
 ## 💡 Fora do escopo do MVP (decidir com o Davi antes)
 
-Lista completa na seção 8 de `docs/plano-implementacao.md`. Destaques: versão de celular desenhada, família de ícones, relatórios além do de diferença, bot de WhatsApp.
+Lista completa na seção 8 de `docs/plano-implementacao.md`. Destaques: versão de celular desenhada, relatórios além do de diferença, bot de WhatsApp.

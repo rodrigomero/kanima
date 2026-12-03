@@ -1,3 +1,4 @@
+import { HandCash } from 'iconoir-react'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { useAlunos } from '../../api/alunos'
@@ -69,6 +70,7 @@ export function Pagamentos() {
         <span className={estilos.espaco} />
         <Button
           variant="primary"
+          icon={<HandCash />}
           onClick={() => setJanelaAberta(true)}
           disabled={!alunos.data}
         >

@@ -12,7 +12,7 @@ Fonte única das decisões visuais, para os dois devs e os dois Claudes. O siste
 - **Largura máxima do conteúdo: 1230px**, centralizado na área à direita do menu (menu + conteúdo = os 1440px dos desenhos). Em telas mais largas sobra fundo creme dos lados; em telas menores nada muda.
 - Cartões brancos com filete de 1px sobre fundo creme. **Sem sombras**, exceto no login e no modal.
 - Estado nunca só por cor: sempre uma palavra junto ("devendo aulas", "Sem registro").
-- Ícones: família de linha única (ex.: Lucide), traço 1,75px, 20px, sempre com rótulo. Os emojis do protótipo são provisórios.
+- Ícones: família **Iconoir** (pacote `iconoir-react`), de linha, traço 1,75px, 20px, sempre com o texto ao lado e decorativos (`aria-hidden`). O padrão vem do `IconoirProvider` em `main.tsx`. Onde aparecem: menu e Meu perfil (Agenda `Calendar`, Notificações `Bell`, Alunos `Group`, Pagamentos `Wallet`, Relatórios `GraphUp`, Horários fixos `Clock`, Meu perfil `ProfileCircle`), avisos (`InfoCircle`, `WarningTriangle`, `WarningCircle`, `Hourglass`) e botões principais (`Plus` em Nova aula, Novo aluno e Novo horário; `HandCash` em Registrar pagamento). Os emojis do protótipo são provisórios.
 
 ## Paleta
 
@@ -126,4 +126,4 @@ Em duas variações (A página única, B com abas). **A B é a adotada.**
 
 ## Pendências
 
-Sem tema escuro nem de alto contraste; família de ícones a escolher; versão de celular desenhada. No sistema há um token `rose` (`#ea8484eb`, sem uso nem descrição) que alguém adicionou: remover ou documentar.
+Sem tema escuro nem de alto contraste; versão de celular desenhada. No sistema há um token `rose` (`#ea8484eb`, sem uso nem descrição) que alguém adicionou: remover ou documentar.

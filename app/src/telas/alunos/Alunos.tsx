@@ -1,3 +1,4 @@
+import { Plus } from 'iconoir-react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useAlunos } from '../../api/alunos'
@@ -28,7 +29,11 @@ export function Alunos() {
       <header className={estilos.cabecalho}>
         <h1 className={estilos.titulo}>Alunos</h1>
         <span className={estilos.espaco} />
-        <Button variant="primary" onClick={() => setNovoAberto(true)}>
+        <Button
+          variant="primary"
+          icon={<Plus />}
+          onClick={() => setNovoAberto(true)}
+        >
           Novo aluno
         </Button>
       </header>
