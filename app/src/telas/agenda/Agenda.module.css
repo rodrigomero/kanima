@@ -472,7 +472,15 @@
 .gradeAula > * {
   flex: none;
 }
+.gradeLinhaDoNome {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  min-width: 0;
+}
 .gradeNome {
+  min-width: 0;
   font-size: 13px;
   font-weight: 600;
   line-height: 16px;
@@ -499,6 +507,36 @@
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+/* Balão com os detalhes da aula (mouse ou foco do teclado) */
+.grade {
+  position: relative;
+}
+.gradeDica {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: max-content;
+  max-width: 260px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink);
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+}
+.gradeDica[data-acima='true'] {
+  transform: translate(-50%, calc(-100% - 8px));
+}
+.gradeDica span {
+  color: var(--ink-muted);
 }
 /* No celular a grade não cabe: "Só a semana" mostra a lista por dia. */
 .soNoCelular {

@@ -7,13 +7,31 @@ import {
   formatarHora,
 } from '../../lib/datas'
 import estilos from './Agenda.module.css'
-import { SeloDaAula } from './selo'
+import { IconeDoStatus, SeloDaAula } from './selo'
+import { statusDaAula } from './status'
 import {
   distribuirNaGrade,
   faixaDaGrade,
   rotuloDaHora,
   type DiaDaSemana,
 } from './semana'
+
+interface Dica {
+  aula: AulaDaAgenda
+  nome: string
+  data: string
+  x: number
+  y: number
+  acima: boolean
+}
+
+function horaFinal(aula: AulaDaAgenda): string {
+  return formatarHora(
+    new Date(
+      new Date(aula.data_hora).getTime() + (aula.duracao_min ?? 60) * 60_000,
+    ),
+  )
+}
 
 /** Limites da altura de uma hora na grade, em px. */
 const ALTURA_MINIMA = 40
@@ -96,9 +114,33 @@ export function GradeDaSemana({
   const { de, ate } = faixaDaGrade(semana.flatMap((d) => d.aulas))
   const horas = Array.from({ length: ate - de }, (_, i) => de + i)
   const { corpo, altura: alturaDaHora } = useAlturaDaHora(horas.length)
+  const grade = useRef<HTMLElement>(null)
+  const [dica, setDica] = useState<Dica | null>(null)
+
+  function mostrarDica(
+    alvo: HTMLElement,
+    aula: AulaDaAgenda,
+    nome: string,
+    data: string,
+  ) {
+    const caixaDaGrade = grade.current?.getBoundingClientRect()
+    if (!caixaDaGrade) return
+    const caixa = alvo.getBoundingClientRect()
+    // Acima do bloco; perto do topo da grade, vai para baixo dele.
+    const acima = caixa.top - caixaDaGrade.top > 110
+    setDica({
+      aula,
+      nome,
+      data,
+      x: caixa.left + caixa.width / 2 - caixaDaGrade.left,
+      y: (acima ? caixa.top : caixa.bottom) - caixaDaGrade.top,
+      acima,
+    })
+  }
   const altura = horas.length * alturaDaHora
   return (
     <section
+      ref={grade}
       aria-label="Grade da semana"
       className={estilos.grade}
       style={
@@ -164,6 +206,8 @@ export function GradeDaSemana({
                 22,
                 ((fim - inicio) / 60) * alturaDaHora - 2,
               )
+              const cabeSelo = alturaDoBloco >= CABE_SELO
+              const status = statusDaAula(aula, agora).rotulo
               const riscada =
                 aula.status === 'cancelada' || aula.status === 'remarcada'
               return (
@@ -184,16 +228,27 @@ export function GradeDaSemana({
                       '--cs': `var(--aluno-${cor}-soft)`,
                     } as React.CSSProperties
                   }
-                  aria-label={`${nome}, ${formatarHora(aula.data_hora)}, ${fim - inicio} min. Abrir ${formatarDiaLongo(d.data)}`}
+                  aria-label={`${nome}, ${formatarHora(aula.data_hora)}, ${fim - inicio} min, ${status}. Abrir ${formatarDiaLongo(d.data)}`}
                   onClick={() => onAbrirDia(d.data)}
+                  onMouseEnter={(e) =>
+                    mostrarDica(e.currentTarget, aula, nome, d.data)
+                  }
+                  onMouseLeave={() => setDica(null)}
+                  onFocus={(e) =>
+                    mostrarDica(e.currentTarget, aula, nome, d.data)
+                  }
+                  onBlur={() => setDica(null)}
                 >
-                  <span className={estilos.gradeNome}>{nome}</span>
+                  <span className={estilos.gradeLinhaDoNome}>
+                    <span className={estilos.gradeNome}>{nome}</span>
+                    {!cabeSelo && <IconeDoStatus aula={aula} agora={agora} />}
+                  </span>
                   {alturaDoBloco >= CABE_HORARIO && (
                     <span className={estilos.gradeMeta}>
                       {formatarHora(aula.data_hora)} · {fim - inicio}min
                     </span>
                   )}
-                  {alturaDoBloco >= CABE_SELO && (
+                  {cabeSelo && (
                     <span className={estilos.gradeSelo}>
                       <SeloDaAula aula={aula} agora={agora} />
                     </span>
@@ -204,6 +259,21 @@ export function GradeDaSemana({
           )}
         </div>
       ))}
+      {dica && (
+        <div
+          className={estilos.gradeDica}
+          data-acima={dica.acima}
+          style={{ left: dica.x, top: dica.y }}
+          aria-hidden="true"
+        >
+          <b>{dica.nome}</b>
+          <span>
+            {formatarDiaCurto(dica.data)} · {formatarHora(dica.aula.data_hora)}{' '}
+            às {horaFinal(dica.aula)} · {dica.aula.duracao_min ?? 60} min
+          </span>
+          <SeloDaAula aula={dica.aula} agora={agora} />
+        </div>
+      )}
     </section>
   )
 }

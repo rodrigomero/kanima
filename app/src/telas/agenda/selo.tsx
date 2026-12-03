@@ -1,14 +1,6 @@
-import {
-  Calendar,
-  CheckCircle,
-  Hourglass,
-  Repeat,
-  UserXmark,
-  XmarkCircle,
-} from 'iconoir-react'
 import type { StatusDaAula } from '../../ui'
 import { Badge } from '../../ui'
-import { ehSemRegistro } from './semana'
+import { statusDaAula } from './status'
 
 /** Selo de status da aula: branco com borda, para não sumir no fundo do cartão. */
 export function SeloDaAula({
@@ -18,40 +10,34 @@ export function SeloDaAula({
   aula: { status: StatusDaAula; data_hora: string }
   agora: Date
 }) {
-  switch (aula.status) {
-    case 'agendada':
-      return ehSemRegistro(aula, agora) ? (
-        <Badge tone="warn" outline icon={<Hourglass />}>
-          Sem registro
-        </Badge>
-      ) : (
-        <Badge tone="info" outline icon={<Calendar />}>
-          Agendada
-        </Badge>
-      )
-    case 'realizada':
-      return (
-        <Badge tone="ok" outline icon={<CheckCircle />}>
-          Realizada
-        </Badge>
-      )
-    case 'falta_aluno':
-      return (
-        <Badge tone="warn" outline icon={<UserXmark />}>
-          Falta do aluno
-        </Badge>
-      )
-    case 'cancelada':
-      return (
-        <Badge tone="neutral" outline icon={<XmarkCircle />}>
-          Cancelada
-        </Badge>
-      )
-    case 'remarcada':
-      return (
-        <Badge tone="neutral" outline icon={<Repeat />}>
-          Remarcada
-        </Badge>
-      )
-  }
+  const { rotulo, tom, icone } = statusDaAula(aula, agora)
+  return (
+    <Badge tone={tom} outline icon={icone}>
+      {rotulo}
+    </Badge>
+  )
+}
+
+/**
+ * Só o ícone do status, num círculo branco com borda (para blocos pequenos
+ * da grade, onde o selo inteiro não cabe). O nome vai no `title` e no leitor
+ * de tela pelo rótulo do bloco.
+ */
+export function IconeDoStatus({
+  aula,
+  agora,
+}: {
+  aula: { status: StatusDaAula; data_hora: string }
+  agora: Date
+}) {
+  const { rotulo, tom, icone } = statusDaAula(aula, agora)
+  return (
+    <span
+      className={`kn-badge kn-badge--${tom} kn-badge--contorno kn-badge--so-icone`}
+      title={rotulo}
+      aria-hidden="true"
+    >
+      {icone}
+    </span>
+  )
 }

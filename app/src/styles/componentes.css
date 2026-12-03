@@ -155,6 +155,16 @@ textarea.kn-input {
   width: 14px;
   height: 14px;
 }
+.kn-badge--so-icone {
+  flex: none;
+  padding: 1px;
+  border-width: 1px;
+  line-height: 0;
+}
+.kn-badge--so-icone svg {
+  width: 12px;
+  height: 12px;
+}
 .kn-badge--contorno.kn-badge--ok {
   --borda-do-selo: #4fb3bf;
 }
