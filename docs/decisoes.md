@@ -205,3 +205,8 @@ Registro das decisões de modelagem do Kanima, com o motivo de cada uma. Novas d
 **Data:** 2026-12-03 · **Autor:** Rodrigo
 **Decisão:** a Etapa 15 fecha com o app no ar em https://kanima.pages.dev, só para a dupla testar. SMTP próprio, domínio próprio, proteção contra tentativas de senha (o teste do limite foi feito, e o resultado está no backlog) e limpeza das contas de teste vão para o `docs/backlog.md`, na seção "Antes do lançamento", e não devem ser lembrados a cada sessão. A prioridade agora é construir e solidificar a aplicação.
 **Motivo:** o lançamento para professores de fora só vai acontecer depois de a aplicação estar mais madura. Esses itens só fazem diferença com clientes reais. O teste manual na URL publicada e o percurso na conta de teste não acharam erros.
+
+### Cores dos alunos mais leves, sem vermelho nem verde
+**Data:** 2026-12-03 · **Autor:** Rodrigo
+**Decisão:** os fundos dos blocos de aula ficam 50% mais claros, e a cor forte (barra lateral e ponto) continua igual. Vermelho e verde saem das cores dos alunos, substituídos por índigo e azul, mantendo 10 cores (`corDoAluno` segue com `% 10`, então cada aluno mantém o número da cor que já tinha).
+**Motivo:** os fundos fortes pesavam na agenda. Vermelho e verde lembram os avisos de erro ou cancelamento e de aprovado, e um aluno pintado com essas cores parecia ter um problema ou um status.

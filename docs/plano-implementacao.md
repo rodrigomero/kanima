@@ -114,7 +114,7 @@ Registradas também em `docs/decisoes.md`. Não mude nenhuma sem pedir.
 | Disciplina da aula | O campo `aula.disciplina` existe mas **fica vazio** no MVP (sem tela). |
 | Limite de tentativas de login | Usa o limite nativo do Supabase Auth. Quando estoura, a tela mostra "Muitas tentativas seguidas. Aguarde alguns minutos e tente de novo." Ver o risco na Etapa 15. |
 | Comprovante Pix | Bucket **privado** `comprovantes` no Supabase Storage. Caminho `<professor_id>/<uuid>.<extensão>`. Imagens (JPEG, PNG, WEBP, HEIC) e PDF, até 5 MB. `lancamento.comprovante_url` guarda o **caminho** (não uma URL pública); para abrir, gera-se uma URL assinada de 60 segundos. |
-| Cor de cada aluno | Fixa por aluno: `(soma dos códigos dos caracteres do id) % 10 + 1`, usando os tokens `--aluno-1` a `--aluno-10`. Não muda quando outros alunos são cadastrados. |
+| Cor de cada aluno | Fixa por aluno: `(soma dos códigos dos caracteres do id) % 10 + 1`, usando os tokens `--aluno-1` a `--aluno-10` (vermelho e verde trocados por índigo e azul em 2026-12-03). Não muda quando outros alunos são cadastrados. |
 | "Parabenizar" no aniversário | Abre o WhatsApp Web (`https://wa.me/55<celular só com dígitos>?text=...`) com "Feliz aniversário, <nome>!" para o celular do responsável. Sem celular, o botão não aparece. |
 | Dias da agenda | A semana começa na segunda. Mostra de segunda a sábado; a coluna de domingo só aparece se houver aula no domingo daquela semana. |
 
