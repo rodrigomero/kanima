@@ -10,7 +10,7 @@ import {
   type Periodo,
 } from '../../lib/periodos'
 import { formatarCreditos, formatarReais, somarReais } from '../../lib/numeros'
-import { Field, Notice } from '../../ui'
+import { ErroDeCarga, Field, Notice } from '../../ui'
 import { Diferenca } from '../pagamentos/Diferenca'
 import estilos from './Relatorios.module.css'
 
@@ -101,9 +101,7 @@ export function Relatorios() {
         </Notice>
       )}
       {erro && (
-        <Notice tone="danger">
-          Não foi possível carregar os relatórios. Tente de novo.
-        </Notice>
+        <ErroDeCarga oQue="os relatórios" consultas={[diferenca, receita]} />
       )}
 
       {consultar && !erro && (

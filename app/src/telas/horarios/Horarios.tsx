@@ -11,7 +11,15 @@ import { useQueryClient } from '@tanstack/react-query'
 import { corDoAluno } from '../../lib/cores'
 import { formatarData, hojeSP } from '../../lib/datas'
 import { formatarCreditos } from '../../lib/numeros'
-import { AulaChip, Badge, Button, Check, Field, Notice } from '../../ui'
+import {
+  AulaChip,
+  Badge,
+  Button,
+  Check,
+  ErroDeCarga,
+  Field,
+  Notice,
+} from '../../ui'
 import { EncerrarModal } from './EncerrarModal'
 import { HorarioModal } from './HorarioModal'
 import estilos from './Horarios.module.css'
@@ -138,9 +146,7 @@ export function Horarios() {
       </div>
 
       {erro && (
-        <Notice tone="danger">
-          Não foi possível carregar os horários. Tente de novo.
-        </Notice>
+        <ErroDeCarga oQue="os horários" consultas={[horarios, alunos]} />
       )}
 
       {!erro && (

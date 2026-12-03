@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useExtrato, type LinhaDoExtrato } from '../../api/ficha'
 import { formatarDiaCurto } from '../../lib/datas'
 import { formatarCreditos, formatarReais } from '../../lib/numeros'
-import { Badge, Button, Notice } from '../../ui'
+import { Badge, Button, ErroDeCarga } from '../../ui'
 import {
   FILTROS_DO_EXTRATO,
   podeEstornar,
@@ -55,9 +55,7 @@ export function ExtratoAba({ alunoId, onAjuste, onEstornar }: ExtratoAbaProps) {
       </div>
 
       {extrato.isError && (
-        <Notice tone="danger">
-          Não foi possível carregar o extrato. Tente de novo.
-        </Notice>
+        <ErroDeCarga oQue="o extrato" consultas={[extrato]} />
       )}
 
       {!extrato.isError && (

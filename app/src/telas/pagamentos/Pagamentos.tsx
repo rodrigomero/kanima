@@ -9,7 +9,7 @@ import { formatarDiaCurto, hojeSP, limitesDoMes } from '../../lib/datas'
 import { diferencaEntre } from '../../lib/diferenca'
 import { formatarCreditos, formatarReais } from '../../lib/numeros'
 import { deslocarMes, rotuloDoMes } from '../../lib/periodos'
-import { Badge, Button, Field, Notice } from '../../ui'
+import { Badge, Button, ErroDeCarga, Field } from '../../ui'
 import { PagamentoModal } from '../ficha/Modais'
 import { useVerComprovante } from '../ficha/useVerComprovante'
 import { CartoesDeTotais } from './CartoesDeTotais'
@@ -107,9 +107,10 @@ export function Pagamentos() {
       </div>
 
       {erro && (
-        <Notice tone="danger">
-          Não foi possível carregar os pagamentos. Tente de novo.
-        </Notice>
+        <ErroDeCarga
+          oQue="os pagamentos"
+          consultas={[totais, pagamentos, alunos]}
+        />
       )}
 
       {!erro && (
