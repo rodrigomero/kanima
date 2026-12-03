@@ -165,6 +165,8 @@ Registro das decisões de modelagem do Kanima, com o motivo de cada uma. Novas d
 **Motivo:** o Rodrigo usa o Opus para planejar e revisar e o Sonnet para implementar; um plano detalhado, com contrato do banco e critérios de aceite por etapa, evita que o Sonnet invente regra ou altere o modelo. As quatro primeiras decisões foram escolhidas pelo Rodrigo; as demais preenchem lacunas entre as telas e o banco sem mudar o modelo.
 
 ### CI com clone manual (repositório SHA-256) e ferramentas do esqueleto
+> ⚠️ A parte do clone manual foi substituída em 2026-12-03 pela migração para SHA-1 (ver "Repositório migrado para SHA-1").
+
 **Data:** 2026-12-01 · **Autor:** Rodrigo
 **Decisão:** como o repositório usa o formato de hash SHA-256, a CI não usa o `actions/checkout` (que só funciona com SHA-1) e faz um `git clone` manual pelo nome da branch; a CLI do Supabase na CI é fixada na mesma versão da máquina (3.5.0). No esqueleto, ficaram as ferramentas que vieram com os templates atuais: `oxlint` no lugar do ESLint e `supabase/config.jsonc` no lugar do `config.toml`.
 **Motivo:** converter o repositório para SHA-1 exigiria criar outro repositório e migrar o histórico; o clone manual resolve sem custo. Fixar a versão da CLI evita que uma atualização quebre a CI sem mudança no código.
@@ -189,3 +191,7 @@ Registro das decisões de modelagem do Kanima, com o motivo de cada uma. Novas d
 **Decisão:** os testes de ponta a ponta (`npm run e2e`, Playwright) rodam só localmente, fora do `npm test` e da CI, e recriam o banco local com a demonstração. As capturas da conferência visual de cada PR ficam numa branch só de imagens (`rodrigo/etapa-NN-capturas`), que não entra na `main` e não deve ser apagada.
 **Motivo:** os e2e precisam de Docker, Supabase local e das Edge Functions servidas, o que a CI ainda não tem. Guardar as imagens fora da `main` evita pesar o repositório, mas os links dos PRs dependem dessas branches.
 
+### Repositório migrado para SHA-1
+**Data:** 2026-12-03 · **Autor:** Rodrigo (aprovado pelo Davi)
+**Decisão:** o código passa a morar num repositório novo em SHA-1, `rodrigomero/kanima` (privado, com o Davi como colaborador), com todo o histórico e as branches convertidos pelo `git fast-export | git fast-import`. O antigo `davicalheiros/Proj-Kanima` (SHA-256) fica **arquivado**, não apagado, porque os PRs #1 a #34 e os links das capturas continuam lá. A CI volta a usar o `actions/checkout`.
+**Motivo:** várias ferramentas não suportam SHA-256, entre elas a integração Git do Cloudflare Pages e o `actions/checkout`. Migrar agora, antes da publicação, evita o plano B (publicar pelo `wrangler` na CI) e remendos futuros. Os hashes dos commits mudam, então referências antigas a hash só valem no repositório arquivado.

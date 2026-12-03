@@ -19,7 +19,7 @@ Formato de cada entrada:
 - Branch `rodrigo/etapa-15-publicacao` com `app/public/_redirects` para as rotas da SPA no Cloudflare Pages. Conta na Cloudflare criada (falta verificar o e-mail).
 **Em andamento:** projeto no Cloudflare Pages; login no painel do Supabase (Site URL, redirecionamentos, senha mínima 8, troca de senha segura); SMTP próprio; teste completo na URL publicada.
 **Para o outro saber / decidir:**
-- ❓ **Decisão pendente com o Davi:** migrar o repositório para **SHA-1** (repositório novo, ex.: `davicalheiros/kanima`, com os 114 commits e 42 branches convertidos, conteúdo idêntico, testado numa cópia; o `Proj-Kanima` fica arquivado com os PRs #1 a #34) **ou** manter SHA-256 e publicar pelo plano B (CI com `wrangler`).
+- ✅ **Repositório migrado para SHA-1** (decidido com o Davi em 2026-12-03): agora é `rodrigomero/kanima`, com todo o histórico e as branches convertidos. O `davicalheiros/Proj-Kanima` fica arquivado com os PRs #1 a #34. **Para continuar:** clone de novo (`git clone git@github.com:rodrigomero/kanima.git`) e aceite o convite de colaborador. Os hashes dos commits mudaram.
 - A senha do banco da nuvem foi colada no chat do Claude: **trocar** em Project Settings → Database e guardar só no gerenciador de senhas.
 
 ## 2026-12-02 · Rodrigo · rodrigo/etapa-06 a 14 e ajustes (PRs #23 a #33)
