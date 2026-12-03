@@ -465,13 +465,6 @@
   outline-offset: 1px;
   z-index: 1;
 }
-.gradeAulaCurta {
-  flex-direction: row;
-  align-items: center;
-  gap: 6px;
-  padding-top: 2px;
-  padding-bottom: 2px;
-}
 .gradeAulaRiscada .gradeNome {
   text-decoration: line-through;
   color: var(--ink-muted);

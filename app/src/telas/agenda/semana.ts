@@ -112,11 +112,11 @@ export function resumirDia(aulas: AulaBase[]): ResumoDoDia {
   }
 }
 
-/** Horário que a grade da semana sempre mostra: das 7h às 20h. */
-export const GRADE_PADRAO = { de: 7, ate: 20 } as const
+/** Horário que a grade da semana sempre mostra: das 8h às 19h. */
+export const GRADE_PADRAO = { de: 8, ate: 19 } as const
 
 /**
- * Faixa de horas da grade da semana: sempre das 7h às 20h e, se alguma aula
+ * Faixa de horas da grade da semana: sempre das 8h às 19h e, se alguma aula
  * começar antes ou terminar depois, estende até a hora cheia que a contém.
  */
 export function faixaDaGrade(
