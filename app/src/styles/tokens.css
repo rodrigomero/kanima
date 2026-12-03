@@ -32,34 +32,29 @@
   --notice-ink: #6b3a00; /* Texto sobre notice: 7,4:1. */
   --notice-mark: #ffb74d; /* Fundo do contador de pendências no menu. O texto sobre ele é ink (9,2:1), nunca branco. */
   --scrim: rgba(38, 31, 43, 0.4); /* Fundo escurecido atrás de modais. */
+  /* Cores dos alunos: 10 cores, sem vermelho nem verde (lembram erro e aprovado). Fundos -soft 50% mais claros que os da paleta. */
   --aluno-1: var(
     --accent
   ); /* Cor de identificação do aluno 1 em chips da agenda e pontos de lista. */
-  --aluno-1-soft: var(
-    --accent-soft
-  ); /* Fundo do chip do aluno 1. Texto: ink. */
+  --aluno-1-soft: #f9f2fa; /* Fundo do chip do aluno 1. Texto: ink. */
   --aluno-2: #b45309; /* Cor de identificação do aluno 2 (5,0:1 sobre surface). */
-  --aluno-2-soft: var(--notice); /* Fundo do chip do aluno 2. Texto: ink. */
+  --aluno-2-soft: #fff0d8; /* Fundo do chip do aluno 2. Texto: ink. */
   --aluno-3: #00838f; /* Cor de identificação do aluno 3. */
-  --aluno-3-soft: var(--ok-soft); /* Fundo do chip do aluno 3. Texto: ink. */
+  --aluno-3-soft: #eafafc; /* Fundo do chip do aluno 3. Texto: ink. */
   --aluno-4: #ad1457; /* Cor de identificação do aluno 4. */
-  --aluno-4-soft: var(--plum-soft); /* Fundo do chip do aluno 4. Texto: ink. */
-  --aluno-5: var(
-    --danger
-  ); /* Cor de identificação do aluno 5. Não indica erro: o nome do aluno sempre aparece escrito. */
-  --aluno-5-soft: var(
-    --danger-soft
-  ); /* Fundo do chip do aluno 5. Texto: ink. */
-  --aluno-6: #0e7490; /* Cor de identificação do aluno 6. */
-  --aluno-6-soft: #e0f2f7; /* Fundo do chip do aluno 6. Texto: ink. */
-  --aluno-7: #a16207; /* Cor de identificação do aluno 7. */
-  --aluno-7-soft: #fbf1d6; /* Fundo do chip do aluno 7. Texto: ink. */
-  --aluno-8: #4d7c0f; /* Cor de identificação do aluno 8. */
-  --aluno-8-soft: #eaf3d9; /* Fundo do chip do aluno 8. Texto: ink. */
-  --aluno-9: #be185d; /* Cor de identificação do aluno 9. */
-  --aluno-9-soft: #fbe4ee; /* Fundo do chip do aluno 9. Texto: ink. */
-  --aluno-10: #475569; /* Cor de identificação do aluno 10. */
-  --aluno-10-soft: #e8ecf1; /* Fundo do chip do aluno 10. Texto: ink. */
+  --aluno-4-soft: #fef2f9; /* Fundo do chip do aluno 4. Texto: ink. */
+  --aluno-5: #0e7490; /* Cor de identificação do aluno 5. */
+  --aluno-5-soft: #f0f8fb; /* Fundo do chip do aluno 5. Texto: ink. */
+  --aluno-6: #a16207; /* Cor de identificação do aluno 6. */
+  --aluno-6-soft: #fdf8ea; /* Fundo do chip do aluno 6. Texto: ink. */
+  --aluno-7: #be185d; /* Cor de identificação do aluno 7. */
+  --aluno-7-soft: #fdf2f6; /* Fundo do chip do aluno 7. Texto: ink. */
+  --aluno-8: #475569; /* Cor de identificação do aluno 8. */
+  --aluno-8-soft: #f4f6f8; /* Fundo do chip do aluno 8. Texto: ink. */
+  --aluno-9: #4f46e5; /* Cor de identificação do aluno 9 (índigo). */
+  --aluno-9-soft: #f2f2fd; /* Fundo do chip do aluno 9. Texto: ink. */
+  --aluno-10: #2563eb; /* Cor de identificação do aluno 10 (azul). */
+  --aluno-10-soft: #eff5ff; /* Fundo do chip do aluno 10. Texto: ink. */
   --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.06); /* Só no cartão de login e no modal. O restante da interface usa filetes, não sombras. */
 }
 :root {

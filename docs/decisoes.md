@@ -210,3 +210,8 @@ Registro das decisões de modelagem do Kanima, com o motivo de cada uma. Novas d
 **Data:** 2026-12-03 · **Autor:** Rodrigo
 **Decisão:** o Kanima usa os ícones **Iconoir** (`iconoir-react`), de linha, com traço 1,75px e 20px, sempre ao lado do texto e escondidos dos leitores de tela. Entram no menu e no Meu perfil, nos quatro tipos de aviso e nos botões principais (Nova aula, Novo aluno, Novo horário e Registrar pagamento). Em Relatórios, o ícone é o `GraphUp`, porque o Iconoir não tem um gráfico de barras sem moldura.
 **Motivo:** escolhido pelo Rodrigo depois de comparar, numa prévia com o menu, os avisos e os botões do Kanima, sete opções: Lucide, Phosphor regular e duotone, Tabler, Heroicons, Material Symbols Rounded e Iconoir. É fino e minimalista, combina com a tipografia, e o pacote aumentou o site em só cerca de 3 KB compactados.
+
+### Cores dos alunos mais leves, sem vermelho nem verde
+**Data:** 2026-12-03 · **Autor:** Rodrigo
+**Decisão:** os fundos dos blocos de aula ficam 50% mais claros, e a cor forte (barra lateral e ponto) continua igual. Vermelho e verde saem das cores dos alunos, substituídos por índigo e azul, mantendo 10 cores (`corDoAluno` segue com `% 10`, então cada aluno mantém o número da cor que já tinha).
+**Motivo:** os fundos fortes pesavam na agenda. Vermelho e verde lembram os avisos de erro ou cancelamento e de aprovado, e um aluno pintado com essas cores parecia ter um problema ou um status.

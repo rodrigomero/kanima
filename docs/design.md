@@ -42,7 +42,7 @@ Parte de quatro cores: **lavanda** `#F3E5F5`, **pêssego** `#FFE0B2`, **ciano** 
 | `hover`, `table-head`, `row-line`, `scrim` | `#f3e5f5`, `#fbf4fc`, `#f2e8f3`, `rgba(38,31,43,.4)` | Apoio |
 | `aluno-1` a `aluno-10` (+ `-soft`) | ver abaixo | Cor de identificação de cada aluno |
 
-Cores dos alunos: 1 `accent`, 2 `#b45309`, 3 `#00838f`, 4 `#ad1457`, 5 `danger`, 6 `#0e7490`, 7 `#a16207`, 8 `#4d7c0f`, 9 `#be185d`, 10 `#475569`; fundos `-soft` na mesma ordem: `accent-soft`, `notice`, `ok-soft`, `plum-soft`, `danger-soft`, `#e0f2f7`, `#fbf1d6`, `#eaf3d9`, `#fbe4ee`, `#e8ecf1`. O nome do aluno sempre aparece escrito junto da cor.
+Cores dos alunos (10, sem vermelho nem verde, que lembram erro e aprovado): 1 `accent`, 2 `#b45309`, 3 `#00838f`, 4 `#ad1457`, 5 `#0e7490`, 6 `#a16207`, 7 `#be185d`, 8 `#475569`, 9 `#4f46e5` (índigo), 10 `#2563eb` (azul); fundos `-soft` na mesma ordem, 50% mais claros que os tons da paleta: `#f9f2fa`, `#fff0d8`, `#eafafc`, `#fef2f9`, `#f0f8fb`, `#fdf8ea`, `#fdf2f6`, `#f4f6f8`, `#f2f2fd`, `#eff5ff`. O nome do aluno sempre aparece escrito junto da cor.
 
 ## Tipografia
 
