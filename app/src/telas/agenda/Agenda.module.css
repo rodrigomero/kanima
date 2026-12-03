@@ -238,10 +238,68 @@
 .resumo:first-of-type {
   border-top: 0;
 }
+.abas {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  box-shadow: inset 0 -1px 0 var(--line);
+  margin: 0 0 10px;
+}
+.abas button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 6px 8px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.abas button:hover {
+  color: var(--ink);
+}
+.abas button:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: -2px;
+}
+.abas button.abaLigada {
+  color: var(--accent-ink);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+.contagem {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--neutral-soft);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+.abaLigada .contagem {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
 .acoes {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  /* Altura limitada: a lista rola por dentro em vez de esticar a página. */
+  max-height: min(380px, 50vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 4px;
+}
+.acoes:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
 }
 .verTodas {
   display: inline-block;
@@ -300,6 +358,146 @@
 }
 .check {
   margin-top: 14px;
+}
+/* "Só a semana": grade de horários */
+.grade {
+  display: grid;
+  grid-template-columns: 52px repeat(var(--colunas, 6), minmax(0, 1fr));
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: 8px 12px 12px 4px;
+  margin-bottom: 20px;
+}
+.gradeCanto {
+  border-bottom: 1px solid var(--line);
+}
+.gradeCabeca {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 4px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  cursor: pointer;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+.gradeCabeca:hover {
+  background: var(--hover);
+}
+.gradeCabeca:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: -2px;
+}
+.gradeCabecaSelecionada {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.gradeHoras {
+  position: relative;
+}
+.gradeRotulo {
+  height: var(--altura-da-hora);
+  box-sizing: border-box;
+  padding-right: 8px;
+  text-align: right;
+  font: var(--text-caption);
+  color: var(--ink-muted);
+  transform: translateY(-8px);
+}
+.gradeRotulo:first-child {
+  transform: none;
+}
+.gradeDia {
+  position: relative;
+  border-left: 1px solid var(--row-line);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--altura-da-hora) - 1px),
+    var(--row-line) calc(var(--altura-da-hora) - 1px),
+    var(--row-line) var(--altura-da-hora)
+  );
+}
+.gradeDiaHoje {
+  background-color: color-mix(in srgb, var(--accent-soft) 45%, transparent);
+}
+.gradeAula {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 2px;
+  overflow: hidden;
+  margin-top: 1px;
+  padding: 4px 6px;
+  border: 0;
+  border-left: 4px solid var(--c);
+  border-radius: var(--radius-sm);
+  background: var(--cs);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.gradeAula:hover {
+  filter: brightness(0.97);
+}
+.gradeAula:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 1px;
+  z-index: 1;
+}
+.gradeAulaRiscada .gradeNome {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+}
+.gradeNome {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gradeMeta {
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.gradeSelo {
+  margin-top: 2px;
+  max-width: 100%;
+}
+.gradeSelo :global(.kn-badge) {
+  font-size: 11px;
+  padding: 0 6px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* No celular a grade não cabe: "Só a semana" mostra a lista por dia. */
+.soNoCelular {
+  display: none;
+}
+@media (max-width: 700px) {
+  .grade {
+    display: none;
+  }
+  .semana.soNoCelular {
+    display: grid;
+  }
 }
 @media (max-width: 1100px) {
   .semana {

@@ -7,12 +7,28 @@ export type TomDoBadge = 'ok' | 'warn' | 'danger' | 'info' | 'plum' | 'neutral'
 
 export function Badge({
   tone = 'neutral',
+  outline,
+  icon,
   children,
 }: {
   tone?: TomDoBadge
+  /** Fundo branco com borda na cor do tom (para selos sobre fundos coloridos). */
+  outline?: boolean
+  icon?: ReactNode
   children: ReactNode
 }) {
-  return <span className={cx('kn-badge', `kn-badge--${tone}`)}>{children}</span>
+  return (
+    <span
+      className={cx(
+        'kn-badge',
+        `kn-badge--${tone}`,
+        outline && 'kn-badge--contorno',
+      )}
+    >
+      {icon}
+      {children}
+    </span>
+  )
 }
 
 /** Recebe o saldo e o limite já calculados pelo banco (view saldo_aluno). */

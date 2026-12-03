@@ -1,7 +1,9 @@
 import { instanteSP } from '../../lib/datas'
 import type { StatusDaAula } from '../../ui'
 import {
+  distribuirNaGrade,
   ehSemRegistro,
+  faixaDaGrade,
   faixaDeHoras,
   montarSemana,
   resumirDia,
@@ -159,5 +161,48 @@ describe('resumirDia', () => {
       aula('2026-12-01', '16:00', { creditos: 0.2 }),
     ])
     expect(r.creditosPrevistos).toBe(0.3)
+  })
+})
+
+describe('faixaDaGrade', () => {
+  it('da hora cheia da primeira aula até a hora em que a última termina', () => {
+    expect(
+      faixaDaGrade([
+        aula('2026-12-01', '09:30'),
+        aula('2026-12-03', '16:00', { duracao_min: 90 }),
+      ]),
+    ).toEqual({ de: 9, ate: 18 })
+  })
+
+  it('sem aulas, das 8h às 18h', () => {
+    expect(faixaDaGrade([])).toEqual({ de: 8, ate: 18 })
+  })
+})
+
+describe('distribuirNaGrade', () => {
+  it('aulas sem sobreposição ficam com a largura toda', () => {
+    const r = distribuirNaGrade([
+      aula('2026-12-01', '10:00'),
+      aula('2026-12-01', '11:00'),
+    ])
+    expect(r.map((x) => [x.inicio, x.coluna, x.colunas])).toEqual([
+      [600, 0, 1],
+      [660, 0, 1],
+    ])
+  })
+
+  it('aulas encavaladas dividem a largura e reaproveitam colunas livres', () => {
+    const r = distribuirNaGrade([
+      aula('2026-12-01', '10:00', { duracao_min: 30 }),
+      aula('2026-12-01', '10:15'),
+      aula('2026-12-01', '10:30'),
+      aula('2026-12-01', '11:30'),
+    ])
+    expect(r.map((x) => [x.inicio, x.coluna, x.colunas])).toEqual([
+      [600, 0, 2],
+      [615, 1, 2],
+      [630, 0, 2],
+      [690, 0, 1],
+    ])
   })
 })

@@ -111,3 +111,72 @@ export function resumirDia(aulas: AulaBase[]): ResumoDoDia {
     ).length,
   }
 }
+
+/**
+ * Faixa de horas da grade da semana: da hora cheia em que começa a primeira
+ * aula até a hora cheia em que termina a última (arredondada para cima). Sem
+ * aulas, das 8h às 18h.
+ */
+export function faixaDaGrade(
+  aulas: { data_hora: string; duracao_min: number | null }[],
+): { de: number; ate: number } {
+  if (aulas.length === 0) return { de: 8, ate: 18 }
+  let primeira = Infinity
+  let ultima = -Infinity
+  for (const a of aulas) {
+    const inicio = minutosDoDia(a.data_hora)
+    primeira = Math.min(primeira, inicio)
+    ultima = Math.max(ultima, inicio + (a.duracao_min ?? 60))
+  }
+  const de = Math.floor(primeira / 60)
+  return { de, ate: Math.min(24, Math.max(de + 1, Math.ceil(ultima / 60))) }
+}
+
+export interface NaGrade<T> {
+  aula: T
+  /** Minutos desde a meia-noite. */
+  inicio: number
+  fim: number
+  /** Coluna da aula entre as que se sobrepõem (0, 1, ...). */
+  coluna: number
+  /** Quantas colunas o grupo de aulas sobrepostas ocupa. */
+  colunas: number
+}
+
+/**
+ * Distribui as aulas de um dia lado a lado quando os horários se sobrepõem:
+ * cada grupo de aulas encavaladas divide a largura do dia em colunas.
+ */
+export function distribuirNaGrade<
+  T extends { data_hora: string; duracao_min: number | null },
+>(aulas: T[]): NaGrade<T>[] {
+  const itens = aulas
+    .map((aula) => {
+      const inicio = minutosDoDia(aula.data_hora)
+      return { aula, inicio, fim: inicio + (aula.duracao_min ?? 60) }
+    })
+    .sort((a, b) => a.inicio - b.inicio || a.fim - b.fim)
+  const saida: NaGrade<T>[] = []
+  let grupo: NaGrade<T>[] = []
+  let fimDoGrupo = -Infinity
+  let finsDasColunas: number[] = []
+  const fecharGrupo = () => {
+    for (const g of grupo) g.colunas = finsDasColunas.length
+    saida.push(...grupo)
+    grupo = []
+    finsDasColunas = []
+  }
+  for (const item of itens) {
+    if (item.inicio >= fimDoGrupo) {
+      fecharGrupo()
+      fimDoGrupo = item.fim
+    }
+    let coluna = finsDasColunas.findIndex((fim) => fim <= item.inicio)
+    if (coluna === -1) coluna = finsDasColunas.length
+    finsDasColunas[coluna] = item.fim
+    grupo.push({ ...item, coluna, colunas: 1 })
+    fimDoGrupo = Math.max(fimDoGrupo, item.fim)
+  }
+  fecharGrupo()
+  return saida
+}

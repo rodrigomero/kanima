@@ -20,7 +20,7 @@ import {
   minutosDoDia,
 } from '../../lib/datas'
 import { formatarCreditos } from '../../lib/numeros'
-import { AulaChip, Badge, Button, ErroDeCarga, SaldoBadge } from '../../ui'
+import { AulaChip, Button, ErroDeCarga, SaldoBadge } from '../../ui'
 import { PagamentoModal } from '../ficha/Modais'
 import {
   LinhaAniversario,
@@ -29,6 +29,8 @@ import {
 } from '../notificacoes/Linhas'
 import estilos from './Agenda.module.css'
 import { BoasVindas } from './BoasVindas'
+import { GradeDaSemana } from './GradeDaSemana'
+import { SeloDaAula } from './selo'
 import { useAgora } from './useAgora'
 import { JanelasDeAula, type JanelaDeAula } from './JanelasDeAula'
 import {
@@ -41,28 +43,9 @@ import {
   segundaDaSemana,
 } from './semana'
 
-const MAXIMO_DE_ACOES = 5
-
 type Visao = 'completa' | 'semana'
 
-function selo(aula: AulaDaAgenda, agora: Date) {
-  switch (aula.status) {
-    case 'agendada':
-      return ehSemRegistro(aula, agora) ? (
-        <Badge tone="warn">Sem registro</Badge>
-      ) : (
-        <Badge tone="info">Agendada</Badge>
-      )
-    case 'realizada':
-      return <Badge tone="ok">Realizada</Badge>
-    case 'falta_aluno':
-      return <Badge tone="warn">Falta do aluno</Badge>
-    case 'cancelada':
-      return <Badge tone="neutral">Cancelada</Badge>
-    case 'remarcada':
-      return <Badge tone="neutral">Remarcada</Badge>
-  }
-}
+type Aba = 'semRegistro' | 'saldos' | 'aniversarios'
 
 function horaFinal(aula: AulaDaAgenda): string {
   const fim = new Date(
@@ -77,6 +60,7 @@ export function Agenda() {
   const [visao, setVisao] = useState<Visao>('completa')
   const [janela, setJanela] = useState<JanelaDeAula | null>(null)
   const [pagando, setPagando] = useState<AlunoDaLista | null>(null)
+  const [abaEscolhida, setAbaEscolhida] = useState<Aba | null>(null)
   const geracaoFeita = useRef(false)
   const agora = useAgora()
   const hoje = hojeSP(agora)
@@ -121,27 +105,45 @@ export function Agenda() {
     ? `${formatarHora(primeira.data_hora)} às ${String(Math.floor(ultimaFim / 60) % 24).padStart(2, '0')}:${String(ultimaFim % 60).padStart(2, '0')}`
     : ''
 
-  // Ações necessárias: sem registro, saldo, aniversário (no máximo 5).
-  const acoes: React.ReactNode[] = [
-    ...notificacoes.semRegistro.map((a) => (
-      <LinhaSemRegistro
-        key={`aula-${a.id}`}
-        aula={a}
-        nome={alunos.get(a.aluno_id)?.nome ?? 'Aluno'}
-        onAbrir={setJanela}
-      />
-    )),
-    ...notificacoes.saldos.map((s) => (
-      <LinhaSaldo key={`saldo-${s.aluno.id}`} item={s} onPagar={setPagando} />
-    )),
-    ...notificacoes.aniversarios.map((n) => (
-      <LinhaAniversario
-        key={`aniversario-${n.aluno.id}`}
-        item={n}
-        onDispensar={() => notificacoes.dispensarAniversario(n)}
-      />
-    )),
+  // Ações necessárias: uma aba por tipo, cada uma com rolagem própria.
+  const abas: { id: Aba; rotulo: string; itens: React.ReactNode[] }[] = [
+    {
+      id: 'semRegistro',
+      rotulo: 'Sem registro',
+      itens: notificacoes.semRegistro.map((a) => (
+        <LinhaSemRegistro
+          key={`aula-${a.id}`}
+          aula={a}
+          nome={alunos.get(a.aluno_id)?.nome ?? 'Aluno'}
+          onAbrir={setJanela}
+        />
+      )),
+    },
+    {
+      id: 'saldos',
+      rotulo: 'Saldo',
+      itens: notificacoes.saldos.map((s) => (
+        <LinhaSaldo key={`saldo-${s.aluno.id}`} item={s} onPagar={setPagando} />
+      )),
+    },
+    {
+      id: 'aniversarios',
+      rotulo: 'Aniversários',
+      itens: notificacoes.aniversarios.map((n) => (
+        <LinhaAniversario
+          key={`aniversario-${n.aluno.id}`}
+          item={n}
+          onDispensar={() => notificacoes.dispensarAniversario(n)}
+        />
+      )),
+    },
   ]
+  const totalDeAcoes = abas.reduce((t, a) => t + a.itens.length, 0)
+  // Sem escolha do usuário, abre a primeira aba que tem algo.
+  const aba =
+    abaEscolhida ?? abas.find((a) => a.itens.length > 0)?.id ?? 'semRegistro'
+  const abaAtual = abas.find((a) => a.id === aba) ?? abas[0]!
+  const nomes = new Map(notificacoes.alunos.map((a) => [a.id, a.nome]))
 
   return (
     <>
@@ -201,7 +203,10 @@ export function Agenda() {
 
       <section
         aria-label="Semana"
-        className={estilos.semana}
+        className={[
+          estilos.semana,
+          visao === 'semana' ? estilos.soNoCelular : '',
+        ].join(' ')}
         style={{ '--colunas': semana.length } as React.CSSProperties}
       >
         {semana.map((d) => {
@@ -253,6 +258,20 @@ export function Agenda() {
           )
         })}
       </section>
+
+      {visao === 'semana' && (
+        <GradeDaSemana
+          semana={semana}
+          hoje={hoje}
+          dia={dia}
+          agora={agora}
+          nomes={nomes}
+          onAbrirDia={(data) => {
+            irPara(data)
+            setVisao('completa')
+          }}
+        />
+      )}
 
       {visao === 'completa' && (
         <div className={estilos.baixo}>
@@ -328,21 +347,54 @@ export function Agenda() {
                   oQue="as ações"
                   consultas={notificacoes.consultas}
                 />
-              ) : acoes.length === 0 ? (
+              ) : totalDeAcoes === 0 ? (
                 <div className={estilos.vazio}>
                   {notificacoes.carregando
                     ? 'Carregando…'
                     : 'Nenhuma ação necessária.'}
                 </div>
               ) : (
-                <div className={estilos.acoes}>
-                  {acoes.slice(0, MAXIMO_DE_ACOES)}
-                </div>
-              )}
-              {acoes.length > 0 && (
-                <Link to="/notificacoes" className={estilos.verTodas}>
-                  Ver todas ({acoes.length})
-                </Link>
+                <>
+                  <div
+                    className={estilos.abas}
+                    role="tablist"
+                    aria-label="Tipos de ação"
+                  >
+                    {abas.map((a) => (
+                      <button
+                        key={a.id}
+                        type="button"
+                        role="tab"
+                        id={`aba-${a.id}`}
+                        aria-selected={a.id === aba}
+                        aria-controls="painel-de-acoes"
+                        className={a.id === aba ? estilos.abaLigada : undefined}
+                        onClick={() => setAbaEscolhida(a.id)}
+                      >
+                        {a.rotulo}
+                        <span className={estilos.contagem}>
+                          {a.itens.length}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                  <div
+                    id="painel-de-acoes"
+                    role="tabpanel"
+                    aria-labelledby={`aba-${aba}`}
+                    tabIndex={0}
+                    className={estilos.acoes}
+                  >
+                    {abaAtual.itens.length === 0 ? (
+                      <div className={estilos.vazio}>Nada por aqui.</div>
+                    ) : (
+                      abaAtual.itens
+                    )}
+                  </div>
+                  <Link to="/notificacoes" className={estilos.verTodas}>
+                    Ver todas ({totalDeAcoes})
+                  </Link>
+                </>
               )}
             </section>
           </aside>
@@ -425,7 +477,7 @@ function CartaoDaAula({
           </div>
         )}
       </div>
-      {selo(aula, agora)}
+      <SeloDaAula aula={aula} agora={agora} />
       {abertas && (
         <div className={estilos.botoes}>
           <Button
