@@ -13,6 +13,7 @@
     "test:watch": "vitest",
     "format": "prettier --write .",
     "seed:demo": "tsx scripts/seed-demo.ts",
+    "seed:nuvem": "bash scripts/seed-nuvem.sh",
     "db:reset": "bash scripts/db-reset.sh",
     "e2e": "playwright test",
     "test:integracao": "vitest run --config vitest.integracao.config.ts",

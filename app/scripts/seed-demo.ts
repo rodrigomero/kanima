@@ -1,5 +1,7 @@
-// Dados de demonstração do Kanima (só para o Supabase LOCAL).
-// Uso: veja "Dados de demonstração" no README da raiz.
+// Dados de demonstração do Kanima.
+// Local (padrão): conta davi / demo1234. Uso: veja "Dados de demonstração" no README da raiz.
+// Nuvem (conta de teste): SEED_NUVEM=1 com SEED_USUARIO, SEED_EMAIL e SEED_SENHA obrigatórios,
+// para nunca criar na nuvem uma conta com a senha conhecida da demonstração.
 import { createClient } from '@supabase/supabase-js'
 import { TZDate } from '@date-fns/tz'
 import { addDays, format, subDays, subYears } from 'date-fns'
@@ -16,10 +18,26 @@ function falhar(msg: string): never {
 }
 
 const host = new URL(URL_API).hostname
-if (host !== 'localhost' && host !== '127.0.0.1') {
+const local = host === 'localhost' || host === '127.0.0.1'
+const nuvem = process.env.SEED_NUVEM === '1'
+if (!local && !nuvem) {
   falhar(
-    `O seed só roda no Supabase local (localhost ou 127.0.0.1). URL recebida: ${URL_API}`,
+    `O seed só roda no Supabase local (localhost ou 127.0.0.1). URL recebida: ${URL_API}. Para criar uma conta de teste na nuvem, use SEED_NUVEM=1 (veja o README).`,
   )
+}
+const USUARIO = process.env.SEED_USUARIO ?? (nuvem ? '' : 'davi')
+const EMAIL = process.env.SEED_EMAIL ?? (nuvem ? '' : 'davi@exemplo.com')
+const SENHA = process.env.SEED_SENHA ?? (nuvem ? '' : 'demo1234')
+const NOME = process.env.SEED_NOME ?? 'Davi'
+if (!USUARIO || !EMAIL || !SENHA) {
+  falhar('Na nuvem, defina SEED_USUARIO, SEED_EMAIL e SEED_SENHA.')
+}
+if (!/^[A-Za-z0-9]+$/.test(USUARIO)) {
+  falhar('SEED_USUARIO deve ter só letras e números.')
+}
+if (SENHA.length < 8) falhar('SEED_SENHA deve ter pelo menos 8 caracteres.')
+if (nuvem && SENHA === 'demo1234') {
+  falhar('Na nuvem, não use a senha da demonstração local.')
 }
 if (!CHAVE_PUBLICA || !CHAVE_SERVICO) {
   falhar(
@@ -75,21 +93,21 @@ async function ok<T>(
 
 // ---------- usuário ----------
 const criado = await admin.auth.admin.createUser({
-  email: 'davi@exemplo.com',
-  password: 'demo1234',
+  email: EMAIL,
+  password: SENHA,
   email_confirm: true,
-  user_metadata: { nome: 'Davi', usuario: 'davi' },
+  user_metadata: { nome: NOME, usuario: USUARIO },
 })
 if (criado.error) {
   falhar(
-    `Não foi possível criar o usuário davi (${criado.error.message}). Se ele já existe, rode "supabase db reset" antes.`,
+    `Não foi possível criar o usuário ${USUARIO} (${criado.error.message}). Se ele já existe, rode "supabase db reset" antes (local) ou escolha outro usuário (nuvem).`,
   )
 }
 await ok(
   db.auth
-    .signInWithPassword({ email: 'davi@exemplo.com', password: 'demo1234' })
+    .signInWithPassword({ email: EMAIL, password: SENHA })
     .then((r) => ({ data: r.data, error: r.error })),
-  'Entrar como davi',
+  `Entrar como ${USUARIO}`,
 )
 
 // ---------- responsáveis ----------
@@ -380,4 +398,8 @@ for (const [id, [nome, esperado]] of Object.entries(esperados)) {
   console.log(`  ${bateu ? '✔' : '✖'} ${nome}: ${lido} (esperado ${esperado})`)
 }
 if (divergiu) falhar('Algum saldo não bateu com a tabela do plano.')
-console.log('\nSeed concluído. Entre com davi / demo1234.')
+console.log(
+  nuvem
+    ? `\nSeed concluído. Entre com o usuário ${USUARIO} e a senha que você escolheu.`
+    : '\nSeed concluído. Entre com davi / demo1234.',
+)

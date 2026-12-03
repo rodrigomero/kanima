@@ -98,7 +98,9 @@ export SUPABASE_SERVICE_ROLE_KEY=$(supabase status -o env | grep '^SERVICE_ROLE_
 npm run seed:demo
 ```
 
-O seed imprime os cinco saldos e falha se algum não bater. A chave de serviço só é usada por esse script e pelas Edge Functions, nunca pelo front.
+O seed imprime os cinco saldos e falha se algum não bater.
+
+**Conta de teste na nuvem** (app publicado em https://kanima.pages.dev): `cd app && npm run seed:nuvem` cria no Supabase da nuvem uma conta com os mesmos dados da demonstração. Ele pede usuário, e-mail (não precisa existir) e senha, que não aparece na tela e não fica salva, e precisa de `supabase login`. Na nuvem a senha `demo1234` é recusada. A chave de serviço só é usada por esse script e pelas Edge Functions, nunca pelo front.
 
 Teste de integração do login (precisa do banco, das funções servidas e do seed, com as variáveis acima exportadas): `npm run test:integracao`.
 
