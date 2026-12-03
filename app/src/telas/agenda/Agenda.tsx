@@ -220,10 +220,10 @@ export function Agenda() {
                 className={estilos.cabecaDoDia}
                 aria-current={ehHoje ? 'date' : undefined}
                 aria-pressed={selecionado}
-                aria-label={`Ver ${formatarDiaLongo(d.data)}`}
+                aria-label={`${ehHoje ? `${nome} · hoje` : nome} ${Number(d.data.slice(8, 10))}, ver ${formatarDiaLongo(d.data)}`}
                 onClick={() => irPara(d.data)}
               >
-                <span>{ehHoje ? `${nome} · hoje` : nome}</span>
+                <span>{ehHoje ? `${nome} · hoje` : nome}</span>{' '}
                 <span className={estilos.numero}>
                   {Number(d.data.slice(8, 10))}
                 </span>

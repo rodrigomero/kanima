@@ -13,7 +13,10 @@ export function Steps({ steps }: { steps: Passo[] }) {
   const feitos = steps.filter((s) => s.done).length
   return (
     <div className="kn-steps">
-      <Progress value={steps.length ? feitos / steps.length : 0} />
+      <Progress
+        value={steps.length ? feitos / steps.length : 0}
+        label="Progresso do guia"
+      />
       {steps.map((s) => (
         <div key={s.title} className={cx('kn-step', s.done && 'kn-step--done')}>
           <span className="kn-step__dot" aria-hidden="true">

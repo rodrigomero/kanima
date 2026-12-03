@@ -195,7 +195,9 @@ export function Horarios() {
                   <th className="kn-r">Créditos</th>
                   <th>Vigência</th>
                   <th className="kn-r">Aulas futuras</th>
-                  <th />
+                  <th>
+                    <span className="kn-sr-only">Ações</span>
+                  </th>
                 </tr>
               </thead>
               <tbody>
