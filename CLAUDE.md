@@ -19,9 +19,12 @@ Nome escolhido entre ~90 opções (finalistas citadas: Prumo, Cadência, Lumio, 
 - Projeto feito em **dupla: Davi e Rodrigo**, cada um com sua própria conta Claude e seu computador.
 - **O repositório no GitHub é a fonte única da verdade.** Este `CLAUDE.md` e a pasta `docs/` são o contexto compartilhado — a conversa e a memória de cada Claude **não** são compartilhadas entre eles.
 - Toda decisão nova ou alterada **precisa ser registrada** em [`docs/decisoes.md`](./docs/decisoes.md) (e aqui, se for importante) e commitada, para o outro receber no próximo `git pull`.
-- Fluxo de git: cada um trabalha em **sua branch**, abre **pull request**, o outro revisa. Nada direto na `main`.
+- Fluxo de git com **`dev` e `main`** (2026-12-04):
+  - `dev` é a branch padrão, onde o trabalho se junta. Cada tarefa sai da `dev` numa branch `<nome-do-dev>/<assunto>` e volta por **pull request para a `dev`**; o outro revisa.
+  - `main` é o que está no ar: só recebe a `dev` por um PR `dev` → `main` quando a dupla decide publicar.
+  - Nada direto na `dev` nem na `main`.
 - **Commits com gitmoji** no começo da mensagem, em português: `📝 docs:` documentação, `✨ feat:` funcionalidade nova, `🐛 fix:` correção, `♻️ refactor:` refatoração, `🗃️ db:` banco de dados, `🎨 style:` visual/telas, `✅ test:` testes, `🔧 chore:` configuração.
-- **Antes de começar qualquer tarefa:** `git pull` e leia este arquivo.
+- **Antes de começar qualquer tarefa:** `git pull` na `dev` e leia este arquivo.
 - **Telas:** toda tela nova ou mudança visual é conferida no navegador em 1366×768, 1920×1080, 1024×768 e 375×812 antes do PR (seção 6.1 do plano).
 
 ### 🧠 Contexto compartilhado: regras para o Claude
@@ -82,7 +85,7 @@ Lista completa com o motivo de cada uma em [`docs/decisoes.md`](./docs/decisoes.
 - Um único responsável pagador por aluno (FK simples, sem tabela de vínculo).
 - UUID + Row Level Security no PostgreSQL.
 - Aulas recorrentes: tabela **Horário** (regra semanal por aluno) gera aulas `agendada` nas próximas 4 semanas; aulas da série são canceladas, nunca apagadas.
-- **Stack:** Supabase (Postgres + Auth + Storage + Edge Functions) + Vite + React + TypeScript. Login via Supabase Auth, comprovantes no Supabase Storage, regras críticas em funções SQL. Front hospedado na Cloudflare Pages (gratuito, a revisar antes do lançamento) em https://kanima.pages.dev, publicado a cada merge na `main`; Supabase na região São Paulo.
+- **Stack:** Supabase (Postgres + Auth + Storage + Edge Functions) + Vite + React + TypeScript. Login via Supabase Auth, comprovantes no Supabase Storage, regras críticas em funções SQL. Front hospedado na Cloudflare Pages (gratuito, a revisar antes do lançamento) em https://kanima.pages.dev, publicado a cada merge na `main` (a `dev` tem prévia em https://dev.kanima.pages.dev); Supabase na região São Paulo.
 - **Visual:** sistema de design em [`docs/design.md`](./docs/design.md): paleta lavanda, pêssego, ciano e rosa com fundo creme `#FFF7EE`; botão principal roxo claro `#AB47BC` (texto branco) e roxo escuro `#7B1FA2` para texto, links e foco; estado bom em teal. Agenda na variação C; Ficha do aluno com coluna do perfil e a aba Aulas aberta primeiro (2026-12-03). Ícones **Iconoir** (linha, 20px, sempre com texto).
 - **Repositório:** migrado para SHA-1 em [`rodrigomero/kanima`](https://github.com/rodrigomero/kanima) (2026-12-03); o antigo `davicalheiros/Proj-Kanima` (SHA-256) fica arquivado, só para consultar os PRs #1 a #34.
 - **Foco atual: construir e solidificar a aplicação.** O app está no ar em https://kanima.pages.dev só para a dupla testar; o lançamento (SMTP próprio, domínio, proteção contra tentativas de senha, apagar contas de teste) fica para depois, no [`docs/backlog.md`](./docs/backlog.md). **Não lembrar desses itens a cada sessão.**
