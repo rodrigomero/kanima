@@ -17,6 +17,6 @@ Objetivo: tudo o que o outro dev precisa saber desta sessão tem que estar commi
    - Não altere `docs/banco.md` sem confirmação explícita do usuário.
 3. **Mostre o diff** dos docs e peça confirmação.
 4. **Commite** depois do OK:
-   - se a branch atual for `main`, crie antes uma branch `<nome-do-dev>/<assunto>` (nada vai direto na `main`);
+   - se a branch atual for `dev` ou `main`, crie antes uma branch `<nome-do-dev>/<assunto>` a partir da `dev` (nada vai direto na `dev` nem na `main`);
    - mensagem em português, no formato `docs: ...`, `feat: ...` etc.
-5. **Pergunte** se pode dar `git push` e abrir o pull request com `gh pr create` para o outro revisar. Faça só com o sim do usuário.
+5. **Pergunte** se pode dar `git push` e abrir o pull request **para a `dev`** com `gh pr create --base dev` para o outro revisar. Faça só com o sim do usuário.

@@ -14,8 +14,9 @@ Rode os checks dos passos 1 a 3 em paralelo quando puder, e mostre o resultado n
 
 - `git fetch origin --prune`, `git branch --show-current` e `git status --porcelain`.
 - Mudanças não commitadas: mostre os arquivos e pergunte o que fazer (commitar, guardar com `git stash`, descartar). **Nunca descartar sem confirmação.**
-- Quantos commits a branch atual e a `main` local estão atrás de `origin/main` (`git rev-list --count`).
-- Se a branch atual já foi mergeada (`gh pr list --state merged --head <branch>`), sugira voltar para a `main` e dar `git pull --ff-only`.
+- Quantos commits a branch atual e a `dev` local estão atrás de `origin/dev` (`git rev-list --count`).
+- Se a branch atual já foi mergeada (`gh pr list --state merged --head <branch>`), sugira voltar para a `dev` e dar `git pull --ff-only`.
+- Quantos commits a `dev` tem que ainda não foram para a `main` (`git rev-list --count origin/main..origin/dev`): é o que vai na próxima publicação.
 - PRs abertos: `gh pr list --state open --json number,title,author,isDraft,reviewDecision,statusCheckRollup`. Destaque os que **esperam a revisão deste dev** (abertos pelo outro) e os com CI vermelho.
 
 ## 2. Ambiente
@@ -40,4 +41,4 @@ Pergunte se quer rodar a checagem rápida em `app/`: `npm run lint`, `npx tsc -b
 
 1. Tabela dos checks, com o comando para resolver cada ⚠️/❌.
 2. **Lista numerada do que fazer, por prioridade**: PRs para revisar, pendências do `progresso.md`, decisões em aberto do `CLAUDE.md` e próximo trabalho. **Não incluir** os itens de "Antes do lançamento" do `docs/backlog.md`.
-3. Pergunte por qual item começar. Ao começar, crie a branch `<nome-do-dev>/<assunto>` a partir da `main` atualizada (nada direto na `main`).
+3. Pergunte por qual item começar. Ao começar, crie a branch `<nome-do-dev>/<assunto>` a partir da `dev` atualizada (nada direto na `dev` nem na `main`).
