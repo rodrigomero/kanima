@@ -21,6 +21,14 @@ Hoje o foco é **construir e solidificar a aplicação** (decisão de 2026-12-03
 - A preparação dos e2e não detecta quando o `supabase functions serve` está parado.
 - A contagem de "Aulas futuras" fica limitada a 1000 aulas pelo limite da API.
 
+## 🗳️ Ideias para discutir (sem decisão)
+
+- **Notificações fora do menu** (Rodrigo, 2026-12-03). Tirar o item "Notificações" do menu e a página, e abrir as notificações de qualquer tela. Prévia em `docs/ideias/notificacoes.png` (e `.html`):
+  - **A · Botão flutuante + gaveta lateral:** botão redondo no canto inferior direito, com contador; abre uma gaveta à direita com as abas e os botões completos. Pode cobrir botões no canto da tela.
+  - **B · Botão flutuante + balão:** o mesmo botão abre um balão compacto, sem escurecer a tela; botões resumidos.
+  - **C · Sino no topo + balão:** sino fixo no canto superior direito, que abre o balão para baixo; não cobre o conteúdo, mas divide o topo com os botões de cada tela.
+  - Junto: o cartão "Ações necessárias" da Agenda fica repetido. Manter (pendências visíveis sem clicar) ou remover (mais espaço para o dia)?
+
 ## 💡 Fora do escopo do MVP (decidir com o Davi antes)
 
 Lista completa na seção 8 de `docs/plano-implementacao.md`. Destaques: versão de celular desenhada, relatórios além do de diferença, bot de WhatsApp.

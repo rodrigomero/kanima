@@ -93,6 +93,7 @@ Lista completa com o motivo de cada uma em [`docs/decisoes.md`](./docs/decisoes.
 - Versão de celular desenhada (hoje só o responsivo básico da Etapa 14).
 - Formato e conteúdo dos relatórios além do relatório de diferença.
 - Bot de WhatsApp (plano futuro): API oficial da Meta ou não oficial.
+- Notificações fora do menu (botão flutuante ou sino) e se o cartão "Ações necessárias" da Agenda continua: três ideias em [`docs/ideias/notificacoes.png`](./docs/ideias/notificacoes.png), detalhe no [`docs/backlog.md`](./docs/backlog.md).
 
 ## 📚 Documentação detalhada
 
