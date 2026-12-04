@@ -14,7 +14,7 @@ export type JanelaDeAula =
     }
   | { tipo: 'nova'; dia: string; alunoId?: string }
 
-export interface JanelasDeAulaProps {
+interface JanelasDeAulaProps {
   janela: JanelaDeAula | null
   onClose: () => void
   /** Abre outra janela (a de "Registrar nessa aula"). */

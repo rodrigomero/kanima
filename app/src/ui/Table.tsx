@@ -6,7 +6,7 @@ export interface ColunaDeTabela {
   align?: 'right'
 }
 
-export interface TableProps<L extends Record<string, ReactNode>> {
+interface TableProps<L extends Record<string, ReactNode>> {
   columns: ColunaDeTabela[]
   rows: L[]
   onRowClick?: (linha: L) => void

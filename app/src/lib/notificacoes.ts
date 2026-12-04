@@ -6,7 +6,7 @@ import {
 } from './datas'
 import { formatarCreditos } from './numeros'
 
-export const DIAS_DE_ANTECEDENCIA = 7
+const DIAS_DE_ANTECEDENCIA = 7
 
 export interface AlunoParaAviso {
   id: string
@@ -18,7 +18,7 @@ export interface AlunoParaAviso {
   temas_interesses: string | null
 }
 
-export type TomDoSaldoParaCobrar = 'danger' | 'pending'
+type TomDoSaldoParaCobrar = 'danger' | 'pending'
 
 export interface SaldoParaCobrar<T> {
   aluno: T

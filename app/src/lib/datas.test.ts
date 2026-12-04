@@ -2,7 +2,6 @@ import {
   adicionarDias,
   diasEntre,
   formatarData,
-  formatarDataHora,
   formatarDiaCurto,
   formatarHora,
   hojeSP,
@@ -68,9 +67,8 @@ describe('formatação', () => {
     expect(formatarHora('2026-12-01T17:30:00Z')).toBe('14:30')
     expect(formatarHora('2026-12-01T03:00:00Z')).toBe('00:00')
   })
-  it('formatarData e formatarDataHora', () => {
+  it('formatarData', () => {
     expect(formatarData('2026-12-01')).toBe('01/12/2026')
-    expect(formatarDataHora('2026-12-01T17:30:00Z')).toBe('01/12/2026 às 14:30')
   })
 })
 

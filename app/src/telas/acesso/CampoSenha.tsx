@@ -1,7 +1,7 @@
 import { forwardRef, useId, useState, type InputHTMLAttributes } from 'react'
 import estilos from './CampoSenha.module.css'
 
-export interface CampoSenhaProps extends Omit<
+interface CampoSenhaProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
   'type'
 > {

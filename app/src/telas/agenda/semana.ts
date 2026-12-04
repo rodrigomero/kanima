@@ -2,11 +2,24 @@ import {
   adicionarDias,
   dataDoInstante,
   formatarDiaMes,
+  formatarHora,
   inicioDaSemana,
   minutosDoDia,
 } from '../../lib/datas'
 import { somarCreditos } from '../../lib/numeros'
 import type { StatusDaAula } from '../../ui'
+
+/** "15:00": hora em que a aula termina (sem duração, conta 60 min). */
+export function horaFinal(aula: {
+  data_hora: string
+  duracao_min: number | null
+}): string {
+  return formatarHora(
+    new Date(
+      new Date(aula.data_hora).getTime() + (aula.duracao_min ?? 60) * 60_000,
+    ),
+  )
+}
 
 /** O mínimo que a agenda precisa de uma aula para montar a semana e o dia. */
 export interface AulaBase {
@@ -89,7 +102,7 @@ export function rotuloDaHora(hora: number): string {
   return `${String(hora).padStart(2, '0')}:00`
 }
 
-export interface ResumoDoDia {
+interface ResumoDoDia {
   aulas: number
   creditosPrevistos: number
   registradas: number
@@ -113,7 +126,7 @@ export function resumirDia(aulas: AulaBase[]): ResumoDoDia {
 }
 
 /** Horário que a grade da semana sempre mostra: das 8h às 19h. */
-export const GRADE_PADRAO = { de: 8, ate: 19 } as const
+const GRADE_PADRAO = { de: 8, ate: 19 } as const
 
 /**
  * Faixa de horas da grade da semana: sempre das 8h às 19h e, se alguma aula
@@ -132,7 +145,7 @@ export function faixaDaGrade(
   return { de, ate: Math.min(24, ate) }
 }
 
-export interface NaGrade<T> {
+interface NaGrade<T> {
   aula: T
   /** Minutos desde a meia-noite. */
   inicio: number

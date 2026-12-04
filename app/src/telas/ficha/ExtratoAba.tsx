@@ -13,7 +13,7 @@ import {
 import estilos from './Ficha.module.css'
 import { useVerComprovante } from './useVerComprovante'
 
-export interface ExtratoAbaProps {
+interface ExtratoAbaProps {
   alunoId: string
   onAjuste: () => void
   onEstornar: (lancamento: LinhaDoExtrato) => void

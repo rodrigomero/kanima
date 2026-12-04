@@ -3,9 +3,9 @@ import { supabase } from '../lib/supabase'
 import type { Database } from '../types/database'
 import type { LinhaDoExtrato } from './ficha'
 
-export type LinhaDeDiferenca =
+type LinhaDeDiferenca =
   Database['public']['Functions']['relatorio_diferenca']['Returns'][number]
-export type LinhaDeReceita =
+type LinhaDeReceita =
   Database['public']['Functions']['receita_mensal']['Returns'][number]
 
 /** Totais do período. Vêm do banco (funções de relatório), nunca somados no front. */
@@ -15,7 +15,7 @@ export interface TotaisDePagamentos {
   diferenca: number
 }
 
-export const chavesDeRelatorios = {
+const chavesDeRelatorios = {
   pagamentos: (inicio: string, fim: string, alunoId: string) =>
     ['pagamentos', inicio, fim, alunoId] as const,
   totais: (inicio: string, fim: string, alunoId: string) =>

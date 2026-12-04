@@ -1,14 +1,13 @@
+import { DIAS_DA_SEMANA } from '../../lib/datas'
 import { formatarCreditos } from '../../lib/numeros'
-
-const DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
 
 /** "Qua" (0 = domingo). */
 export function nomeDoDia(dia: number): string {
-  return DIAS[dia] ?? ''
+  return DIAS_DA_SEMANA[dia] ?? ''
 }
 
 /** Minutos desde a meia-noite de "16:30" (ou "16:30:00"). */
-export function emMinutos(hora: string): number {
+function emMinutos(hora: string): number {
   const [h = 0, m = 0] = hora.split(':').map(Number)
   return h * 60 + m
 }
@@ -91,7 +90,7 @@ export function textoDosCreditosSugeridos(duracaoMin: number): string {
   return formatarCreditos(sugerirCreditosDaDuracao(duracaoMin))
 }
 
-export interface AulaAgendada {
+interface AulaAgendada {
   horario_id: string
   data_hora: string
 }

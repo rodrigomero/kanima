@@ -8,7 +8,7 @@ import {
 } from 'react'
 import { ToastContexto } from './toast-contexto'
 
-export const DURACAO_DO_TOAST_MS = 4000
+const DURACAO_DO_TOAST_MS = 4000
 
 export function Toast({ children }: { children: ReactNode }) {
   return (

@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
 
-export interface ToastApi {
+interface ToastApi {
   /** Mostra uma mensagem que some sozinha após 4 segundos. */
   mostrar: (mensagem: string) => void
 }

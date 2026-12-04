@@ -28,7 +28,7 @@ import {
 
 const ORDEM_DOS_DIAS = [1, 2, 3, 4, 5, 6, 0]
 
-export interface HorarioModalProps {
+interface HorarioModalProps {
   /** Horário em edição; ausente = novo horário. */
   horario?: HorarioDaLista
   alunosAtivos: AlunoDaLista[]

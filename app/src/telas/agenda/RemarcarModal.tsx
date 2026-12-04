@@ -19,7 +19,7 @@ import {
 } from './motivos'
 import type { JanelaDaAulaProps } from './RealizadaModal'
 
-export const MSG_NOVA_DATA = 'Informe a nova data e a nova hora.'
+const MSG_NOVA_DATA = 'Informe a nova data e a nova hora.'
 
 /** "Remarcar": nova data e hora, quem pediu, motivo e detalhe. */
 export function RemarcarModal({

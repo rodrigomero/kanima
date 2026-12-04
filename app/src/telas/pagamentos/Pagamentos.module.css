@@ -68,10 +68,6 @@
 .tabela {
   overflow-x: auto;
 }
-.sub {
-  font: var(--text-caption);
-  color: var(--ink-muted);
-}
 .estornado {
   color: var(--ink-muted);
 }
@@ -119,10 +115,6 @@
   line-height: 16px;
   font-weight: 400;
   color: var(--ink-muted);
-}
-.total td {
-  border-top: 2px solid var(--line);
-  font-weight: 700;
 }
 .oculto {
   position: absolute;

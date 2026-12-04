@@ -2,9 +2,9 @@
 // as contas de dinheiro usam os auxiliares em centésimos de numeros.ts.
 import { formatarReais, subtrairCreditos } from './numeros'
 
-export type SentidoDaDiferenca = 'abaixo' | 'acima' | 'igual'
+type SentidoDaDiferenca = 'abaixo' | 'acima' | 'igual'
 
-export interface DiferencaTextual {
+interface DiferencaTextual {
   sentido: SentidoDaDiferenca
   /** "−R$ 20,00", "+R$ 20,00" ou "R$ 0,00". */
   valor: string

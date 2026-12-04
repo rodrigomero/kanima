@@ -81,7 +81,7 @@ export function lerMotivo(
   }
 }
 
-export const DIAS_PARA_AVISO = 60
+const DIAS_PARA_AVISO = 60
 
 /** Dias entre a data da aula e hoje (positivo = no passado). */
 export function diasAtras(dataDaAula: string, hoje: string): number {

@@ -4,14 +4,13 @@ import { lerDecimal } from '../../lib/numeros'
 
 const texto = z.string().trim()
 
-export const MSG_VALOR_PAGO = 'Informe o valor pago (maior que zero).'
+const MSG_VALOR_PAGO = 'Informe o valor pago (maior que zero).'
 export const MSG_CREDITOS =
   'Informe quantos créditos o pagamento vale (maior que zero).'
 export const MSG_DATA = 'Informe a data.'
-export const MSG_DATA_FUTURA = 'A data não pode ser no futuro.'
-export const MSG_AJUSTE =
-  'Informe os créditos (diferente de zero, use − para tirar).'
-export const MSG_MOTIVO = 'Informe o motivo do ajuste.'
+const MSG_DATA_FUTURA = 'A data não pode ser no futuro.'
+const MSG_AJUSTE = 'Informe os créditos (diferente de zero, use − para tirar).'
+const MSG_MOTIVO = 'Informe o motivo do ajuste.'
 
 const positivo = (mensagem: string) =>
   texto.refine((v) => {

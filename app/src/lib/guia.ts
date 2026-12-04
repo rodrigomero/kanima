@@ -7,7 +7,7 @@ export interface ProgressoDoGuia {
   visitouPerfil: boolean
 }
 
-export type ChaveDoPasso = keyof ProgressoDoGuia
+type ChaveDoPasso = keyof ProgressoDoGuia
 
 export const PASSOS_DO_GUIA: {
   chave: ChaveDoPasso

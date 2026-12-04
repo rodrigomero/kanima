@@ -9,7 +9,7 @@ import estilos from './Horarios.module.css'
 import { esquemaEncerrar, type DadosDoEncerramento } from './esquemas'
 import { nomeDoDia } from './regras'
 
-export interface EncerrarModalProps {
+interface EncerrarModalProps {
   horario: HorarioDaLista
   /** Quantas aulas agendadas do horário caem depois da data escolhida. */
   contarCanceladas: (ultima: string) => number

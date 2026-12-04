@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import { ESPERA_USUARIO_MS, REGRA_USUARIO } from './esquemas'
 
-export type Disponibilidade = 'verificando' | 'disponivel' | 'em_uso' | null
+type Disponibilidade = 'verificando' | 'disponivel' | 'em_uso' | null
 
 /**
  * Resultado da checagem de disponibilidade a partir do que foi consultado.

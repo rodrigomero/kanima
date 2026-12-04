@@ -1,6 +1,6 @@
 import type { Database } from '../../types/database'
 
-export type TipoDeLancamento = Database['public']['Enums']['tipo_lancamento']
+type TipoDeLancamento = Database['public']['Enums']['tipo_lancamento']
 export type FiltroDoExtrato = 'tudo' | 'aulas' | 'pagamentos' | 'estornos'
 
 export const FILTROS_DO_EXTRATO: { valor: FiltroDoExtrato; rotulo: string }[] =

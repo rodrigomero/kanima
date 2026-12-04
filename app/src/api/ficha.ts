@@ -5,13 +5,14 @@ import {
   useQueryClient,
 } from '@tanstack/react-query'
 import { supabase } from '../lib/supabase'
+import { lerSaldo } from './saldo'
 import { limitesDoMes } from '../lib/datas'
 import type { Database } from '../types/database'
 import type { Responsavel } from './alunos'
 import { tiposDoFiltro, type FiltroDoExtrato } from '../telas/ficha/extrato'
 
 type LinhaAluno = Database['public']['Tables']['aluno']['Row']
-export type Horario = Database['public']['Tables']['horario']['Row']
+type Horario = Database['public']['Tables']['horario']['Row']
 export type Aula = Database['public']['Tables']['aula']['Row']
 export type LinhaDoExtrato = Database['public']['Views']['extrato_aluno']['Row']
 
@@ -23,9 +24,9 @@ export interface FichaDoAluno extends LinhaAluno {
   saldo: number
 }
 
-export const TAMANHO_DA_PAGINA = 20
+const TAMANHO_DA_PAGINA = 20
 
-export const chavesDaFicha = {
+const chavesDaFicha = {
   alunos: ['alunos'] as const,
   ficha: (id: string) => ['alunos', 'ficha', id] as const,
   resumoDoMes: (id: string, inicio: string) =>
@@ -62,7 +63,7 @@ export function useFicha(id: string | undefined) {
   })
 }
 
-export interface ResumoDoMes {
+interface ResumoDoMes {
   aulasRealizadas: number
   faltas: number
   pagamentos: number
@@ -167,7 +168,7 @@ const TIPOS_DE_COMPROVANTE = [
   'image/heic',
   'application/pdf',
 ]
-export const TAMANHO_MAXIMO_DO_COMPROVANTE = 5 * 1024 * 1024
+const TAMANHO_MAXIMO_DO_COMPROVANTE = 5 * 1024 * 1024
 
 /** Mensagem de erro se o arquivo não serve de comprovante; senão, `null`. */
 export function validarComprovante(arquivo: File): string | null {
@@ -181,7 +182,7 @@ export function validarComprovante(arquivo: File): string | null {
 }
 
 /** `<professor_id>/<uuid>.<extensão>`, como manda a regra do bucket. */
-export function caminhoDoComprovante(
+function caminhoDoComprovante(
   professorId: string,
   nomeDoArquivo: string,
 ): string {
@@ -191,7 +192,7 @@ export function caminhoDoComprovante(
   return `${professorId}/${crypto.randomUUID()}${sufixo}`
 }
 
-export interface NovoPagamento {
+interface NovoPagamento {
   alunoId: string
   valorPago: number
   creditos: number
@@ -227,17 +228,6 @@ export function useRegistrarPagamento() {
     },
     onSuccess: invalidar,
   })
-}
-
-/** Saldo atual do aluno, lido da view `saldo_aluno` (nunca calculado no front). */
-async function lerSaldo(alunoId: string): Promise<number> {
-  const { data, error } = await supabase
-    .from('saldo_aluno')
-    .select('saldo')
-    .eq('aluno_id', alunoId)
-    .maybeSingle()
-  if (error) throw error
-  return Number(data?.saldo ?? 0)
 }
 
 /** Resultado de uma operação de lançamento: créditos gravados e saldo novo. */

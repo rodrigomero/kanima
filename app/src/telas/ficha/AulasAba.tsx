@@ -19,7 +19,7 @@ import estilos from './Ficha.module.css'
 /** Quantas próximas aulas aparecem no topo da aba. */
 const PROXIMAS_NA_ABA = 4
 
-export interface AulasAbaProps {
+interface AulasAbaProps {
   alunoId: string
   cobrarFalta: boolean
   /** Aulas agendadas do futuro, em ordem. */
