@@ -22,7 +22,7 @@ Nome escolhido entre ~90 opções (finalistas citadas: Prumo, Cadência, Lumio, 
 - Fluxo de git com **`dev` e `main`** (2026-12-04):
   - `dev` é a branch padrão, onde o trabalho se junta. Cada tarefa sai da `dev` numa branch `<nome-do-dev>/<assunto>` e volta por **pull request para a `dev`**; o outro revisa.
   - `main` é o que está no ar: só recebe a `dev` por um PR `dev` → `main` quando a dupla decide publicar.
-  - Nada direto na `dev` nem na `main`.
+  - Nada direto na `dev` nem na `main`: um hook do Claude (`.claude/hooks/proteger-branches.py`) bloqueia commit e push nelas. O GitHub não protege as branches (repositório privado no plano gratuito).
 - **Commits com gitmoji** no começo da mensagem, em português: `📝 docs:` documentação, `✨ feat:` funcionalidade nova, `🐛 fix:` correção, `♻️ refactor:` refatoração, `🗃️ db:` banco de dados, `🎨 style:` visual/telas, `✅ test:` testes, `🔧 chore:` configuração.
 - **Antes de começar qualquer tarefa:** `git pull` na `dev` e leia este arquivo.
 - **Telas:** toda tela nova ou mudança visual é conferida no navegador em 1366×768, 1920×1080, 1024×768 e 375×812 antes do PR (seção 6.1 do plano).
