@@ -11,9 +11,12 @@ avisos=()
 # Busca o remoto em background-limitado (sem travar a sessão se estiver offline)
 if GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND="ssh -o BatchMode=yes -o ConnectTimeout=5" \
    git fetch --quiet origin 2>/dev/null; then
-  atras_main=$(git rev-list --count HEAD..origin/main 2>/dev/null || echo 0)
-  if [ "$atras_main" -gt 0 ]; then
-    avisos+=("A branch '$branch' está $atras_main commit(s) atrás de origin/main. Sugira ao usuário atualizar (git pull / merge de main) antes de começar, e leia o que mudou em CLAUDE.md e docs/.")
+  # Fluxo dev/main: o trabalho parte da dev (a main só recebe a dev quando publica)
+  base=dev
+  git rev-parse --verify --quiet origin/dev >/dev/null || base=main
+  atras_base=$(git rev-list --count "HEAD..origin/$base" 2>/dev/null || echo 0)
+  if [ "$atras_base" -gt 0 ]; then
+    avisos+=("A branch '$branch' está $atras_base commit(s) atrás de origin/$base. Sugira ao usuário atualizar (git pull / merge de $base) antes de começar, e leia o que mudou em CLAUDE.md e docs/.")
   fi
   if git rev-parse --verify --quiet "origin/$branch" >/dev/null; then
     atras_branch=$(git rev-list --count "HEAD..origin/$branch")

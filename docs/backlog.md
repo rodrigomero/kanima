@@ -6,6 +6,7 @@ Coisas que **vamos fazer, mas não agora**. Não lembrar o usuário destes itens
 
 Hoje o foco é **construir e solidificar a aplicação** (decisão de 2026-12-03 em `docs/decisoes.md`). O app já está no ar em https://kanima.pages.dev só para a dupla testar.
 
+- **Banco separado para a prévia da `dev`.** Hoje https://dev.kanima.pages.dev usa o mesmo Supabase da nuvem que o app no ar. Criar um segundo projeto no Supabase só para testes (o plano gratuito permite dois; ele pausa após uma semana parado), apontar as variáveis **Preview** da Cloudflare para ele e as **Production** para o real, e aplicar cada migração primeiro no de teste.
 - **SMTP próprio** no Supabase (ex.: Resend ou Brevo, que têm plano gratuito). Sem ele, só e-mails de quem é da organização no Supabase recebem confirmação de cadastro e recuperação de senha, com limite baixo por hora.
 - **Domínio próprio** (hoje `kanima.pages.dev`). Ao trocar, atualizar o Site URL e os redirecionamentos no painel do Supabase.
 - **Proteção contra tentativas de senha** (resultado do teste da tarefa 4 da Etapa 15, em 2026-12-03): o risco temido **não aconteceu**. 37 tentativas erradas pela função `login` não bloquearam ninguém. Mas o limite também não disparou em 40 tentativas erradas seguidas direto na API, do mesmo IP, com o painel configurado em 30 a cada 5 minutos. Ou seja, hoje não há proteção visível contra quem tenta adivinhar senhas. Opções para decidir antes do lançamento:
