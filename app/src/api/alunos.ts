@@ -8,7 +8,7 @@ export type DadosDoResponsavel =
   Database['public']['Tables']['responsavel']['Insert']
 export type Responsavel = Database['public']['Tables']['responsavel']['Row']
 
-export interface HorarioDoAluno {
+interface HorarioDoAluno {
   dia_semana: number
   hora_inicio: string
   vigente_ate: string | null
@@ -21,7 +21,7 @@ export interface AlunoDaLista extends LinhaAluno {
   saldo: number
 }
 
-export const chavesDeAlunos = {
+const chavesDeAlunos = {
   todos: ['alunos'] as const,
   responsaveis: ['responsaveis'] as const,
 }

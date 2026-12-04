@@ -3,7 +3,7 @@ import { formatarReais } from '../../lib/numeros'
 import { Diferenca } from './Diferenca'
 import estilos from './Pagamentos.module.css'
 
-export interface CartoesDeTotaisProps {
+interface CartoesDeTotaisProps {
   totais: TotaisDePagamentos | undefined
   /** Quantidade de pagamentos que entram nos totais (não estornados). */
   quantidade: number | null

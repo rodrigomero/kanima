@@ -2,7 +2,7 @@ import { Field } from '../../ui'
 import estilos from './Agenda.module.css'
 import { QUEM_PEDIU, type MotivoLido } from './motivos'
 
-export interface CamposDeMotivoProps {
+interface CamposDeMotivoProps {
   lista: string[]
   /** Mostra "Quem cancelou/pediu?" (cancelar e remarcar). */
   comQuem?: boolean

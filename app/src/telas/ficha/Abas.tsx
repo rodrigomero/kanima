@@ -1,19 +1,9 @@
 import { Link } from 'react-router'
 import type { FichaDoAluno } from '../../api/ficha'
-import { formatarData } from '../../lib/datas'
+import { DIAS_DA_SEMANA_LONGOS, formatarData } from '../../lib/datas'
 import { formatarCreditos } from '../../lib/numeros'
 import { Badge } from '../../ui'
 import estilos from './Ficha.module.css'
-
-const DIAS = [
-  'Domingo',
-  'Segunda',
-  'Terça',
-  'Quarta',
-  'Quinta',
-  'Sexta',
-  'Sábado',
-]
 
 function Painel({
   nome,
@@ -75,7 +65,7 @@ export function HorariosAba({
               const encerrado = h.vigente_ate !== null && h.vigente_ate < hoje
               return (
                 <tr key={h.id}>
-                  <td>{DIAS[h.dia_semana]}</td>
+                  <td>{DIAS_DA_SEMANA_LONGOS[h.dia_semana]}</td>
                   <td>{h.hora_inicio.slice(0, 5)}</td>
                   <td className="kn-r">{h.duracao_min} min</td>
                   <td className="kn-r">{formatarCreditos(h.creditos)}</td>

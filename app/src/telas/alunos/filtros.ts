@@ -1,5 +1,5 @@
 import type { AlunoDaLista } from '../../api/alunos'
-import { hojeSP } from '../../lib/datas'
+import { DIAS_DA_SEMANA, hojeSP } from '../../lib/datas'
 import { aniversariosProximos } from '../../lib/notificacoes'
 
 /** Botões de filtro da lista. */
@@ -119,7 +119,10 @@ export function horariosResumidos(
   const porHora = new Map<string, string[]>()
   for (const h of vigentes) {
     const hora = h.hora_inicio.slice(0, 5)
-    porHora.set(hora, [...(porHora.get(hora) ?? []), DIAS[h.dia_semana] ?? ''])
+    porHora.set(hora, [
+      ...(porHora.get(hora) ?? []),
+      DIAS_DA_SEMANA[h.dia_semana] ?? '',
+    ])
   }
   return [...porHora]
     .map(([hora, dias]) => {
@@ -127,25 +130,5 @@ export function horariosResumidos(
       const juntos = dias.length ? `${dias.join(', ')} e ${ultimo}` : ultimo
       return `${juntos} ${hora}`
     })
-    .join(' · ')
-}
-
-const DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
-
-/** "Ter 15:00 · Qui 15:00": só horários vigentes hoje, por dia da semana e hora. */
-export function textoDosHorarios(
-  horarios: AlunoDaLista['horarios'],
-  hoje: string = hojeSP(),
-): string {
-  const vigentes = horarios
-    .filter((h) => h.vigente_ate === null || h.vigente_ate >= hoje)
-    .sort(
-      (a, b) =>
-        a.dia_semana - b.dia_semana ||
-        a.hora_inicio.localeCompare(b.hora_inicio),
-    )
-  if (!vigentes.length) return '—'
-  return vigentes
-    .map((h) => `${DIAS[h.dia_semana]} ${h.hora_inicio.slice(0, 5)}`)
     .join(' · ')
 }

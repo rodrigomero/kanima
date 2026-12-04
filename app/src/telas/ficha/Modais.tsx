@@ -38,7 +38,7 @@ type AlunoDaJanela = Pick<FichaDoAluno, 'id' | 'nome' | 'valor_aula' | 'saldo'>
 
 type AlunoDoPagamento = AlunoDaJanela & { responsavel: { nome: string } | null }
 
-export type PagamentoModalProps = { onClose: () => void } &
+type PagamentoModalProps = { onClose: () => void } &
   // Da ficha: o aluno já está definido.
   (
     | { aluno: AlunoDoPagamento; alunos?: undefined }
@@ -246,7 +246,7 @@ export function PagamentoModal({
   )
 }
 
-export interface AjusteModalProps {
+interface AjusteModalProps {
   aluno: AlunoDaJanela
   onClose: () => void
 }
@@ -341,7 +341,7 @@ export function AjusteModal({ aluno, onClose }: AjusteModalProps) {
   )
 }
 
-export interface EstornoModalProps {
+interface EstornoModalProps {
   lancamento: LinhaDoExtrato
   alunoNome: string
   onClose: () => void

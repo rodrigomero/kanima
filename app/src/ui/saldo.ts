@@ -1,4 +1,4 @@
-export type TomDeSaldo = 'ok' | 'warn' | 'danger'
+type TomDeSaldo = 'ok' | 'warn' | 'danger'
 
 /** Tom do saldo: negativo = danger, abaixo do limite = warn, senão ok. */
 export function tomDoSaldo(valor: number, limite = 1): TomDeSaldo {

@@ -12,6 +12,7 @@ import { statusDaAula } from './status'
 import {
   distribuirNaGrade,
   faixaDaGrade,
+  horaFinal,
   rotuloDaHora,
   type DiaDaSemana,
 } from './semana'
@@ -23,14 +24,6 @@ interface Dica {
   x: number
   y: number
   acima: boolean
-}
-
-function horaFinal(aula: AulaDaAgenda): string {
-  return formatarHora(
-    new Date(
-      new Date(aula.data_hora).getTime() + (aula.duracao_min ?? 60) * 60_000,
-    ),
-  )
 }
 
 /** Limites da altura de uma hora na grade, em px. */

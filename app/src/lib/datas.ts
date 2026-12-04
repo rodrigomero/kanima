@@ -2,9 +2,10 @@
 // "AAAA-MM-DD", como o banco devolve; instantes são Date ou texto ISO com fuso.
 import { TZDate } from '@date-fns/tz'
 
-export const FUSO = 'America/Sao_Paulo'
+const FUSO = 'America/Sao_Paulo'
 
-const DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
+/** Nomes curtos dos dias da semana (0 = domingo). */
+export const DIAS_DA_SEMANA = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
 const MS_DIA = 86_400_000
 
 const partesSP = new Intl.DateTimeFormat('en-CA', {
@@ -72,7 +73,7 @@ function dataDe(entrada: string | Date): string {
 export function formatarDiaCurto(entrada: string | Date): string {
   const data = dataDe(entrada)
   const [, m = '', d = ''] = data.split('-')
-  return `${DIAS[paraUTC(data).getUTCDay()]}, ${d}/${m}`
+  return `${DIAS_DA_SEMANA[paraUTC(data).getUTCDay()]}, ${d}/${m}`
 }
 
 /** "01/12/2026". */
@@ -85,11 +86,6 @@ export function formatarData(entrada: string | Date): string {
 export function formatarHora(instante: string | Date): string {
   const p = partes(instante instanceof Date ? instante : new Date(instante))
   return `${p.hora}:${p.minuto}`
-}
-
-/** "01/12/2026 às 14:30", no fuso de São Paulo. */
-export function formatarDataHora(instante: string | Date): string {
-  return `${formatarData(instante)} às ${formatarHora(instante)}`
 }
 
 function bissexto(ano: number): boolean {
@@ -172,7 +168,8 @@ export function dataDoInstante(instante: string | Date): string {
   return dataDe(instante)
 }
 
-const DIAS_LONGOS = [
+/** Nomes longos dos dias da semana (0 = domingo). */
+export const DIAS_DA_SEMANA_LONGOS = [
   'Domingo',
   'Segunda',
   'Terça',
@@ -186,7 +183,7 @@ const DIAS_LONGOS = [
 export function formatarDiaLongo(entrada: string | Date): string {
   const data = dataDe(entrada)
   const [, m = '', d = ''] = data.split('-')
-  return `${DIAS_LONGOS[paraUTC(data).getUTCDay()]}, ${d}/${m}`
+  return `${DIAS_DA_SEMANA_LONGOS[paraUTC(data).getUTCDay()]}, ${d}/${m}`
 }
 
 /** "01/12", só dia e mês. */

@@ -14,7 +14,7 @@ import estilos from './Ficha.module.css'
 const preenchido = (v: string | null | undefined): v is string =>
   !!v && v.trim() !== ''
 
-export interface PerfilProps {
+interface PerfilProps {
   ficha: FichaDoAluno
   hoje: string
   /** Outros alunos do mesmo responsável. */

@@ -5,11 +5,11 @@ import { lerDecimal } from '../../lib/numeros'
 export const RESPONSAVEL_NOVO = '__novo'
 export const RESPONSAVEL_NENHUM = '__nenhum'
 
-export const MSG_NOME = 'Informe o nome do aluno.'
-export const MSG_VALOR = 'Informe o valor da aula (maior que zero).'
-export const MSG_LIMITE = 'Informe um número (0 ou mais).'
-export const MSG_VENCIMENTO = 'Informe um dia de 1 a 31.'
-export const MSG_NOME_RESPONSAVEL = 'Informe o nome do responsável.'
+const MSG_NOME = 'Informe o nome do aluno.'
+const MSG_VALOR = 'Informe o valor da aula (maior que zero).'
+const MSG_LIMITE = 'Informe um número (0 ou mais).'
+const MSG_VENCIMENTO = 'Informe um dia de 1 a 31.'
+const MSG_NOME_RESPONSAVEL = 'Informe o nome do responsável.'
 
 const texto = z.string().trim()
 

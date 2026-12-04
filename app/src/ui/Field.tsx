@@ -8,7 +8,7 @@ import {
 } from 'react'
 import { cx } from './cx'
 
-export type OpcaoDeCampo = string | { value: string; label: string }
+type OpcaoDeCampo = string | { value: string; label: string }
 
 interface FieldBase {
   label?: ReactNode

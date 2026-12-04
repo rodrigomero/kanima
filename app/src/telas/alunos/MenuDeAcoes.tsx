@@ -2,7 +2,7 @@ import { MoreHoriz } from 'iconoir-react'
 import { useEffect, useId, useRef, useState } from 'react'
 import estilos from './Alunos.module.css'
 
-export interface AcaoDoMenu {
+interface AcaoDoMenu {
   rotulo: string
   perigo?: boolean
   onSelecionar: () => void

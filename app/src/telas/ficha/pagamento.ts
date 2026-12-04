@@ -17,7 +17,7 @@ export function sugerirCreditos(valorPago: number, valorAula: number): number {
   return Math.round((emCentesimos(valorPago) * 2) / aula) / 2
 }
 
-export interface AvisoDePagamento {
+interface AvisoDePagamento {
   /** Créditos × valor da aula. */
   esperado: number
   /** Valor pago − esperado (negativo = desconto). */

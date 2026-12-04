@@ -29,12 +29,12 @@ import { MSG_CREDITOS } from './RealizadaModal'
 type Modo = 'agendar' | 'passada'
 type Resultado = 'realizada' | 'falta_aluno'
 
-export const MSG_FUTURA = 'Uma aula de um dia futuro não pode ser registrada.'
+const MSG_FUTURA = 'Uma aula de um dia futuro não pode ser registrada.'
 const MSG_DATA = 'Informe a data e a hora da aula.'
 const MSG_DURACAO = 'Informe a duração em minutos (maior que zero).'
 const MSG_ALUNO = 'Escolha o aluno.'
 
-export interface NovaAulaModalProps {
+interface NovaAulaModalProps {
   alunosAtivos: AlunoDaLista[]
   /** Dia selecionado na agenda: data inicial do formulário. */
   diaInicial: string

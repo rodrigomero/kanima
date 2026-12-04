@@ -5,12 +5,12 @@ const texto = z.string().trim()
 
 export const MSG_DIAS = 'Escolha pelo menos um dia da semana.'
 export const MSG_DIA = 'Escolha o dia da semana.'
-export const MSG_HORA = 'Informe a hora de início.'
+const MSG_HORA = 'Informe a hora de início.'
 export const MSG_DURACAO = 'Informe a duração em minutos (maior que zero).'
 export const MSG_CREDITOS = 'Informe os créditos por aula (maior que zero).'
-export const MSG_VIGENTE_DE = 'Informe a data de início.'
-export const MSG_VIGENTE_ATE = 'O fim não pode ser antes do início.'
-export const MSG_ULTIMA = 'Informe a data da última aula.'
+const MSG_VIGENTE_DE = 'Informe a data de início.'
+const MSG_VIGENTE_ATE = 'O fim não pode ser antes do início.'
+const MSG_ULTIMA = 'Informe a data da última aula.'
 
 const duracao = texto.refine((v) => {
   const n = lerDecimal(v)
@@ -22,7 +22,7 @@ const creditos = texto.refine((v) => {
   return n !== null && n > 0
 }, MSG_CREDITOS)
 
-export const esquemaHorario = z.object({
+const esquemaHorario = z.object({
   hora: texto.min(1, MSG_HORA),
   duracao,
   creditos,

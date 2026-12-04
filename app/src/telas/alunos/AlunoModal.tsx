@@ -52,7 +52,7 @@ function valoresIniciais(aluno?: AlunoDaLista): DadosDoFormulario {
   }
 }
 
-export interface AlunoModalProps {
+interface AlunoModalProps {
   /** Sem aluno, é o cadastro de um novo. */
   aluno?: AlunoDaLista
   onClose: () => void

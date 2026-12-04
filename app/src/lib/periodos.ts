@@ -1,7 +1,7 @@
 // Períodos dos relatórios. Tudo em datas de calendário "AAAA-MM-DD" (São Paulo).
 import { limitesDoMes, nomeDoMes } from './datas'
 
-export type AtalhoDePeriodo = 'este-mes' | 'mes-passado' | 'ultimos-3-meses'
+type AtalhoDePeriodo = 'este-mes' | 'mes-passado' | 'ultimos-3-meses'
 
 export interface Periodo {
   inicio: string

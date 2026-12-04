@@ -23,7 +23,7 @@ export const FILTROS_DE_AULAS: {
   },
 ]
 
-export interface Cobertura {
+interface Cobertura {
   /** Quantas aulas futuras o saldo paga. */
   cobertas: number
   /** Instante da última aula paga; null se nenhuma. */

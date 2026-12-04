@@ -6,6 +6,7 @@ import {
 } from '@tanstack/react-query'
 import { adicionarDias, instanteSP } from '../lib/datas'
 import { supabase } from '../lib/supabase'
+import { lerSaldo } from './saldo'
 import type { Database } from '../types/database'
 
 type LinhaAula = Database['public']['Tables']['aula']['Row']
@@ -16,7 +17,7 @@ export interface AulaDaAgenda extends LinhaAula {
   remarcada_para: { data_hora: string } | null
 }
 
-export const chavesDeAulas = {
+const chavesDeAulas = {
   todas: ['aulas'] as const,
   semana: (segunda: string) => ['aulas', 'semana', segunda] as const,
   dia: (alunoId: string, data: string) =>
@@ -35,7 +36,7 @@ export const chavesDeAulas = {
     ] as const,
 }
 
-export const AULAS_POR_PAGINA = 20
+const AULAS_POR_PAGINA = 20
 
 export interface ProximaAula {
   data_hora: string
@@ -240,18 +241,7 @@ function useInvalidarAulas() {
     )
 }
 
-/** Saldo atual do aluno, lido da view `saldo_aluno` (nunca calculado no front). */
-async function lerSaldo(alunoId: string): Promise<number> {
-  const { data, error } = await supabase
-    .from('saldo_aluno')
-    .select('saldo')
-    .eq('aluno_id', alunoId)
-    .maybeSingle()
-  if (error) throw error
-  return Number(data?.saldo ?? 0)
-}
-
-export interface RegistroDaAula {
+interface RegistroDaAula {
   aulaId: string
   alunoId: string
   status: 'realizada' | 'falta_aluno' | 'cancelada'
@@ -261,7 +251,7 @@ export interface RegistroDaAula {
   cobrarFalta?: boolean
 }
 
-export interface ResultadoDoRegistro {
+interface ResultadoDoRegistro {
   aula: LinhaAula
   /** Saldo do aluno depois da operação, vindo do banco. */
   saldo: number
@@ -308,7 +298,7 @@ export function useRemarcarAula() {
   })
 }
 
-export interface NovaAula {
+interface NovaAula {
   alunoId: string
   dataHora: Date
   duracaoMin: number

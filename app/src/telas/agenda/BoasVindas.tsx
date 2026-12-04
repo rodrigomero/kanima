@@ -5,7 +5,7 @@ import { guiaCompleto, PASSOS_DO_GUIA } from '../../lib/guia'
 import { Button, Steps, type Passo } from '../../ui'
 import estilos from './Agenda.module.css'
 
-export interface BoasVindasProps {
+interface BoasVindasProps {
   guia: Guia
   nome: string
   onRegistrarPagamento: (aluno: AlunoDaLista) => void

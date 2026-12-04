@@ -14,12 +14,12 @@ export interface HorarioDaLista {
   aluno: { id: string; nome: string; ativo: boolean }
 }
 
-export interface AulaAgendadaDoHorario {
+interface AulaAgendadaDoHorario {
   horario_id: string
   data_hora: string
 }
 
-export const chavesDeHorarios = {
+const chavesDeHorarios = {
   lista: ['horarios'] as const,
   agendadas: ['horarios', 'agendadas'] as const,
 }
@@ -84,7 +84,7 @@ function useInvalidarHorarios() {
     )
 }
 
-export interface NovoHorario {
+interface NovoHorario {
   alunoId: string
   dias: number[]
   horaInicio: string
@@ -114,7 +114,7 @@ export function useCriarHorarios() {
   })
 }
 
-export interface HorarioAlterado {
+interface HorarioAlterado {
   horarioId: string
   dia: number
   horaInicio: string

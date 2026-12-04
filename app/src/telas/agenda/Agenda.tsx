@@ -36,6 +36,7 @@ import { JanelasDeAula, type JanelaDeAula } from './JanelasDeAula'
 import {
   ehSemRegistro,
   faixaDeHoras,
+  horaFinal,
   montarSemana,
   resumirDia,
   rotuloDaHora,
@@ -46,13 +47,6 @@ import {
 type Visao = 'completa' | 'semana'
 
 type Aba = 'semRegistro' | 'saldos' | 'aniversarios'
-
-function horaFinal(aula: AulaDaAgenda): string {
-  const fim = new Date(
-    new Date(aula.data_hora).getTime() + (aula.duracao_min ?? 60) * 60_000,
-  )
-  return formatarHora(fim)
-}
 
 export function Agenda() {
   const [params, setParams] = useSearchParams()

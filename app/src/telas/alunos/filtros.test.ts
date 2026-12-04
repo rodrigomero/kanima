@@ -3,7 +3,6 @@ import {
   contarPorFiltro,
   filtrarAlunos,
   horariosResumidos,
-  textoDosHorarios,
   type OpcoesDaLista,
 } from './filtros'
 
@@ -146,26 +145,5 @@ describe('horariosResumidos', () => {
     expect(
       horariosResumidos([h(2, '15:00:00', '2026-11-30')], '2026-12-01'),
     ).toBe('')
-  })
-})
-
-describe('textoDosHorarios', () => {
-  const h = (dia: number, hora: string, ate: string | null = null) => ({
-    dia_semana: dia,
-    hora_inicio: hora,
-    vigente_ate: ate,
-  })
-  it('lista os vigentes em ordem, com " · "', () => {
-    expect(
-      textoDosHorarios([h(4, '15:00:00'), h(2, '15:00:00')], '2026-12-01'),
-    ).toBe('Ter 15:00 · Qui 15:00')
-  })
-  it('ignora horários encerrados e usa "—" quando não sobra nenhum', () => {
-    expect(
-      textoDosHorarios([h(2, '15:00:00', '2026-11-30')], '2026-12-01'),
-    ).toBe('—')
-    expect(
-      textoDosHorarios([h(2, '15:00:00', '2026-12-01')], '2026-12-01'),
-    ).toBe('Ter 15:00')
   })
 })
