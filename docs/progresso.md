@@ -13,6 +13,24 @@ Formato de cada entrada:
 
 ---
 
+## 2026-12-04 · Rodrigo · rodrigo/fim-sessao-2026-12-04 (fluxo dev/main e limpeza)
+**Feito:**
+- **#12:** fim de sessão de 2026-12-03.
+- **#13 Skill `/inicio-de-sessao`:** confere git, PRs abertos, ambiente (Node, dependências, `.env.local`, Docker, Supabase, migrações novas) e onde o outro parou, e mostra a lista do que fazer. Ela só informa; nada muda sem o sim do dev.
+- **#14 Limpeza:** saiu código sem uso, e os duplicados foram juntados (`lerSaldo`, `horaFinal`, nomes dos dias da semana). Nada mudou no comportamento.
+- **Branches:** apagadas as já mergeadas (locais e no GitHub). Ficam só as de capturas e a `rodrigo/ideias-notificacoes`.
+- **#15 Fluxo `dev`/`main`:** a `dev` virou a branch padrão. As tarefas saem dela e voltam por PR para ela. A `main` (o app no ar) só recebe a `dev` por PR quando a dupla publica. A prévia da `dev` fica em https://dev.kanima.pages.dev. Um hook do Claude bloqueia commit e push direto na `dev` e na `main`, porque o GitHub não protege branch em repositório privado no plano gratuito.
+- **#16:** primeira publicação `dev` → `main`. O app não mudou.
+
+**Em andamento:**
+- **#9 (rascunho, agora para a `dev`):** ideias de Notificações fora do menu. A recomendação do Claude é a opção **C** (sino no topo), mantendo o cartão "Ações necessárias" da Agenda. Ainda falta decidir. A branch está atrás da `dev` e vai precisar de rebase.
+- Próximas telas a revisar: Pagamentos, Relatórios e Horários fixos.
+
+**Para o outro saber / decidir (Davi):**
+- **Troque para a `dev`:** `git fetch && git checkout dev && git pull`. As próximas tarefas saem dela, e os PRs vão para ela (`gh pr create --base dev`).
+- A prévia da `dev` usa o **mesmo Supabase da nuvem** que o app no ar. O banco separado para testes está no `docs/backlog.md`.
+- No começo da sessão, rode `/inicio-de-sessao`.
+
 ## 2026-12-03 · Rodrigo · rodrigo/fim-sessao-telas (revisão das telas, parte 1)
 **Feito:** começamos a **revisar as telas uma a uma**, com o Claude propondo e o Rodrigo aprovando cada uma pelas capturas. Mergeados:
 - **#7 Agenda:** Cancelar em vermelho, selo de status com contorno, Ações necessárias em abas com a mensagem de "tudo em dia", e a grade "Só a semana" sempre das 8h às 19h, cabendo numa tela só, com o ícone do status e um balão de detalhes.
