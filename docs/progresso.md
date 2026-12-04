@@ -13,6 +13,23 @@ Formato de cada entrada:
 
 ---
 
+## 2026-12-03 · Rodrigo · rodrigo/fim-sessao-telas (revisão das telas, parte 1)
+**Feito:** começamos a **revisar as telas uma a uma**, com o Claude propondo e o Rodrigo aprovando cada uma pelas capturas. Mergeados:
+- **#7 Agenda:** Cancelar em vermelho, selo de status com contorno, Ações necessárias em abas com a mensagem de "tudo em dia", e a grade "Só a semana" sempre das 8h às 19h, cabendo numa tela só, com o ícone do status e um balão de detalhes.
+- **#8 Correção:** o cache das consultas é limpo ao sair ou ao trocar de conta. Antes, os dados da conta anterior podiam aparecer.
+- **#10 Lista de Alunos:** quem precisa de atenção aparece primeiro, com aviso de saldo, próxima aula, WhatsApp clicável, botão Pagamento, menu ⋯, filtros com contador e cartões no celular.
+- **#11 Ficha do aluno:** coluna do perfil, aba **Aulas** aberta primeiro (próximas aulas e histórico com o conteúdo), saldo dizendo "até quando dá", "Nova aula" já com o aluno escolhido e links de dinheiro abrindo o Extrato.
+
+Decisões registradas em `docs/decisoes.md`. Nada mudou no banco.
+**Em andamento:**
+- **#9 (rascunho):** três ideias para tirar Notificações do menu (botão flutuante com gaveta, botão flutuante com balão, sino no topo). Ficam guardadas na branch `rodrigo/ideias-notificacoes`, **sem decisão**, para discutir depois.
+- Próximas telas a revisar: Pagamentos, Relatórios e Horários fixos.
+**Para o outro saber / decidir (Davi):**
+- **Dê uma olhada nas telas novas** em https://kanima.pages.dev (Agenda, Alunos e Ficha) e diga o que achou. As capturas estão nas branches `rodrigo/*-capturas`.
+- **Vocabulário em etiquetas na aba Aulas:** ficou de fora porque o app atende várias matérias. Está no backlog para decidir juntos.
+- **Cores dos alunos:** as cores 2 e 6 são parecidas, e a Ana e o Pedro caem na mesma cor pelo cálculo atual. Vale ajustar numa próxima.
+- Continuam pendentes: arquivar o `davicalheiros/Proj-Kanima` (Davi) e trocar a senha do banco da nuvem (Rodrigo).
+
 ## 2026-12-03 · Rodrigo · rodrigo/fim-sessao-2026-12-03 (fim de sessão)
 **Feito:** sessão fechada; o resumo do dia está nas três entradas abaixo (migração para SHA-1, app no ar, conta de teste, backlog e teste do limite de login). PRs #1 a #3 do `rodrigomero/kanima` mergeados.
 **Em andamento:** nada.
