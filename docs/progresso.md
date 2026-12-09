@@ -26,6 +26,7 @@ Formato de cada entrada:
 **Para o outro saber / decidir (Rodrigo):**
 - Revisar o **#18** e o **#19**. No #18, a decisão (fim do `docs/decisoes.md`) muda a recomendação anterior: o cartão da Agenda sai.
 - O #19 cita o sino, então o ideal é fazer o merge do #18 antes.
+- **#20 (skills `/ligar` e `/desligar`) também espera revisão.** Ele e o #18 acrescentam uma decisão no **fim** do `docs/decisoes.md`, então o PR que entrar por último vai dar um conflito pequeno nesse arquivo. Para resolver, mantenha as duas entradas, uma depois da outra.
 - O **#9** (rascunho de ideias) já cumpriu o papel e pode ser fechado.
 - No Mac do Davi faltava o navegador do Playwright; se o `npm run e2e` reclamar, rode `npx playwright install chromium` dentro de `app/`.
 
