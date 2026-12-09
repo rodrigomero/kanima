@@ -14,23 +14,18 @@ import {
 import { ActionRow, Button } from '../../ui'
 import type { JanelaDeAula } from '../agenda/JanelasDeAula'
 
-/**
- * Linhas de ação usadas pela Agenda ("Ações necessárias", versão curta) e pela
- * tela de Notificações (`completo`, com todos os botões do desenho).
- */
+/** Linhas de ação do sino de notificações. */
 
 export function LinhaSemRegistro({
   aula,
   nome,
-  completo,
   onAbrir,
   onVerNaAgenda,
 }: {
   aula: AulaDaAgenda
   nome: string
-  completo?: boolean
   onAbrir: (janela: JanelaDeAula) => void
-  onVerNaAgenda?: () => void
+  onVerNaAgenda: () => void
 }) {
   const quando = `${formatarDiaCurto(aula.data_hora)} às ${formatarHora(aula.data_hora)}`
   return (
@@ -38,11 +33,7 @@ export function LinhaSemRegistro({
       tone="pending"
       badge="Sem registro"
       title={nome}
-      meta={
-        completo
-          ? `${quando} · ${aula.duracao_min ?? 60} min · já passou e não foi marcada`
-          : `${quando} · já passou e não foi marcada`
-      }
+      meta={`${quando} · ${aula.duracao_min ?? 60} min · já passou e não foi marcada`}
     >
       <Button
         size="sm"
@@ -54,37 +45,31 @@ export function LinhaSemRegistro({
       <Button size="sm" onClick={() => onAbrir({ tipo: 'falta', aula })}>
         Falta
       </Button>
-      {completo && (
-        <>
-          <Button size="sm" onClick={() => onAbrir({ tipo: 'remarcar', aula })}>
-            Remarcar
-          </Button>
-          <Button
-            size="sm"
-            variant="danger"
-            onClick={() => onAbrir({ tipo: 'cancelar', aula })}
-          >
-            Cancelar
-          </Button>
-          <Button size="sm" onClick={onVerNaAgenda}>
-            Ver na agenda
-          </Button>
-        </>
-      )}
+      <Button size="sm" onClick={() => onAbrir({ tipo: 'remarcar', aula })}>
+        Remarcar
+      </Button>
+      <Button
+        size="sm"
+        variant="danger"
+        onClick={() => onAbrir({ tipo: 'cancelar', aula })}
+      >
+        Cancelar
+      </Button>
+      <Button size="sm" onClick={onVerNaAgenda}>
+        Ver na agenda
+      </Button>
     </ActionRow>
   )
 }
 
 export function LinhaSaldo({
   item,
-  completo,
   onPagar,
   onVerExtrato,
 }: {
   item: SaldoParaCobrar<AlunoDaLista>
-  completo?: boolean
   onPagar: (aluno: AlunoDaLista) => void
-  onVerExtrato?: () => void
+  onVerExtrato: () => void
 }) {
   const { aluno, tom } = item
   return (
@@ -102,25 +87,21 @@ export function LinhaSaldo({
       >
         Registrar pagamento
       </Button>
-      {completo && (
-        <Button size="sm" onClick={onVerExtrato}>
-          Ver extrato
-        </Button>
-      )}
+      <Button size="sm" onClick={onVerExtrato}>
+        Ver extrato
+      </Button>
     </ActionRow>
   )
 }
 
 export function LinhaAniversario({
   item,
-  completo,
   onDispensar,
   onVerFicha,
 }: {
   item: AniversarioProximo<AlunoDaLista>
-  completo?: boolean
   onDispensar: () => void
-  onVerFicha?: () => void
+  onVerFicha: () => void
 }) {
   const parabens = linkDeParabens(
     item.aluno.responsavel?.celular,
@@ -129,7 +110,7 @@ export function LinhaAniversario({
   return (
     <ActionRow
       tone="info"
-      badge={completo ? rotuloDoAniversario(item.dias) : 'Aniversário'}
+      badge={rotuloDoAniversario(item.dias)}
       title={textoDoAniversario(item)}
       meta={
         item.aluno.temas_interesses
@@ -146,11 +127,9 @@ export function LinhaAniversario({
           Parabenizar
         </Button>
       )}
-      {completo && (
-        <Button size="sm" onClick={onVerFicha}>
-          Ver ficha
-        </Button>
-      )}
+      <Button size="sm" onClick={onVerFicha}>
+        Ver ficha
+      </Button>
       <Button size="sm" onClick={onDispensar}>
         Dispensar
       </Button>

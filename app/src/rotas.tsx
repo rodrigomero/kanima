@@ -13,7 +13,6 @@ import { Agenda } from './telas/agenda/Agenda'
 import { Alunos } from './telas/alunos/Alunos'
 import { Ficha } from './telas/ficha/Ficha'
 import { Horarios } from './telas/horarios/Horarios'
-import { Notificacoes } from './telas/notificacoes/Notificacoes'
 import { Pagamentos } from './telas/pagamentos/Pagamentos'
 import { Perfil } from './telas/perfil/Perfil'
 import { Relatorios } from './telas/relatorios/Relatorios'
@@ -58,7 +57,6 @@ export const rotas: RouteObject[] = [
         element: <AppLayout />,
         children: [
           { path: '/agenda', element: <Agenda /> },
-          { path: '/notificacoes', element: <Notificacoes /> },
           { path: '/alunos', element: <Alunos /> },
           { path: '/alunos/:id', element: <Ficha /> },
           { path: '/pagamentos', element: <Pagamentos /> },

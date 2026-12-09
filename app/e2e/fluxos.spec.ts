@@ -46,10 +46,12 @@ test.describe.serial('Fluxos do professor (demonstração)', () => {
     page,
   }) => {
     await entrarComoDavi(page)
-    await page.goto('/notificacoes')
-    // Lia é a mais devedora: a primeira linha de "Saldo para cobrar".
-    await expect(page.getByText('Lia', { exact: true })).toBeVisible()
-    await page
+    await page.getByRole('button', { name: /^Notificações,/ }).click()
+    const sino = page.getByRole('dialog', { name: 'Notificações' })
+    await sino.getByRole('tab', { name: /Saldo/ }).click()
+    // Lia é a mais devedora: a primeira linha da aba Saldo.
+    await expect(sino.getByText('Lia', { exact: true })).toBeVisible()
+    await sino
       .getByRole('button', { name: 'Registrar pagamento' })
       .first()
       .click()
@@ -62,7 +64,9 @@ test.describe.serial('Fluxos do professor (demonstração)', () => {
     await expect(janela).toBeHidden()
 
     // A Lia saiu de "Saldo para cobrar" e o saldo dela agora é 2.
-    await expect(page.getByText('Lia', { exact: true })).toBeHidden()
+    await page.getByRole('button', { name: /^Notificações,/ }).click()
+    await sino.getByRole('tab', { name: /Saldo/ }).click()
+    await expect(sino.getByText('Lia', { exact: true })).toBeHidden()
     expect(await saldoNaLista(page, 'Lia')).toBe('2')
   })
 })

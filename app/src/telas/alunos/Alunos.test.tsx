@@ -20,7 +20,17 @@ const mocks = vi.hoisted(() => ({
 }))
 
 vi.mock('../../api/notificacoes', () => ({
-  useNotificacoes: () => ({ total: 0 }),
+  useNotificacoes: () => ({
+    total: 0,
+    semRegistro: [],
+    saldos: [],
+    aniversarios: [],
+    alunos: [],
+    carregando: false,
+    erro: false,
+    consultas: [],
+    dispensarAniversario: () => {},
+  }),
 }))
 vi.mock('../../lib/supabase', () => ({ supabase: {} }))
 vi.mock('../../api/aulas', () => ({

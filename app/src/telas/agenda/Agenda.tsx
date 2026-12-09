@@ -1,12 +1,11 @@
-import { CheckCircle, Plus } from 'iconoir-react'
+import { Plus } from 'iconoir-react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
-import { Link, useSearchParams } from 'react-router'
-import type { AlunoDaLista } from '../../api/alunos'
+import { useSearchParams } from 'react-router'
+import { useAlunos, type AlunoDaLista } from '../../api/alunos'
 import { useAulasDaSemana, type AulaDaAgenda } from '../../api/aulas'
 import { gerarAulasAgendadas } from '../../api/horarios'
 import { useGuia } from '../../api/guia'
-import { useNotificacoes } from '../../api/notificacoes'
 import { useSessao } from '../../auth/sessao-contexto'
 import { corDoAluno } from '../../lib/cores'
 import {
@@ -22,11 +21,6 @@ import {
 import { formatarCreditos } from '../../lib/numeros'
 import { AulaChip, Button, ErroDeCarga, SaldoBadge } from '../../ui'
 import { PagamentoModal } from '../ficha/Modais'
-import {
-  LinhaAniversario,
-  LinhaSaldo,
-  LinhaSemRegistro,
-} from '../notificacoes/Linhas'
 import estilos from './Agenda.module.css'
 import { BoasVindas } from './BoasVindas'
 import { GradeDaSemana } from './GradeDaSemana'
@@ -46,15 +40,12 @@ import {
 
 type Visao = 'completa' | 'semana'
 
-type Aba = 'semRegistro' | 'saldos' | 'aniversarios'
-
 export function Agenda() {
   const [params, setParams] = useSearchParams()
   const cliente = useQueryClient()
   const [visao, setVisao] = useState<Visao>('completa')
   const [janela, setJanela] = useState<JanelaDeAula | null>(null)
   const [pagando, setPagando] = useState<AlunoDaLista | null>(null)
-  const [abaEscolhida, setAbaEscolhida] = useState<Aba | null>(null)
   const geracaoFeita = useRef(false)
   const agora = useAgora()
   const hoje = hojeSP(agora)
@@ -63,7 +54,7 @@ export function Agenda() {
   const dia = ehData(pedido) ? pedido : hoje
   const segunda = segundaDaSemana(dia)
   const aulasDaSemana = useAulasDaSemana(segunda)
-  const notificacoes = useNotificacoes()
+  const consultaDeAlunos = useAlunos()
   const guia = useGuia()
   const { professor } = useSessao()
 
@@ -76,7 +67,7 @@ export function Agenda() {
       .catch(() => undefined)
   }, [cliente])
 
-  const alunos = new Map(notificacoes.alunos.map((a) => [a.id, a]))
+  const alunos = new Map((consultaDeAlunos.data ?? []).map((a) => [a.id, a]))
   const aulas = aulasDaSemana.data ?? []
   const semana = montarSemana(aulas, segunda)
   const doDia = aulas
@@ -99,53 +90,7 @@ export function Agenda() {
     ? `${formatarHora(primeira.data_hora)} às ${String(Math.floor(ultimaFim / 60) % 24).padStart(2, '0')}:${String(ultimaFim % 60).padStart(2, '0')}`
     : ''
 
-  // Ações necessárias: uma aba por tipo, cada uma com rolagem própria.
-  const abas: {
-    id: Aba
-    rotulo: string
-    vazio: string
-    itens: React.ReactNode[]
-  }[] = [
-    {
-      id: 'semRegistro',
-      rotulo: 'Sem registro',
-      vazio: 'Todas as aulas que já passaram estão registradas.',
-      itens: notificacoes.semRegistro.map((a) => (
-        <LinhaSemRegistro
-          key={`aula-${a.id}`}
-          aula={a}
-          nome={alunos.get(a.aluno_id)?.nome ?? 'Aluno'}
-          onAbrir={setJanela}
-        />
-      )),
-    },
-    {
-      id: 'saldos',
-      rotulo: 'Saldo',
-      vazio: 'Nenhum aluno com saldo para cobrar.',
-      itens: notificacoes.saldos.map((s) => (
-        <LinhaSaldo key={`saldo-${s.aluno.id}`} item={s} onPagar={setPagando} />
-      )),
-    },
-    {
-      id: 'aniversarios',
-      rotulo: 'Aniversários',
-      vazio: 'Nenhum aniversário chegando.',
-      itens: notificacoes.aniversarios.map((n) => (
-        <LinhaAniversario
-          key={`aniversario-${n.aluno.id}`}
-          item={n}
-          onDispensar={() => notificacoes.dispensarAniversario(n)}
-        />
-      )),
-    },
-  ]
-  const totalDeAcoes = abas.reduce((t, a) => t + a.itens.length, 0)
-  // Sem escolha do usuário, abre a primeira aba que tem algo.
-  const aba =
-    abaEscolhida ?? abas.find((a) => a.itens.length > 0)?.id ?? 'semRegistro'
-  const abaAtual = abas.find((a) => a.id === aba) ?? abas[0]!
-  const nomes = new Map(notificacoes.alunos.map((a) => [a.id, a.nome]))
+  const nomes = new Map([...alunos].map(([id, a]) => [id, a.nome]))
 
   return (
     <>
@@ -276,7 +221,32 @@ export function Agenda() {
       )}
 
       {visao === 'completa' && (
-        <div className={estilos.baixo}>
+        <>
+          <section
+            aria-labelledby="titulo-do-resumo"
+            className={estilos.resumo}
+          >
+            <h2 id="titulo-do-resumo" className={estilos.tituloDoResumo}>
+              Resumo do dia
+            </h2>
+            <dl className={estilos.numeros}>
+              <div>
+                <dt>Aulas</dt>
+                <dd>{resumo.aulas}</dd>
+              </div>
+              <div>
+                <dt>Créditos previstos</dt>
+                <dd>{formatarCreditos(resumo.creditosPrevistos)}</dd>
+              </div>
+              <div>
+                <dt>Registradas</dt>
+                <dd>
+                  {resumo.registradas} de {resumo.aulas}
+                </dd>
+              </div>
+            </dl>
+          </section>
+
           <section aria-label={formatarDiaLongo(dia)} className={estilos.dia}>
             <h2 className={estilos.tituloDoDia}>{formatarDiaLongo(dia)}</h2>
             {doDia.length === 0 ? (
@@ -322,88 +292,7 @@ export function Agenda() {
               </>
             )}
           </section>
-
-          <aside aria-label="Resumo e ações" className={estilos.lateral}>
-            <section className={estilos.cartao}>
-              <h2 className={estilos.tituloDoCartao}>Resumo do dia</h2>
-              <div className={estilos.resumo}>
-                <span>Aulas</span>
-                <b>{resumo.aulas}</b>
-              </div>
-              <div className={estilos.resumo}>
-                <span>Créditos previstos</span>
-                <b>{formatarCreditos(resumo.creditosPrevistos)}</b>
-              </div>
-              <div className={estilos.resumo}>
-                <span>Registradas</span>
-                <b>
-                  {resumo.registradas} de {resumo.aulas}
-                </b>
-              </div>
-            </section>
-
-            <section className={estilos.cartao}>
-              <h2 className={estilos.tituloDoCartao}>Ações necessárias</h2>
-              {notificacoes.erro ? (
-                <ErroDeCarga
-                  oQue="as ações"
-                  consultas={notificacoes.consultas}
-                />
-              ) : totalDeAcoes === 0 ? (
-                notificacoes.carregando ? (
-                  <div className={estilos.vazio}>Carregando…</div>
-                ) : (
-                  <TudoEmDia
-                    titulo="Pendências concluídas!"
-                    texto="Nada a fazer por aqui. Aproveite para preparar as próximas aulas."
-                  />
-                )
-              ) : (
-                <>
-                  <div
-                    className={estilos.abas}
-                    role="tablist"
-                    aria-label="Tipos de ação"
-                  >
-                    {abas.map((a) => (
-                      <button
-                        key={a.id}
-                        type="button"
-                        role="tab"
-                        id={`aba-${a.id}`}
-                        aria-selected={a.id === aba}
-                        aria-controls="painel-de-acoes"
-                        className={a.id === aba ? estilos.abaLigada : undefined}
-                        onClick={() => setAbaEscolhida(a.id)}
-                      >
-                        {a.rotulo}
-                        <span className={estilos.contagem}>
-                          {a.itens.length}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                  <div
-                    id="painel-de-acoes"
-                    role="tabpanel"
-                    aria-labelledby={`aba-${aba}`}
-                    tabIndex={0}
-                    className={estilos.acoes}
-                  >
-                    {abaAtual.itens.length === 0 ? (
-                      <TudoEmDia titulo="Tudo em dia!" texto={abaAtual.vazio} />
-                    ) : (
-                      abaAtual.itens
-                    )}
-                  </div>
-                  <Link to="/notificacoes" className={estilos.verTodas}>
-                    Ver todas ({totalDeAcoes})
-                  </Link>
-                </>
-              )}
-            </section>
-          </aside>
-        </div>
+        </>
       )}
 
       <JanelasDeAula
@@ -416,17 +305,6 @@ export function Agenda() {
         <PagamentoModal aluno={pagando} onClose={() => setPagando(null)} />
       )}
     </>
-  )
-}
-
-/** Estado vazio das Ações necessárias: nada pendente. */
-function TudoEmDia({ titulo, texto }: { titulo: string; texto: string }) {
-  return (
-    <div className={estilos.tudoEmDia} role="status">
-      <CheckCircle className={estilos.iconeTudoEmDia} />
-      <b>{titulo}</b>
-      <span>{texto}</span>
-    </div>
   )
 }
 

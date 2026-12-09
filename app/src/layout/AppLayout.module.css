@@ -67,6 +67,14 @@
   padding: var(--space-6) 28px;
 }
 
+/* Faixa do sino, à direita; a margem negativa não gasta espaço na vertical */
+.faixaDoSino {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: calc(-1 * var(--space-3));
+  margin-bottom: var(--space-2);
+}
+
 /* Abaixo de 1100px o menu vira uma faixa no topo */
 @media (max-width: 1099px) {
   .raiz {

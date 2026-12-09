@@ -30,8 +30,9 @@ test.describe('Telas do professor', () => {
   })
 
   test('Notificações', async ({ page }) => {
-    await page.goto('/notificacoes')
-    await expect(page.getByText('Aulas aguardando registro')).toBeVisible()
+    await page.getByRole('button', { name: /^Notificações,/ }).click()
+    const balao = page.getByRole('dialog', { name: 'Notificações' })
+    await expect(balao.getByRole('tablist')).toBeVisible()
     await semViolacoes(page)
   })
 
