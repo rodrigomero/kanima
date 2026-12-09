@@ -13,16 +13,19 @@ Formato de cada entrada:
 
 ---
 
-## 2026-12-09 · Davi · davi/sino-notificacoes (sino de notificações)
+## 2026-12-09 · Davi · davi/sino-notificacoes e davi/readme (sino de notificações e README)
 **Feito:**
 - **#18 Sino de notificações (opção C do #9):** sino no canto superior direito de todas as telas, com contador e balão (Sem registro, Saldo, Aniversários). Saíram o item e a página de Notificações e o cartão "Ações necessárias" da Agenda; o "Resumo do dia" virou uma faixa acima do dia. Sem mudança no banco.
 - Conferido: lint, typecheck, vitest, build, E2E (16 de 16) e as quatro larguras de tela.
+- **#19 README novo:** o começo agora apresenta o Kanima em quatro frentes (acompanhar cada aluno, organizar a rotina, cobrar com créditos e mostrar a evolução aos pais). Os relatórios para os pais aparecem como **planejados**: o formato continua em aberto. Saiu a seção "Persona de referência" do README e do `CLAUDE.md`.
+- **Mac do Davi pronto** pelo roteiro do Rodrigo: clone do `rodrigomero/kanima`, Supabase local, `.env.local` e checagens verdes. O Node 24 do CI entra só na pasta do Kanima, pelo direnv (`.envrc` local, fora do git).
 
 **Em andamento:**
-- **#18** aguarda a revisão do Rodrigo antes do merge na `dev`.
+- **#18** e **#19** aguardam a revisão do Rodrigo antes do merge na `dev`.
 
 **Para o outro saber / decidir (Rodrigo):**
-- Revisar o **#18**. A decisão (fim do `docs/decisoes.md`) muda a recomendação anterior: o cartão da Agenda sai.
+- Revisar o **#18** e o **#19**. No #18, a decisão (fim do `docs/decisoes.md`) muda a recomendação anterior: o cartão da Agenda sai.
+- O #19 cita o sino, então o ideal é fazer o merge do #18 antes.
 - O **#9** (rascunho de ideias) já cumpriu o papel e pode ser fechado.
 - No Mac do Davi faltava o navegador do Playwright; se o `npm run e2e` reclamar, rode `npx playwright install chromium` dentro de `app/`.
 
