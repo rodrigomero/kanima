@@ -8,10 +8,6 @@ Plataforma web que ajuda **professores particulares autônomos** a organizar a p
 - **Quem não usa:** alunos e responsáveis não têm login. São apenas cadastros feitos pelo professor.
 - **Problema central:** o valor que os pais pagam nem sempre bate com o valor nominal da aula. Por isso o sistema trabalha com **créditos**, não com reais, para controlar o saldo de aulas de cada aluno.
 
-### Persona de referência
-
-O Davi é professor particular de **inglês para crianças**. As aulas são **temáticas** (dinossauros, sistema solar, Egito Antigo etc.) e usam **jogos interativos**. O registro de cada aula é um resumo curto do conteúdo com o vocabulário em inglês trabalhado. A plataforma também deve atender professores de outras matérias (matemática, português, música, geografia, história etc.).
-
 Nome escolhido entre ~90 opções (finalistas citadas: Prumo, Cadência, Lumio, Sabiá, Farol, Trilha, Aprumo, Plena).
 
 ## 👥 Como trabalhamos
