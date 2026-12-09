@@ -20,3 +20,7 @@ Objetivo: tudo o que o outro dev precisa saber desta sessão tem que estar commi
    - se a branch atual for `dev` ou `main`, crie antes uma branch `<nome-do-dev>/<assunto>` a partir da `dev` (nada vai direto na `dev` nem na `main`);
    - mensagem em português, no formato `docs: ...`, `feat: ...` etc.
 5. **Pergunte** se pode dar `git push` e abrir o pull request **para a `dev`** com `gh pr create --base dev` para o outro revisar. Faça só com o sim do usuário.
+6. **Desligar o ambiente (opcional).** Por último, se Docker, Supabase ou app estiverem ligados, pergunte, numa linha só: **"Quer desligar o ambiente (app, Supabase e Docker)? (s/n)"**, e espere a resposta.
+   - **s**: siga os passos de `.claude/skills/desligar/SKILL.md`. Se a pessoa quiser deixar algo aberto, ela diz o quê (ex.: "s, mas deixa o Docker"); se disser só que quer deixar algo aberto, pergunte qual.
+   - **n**: deixe tudo como está.
+   - Se nada estiver ligado, não pergunte.

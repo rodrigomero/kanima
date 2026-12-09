@@ -24,13 +24,13 @@ if ! command -v docker >/dev/null 2>&1; then
 elif com_limite 5 docker info; then
   docker_ok=1
 else
-  faltando+=("Docker está fechado. Peça ao usuário para abrir com: open -a Docker (e esperar o motor ficar 'running').")
+  faltando+=("Docker está fechado. Sugira o /ligar (ou abrir com: open -a Docker).")
 fi
 
 if [ "$docker_ok" = 1 ]; then
   codigo=$(curl -s -m 3 -o /dev/null -w '%{http_code}' http://127.0.0.1:54321/rest/v1/ 2>/dev/null)
   if [ -z "$codigo" ] || [ "$codigo" = "000" ]; then
-    faltando+=("Supabase local está parado. Sugira rodar na raiz do projeto: supabase start")
+    faltando+=("Supabase local está parado. Sugira o /ligar (ou, na raiz do projeto: supabase start).")
   fi
 fi
 

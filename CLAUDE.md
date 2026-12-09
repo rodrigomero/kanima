@@ -36,8 +36,9 @@ Cada dev tem seu próprio Claude, e **o único contexto que os dois enxergam é 
   - termo novo do domínio → [`docs/glossario.md`](./docs/glossario.md);
   - mudança no banco (só com confirmação) → [`docs/banco.md`](./docs/banco.md);
   - o que foi feito, o que está em andamento e o que o outro precisa saber → [`docs/progresso.md`](./docs/progresso.md).
-- **Início de sessão:** rodar `/inicio-de-sessao`, que sincroniza com o GitHub, confere o ambiente e lê onde o outro parou. Além disso, um hook avisa se a branch está atrás do GitHub. Se estiver, sugerir `git pull` antes de começar. Ler a última entrada de `docs/progresso.md` para saber onde o outro parou. Depois, apresentar ao usuário uma **lista numerada dos passos pendentes, por ordem de prioridade** (PRs abertos, pendências do `progresso.md`, decisões em aberto e próximo trabalho), sem incluir os itens de "Antes do lançamento" do `docs/backlog.md`.
-- **Fim de sessão:** rodar `/fim-de-sessao`, que atualiza os docs, commita na branch do dev e sugere o PR.
+- **Início de sessão:** rodar `/inicio-de-sessao`, que sincroniza com o GitHub, confere o ambiente e lê onde o outro parou. Além disso, um hook avisa se a branch está atrás do GitHub. Se estiver, sugerir `git pull` antes de começar. Ler a última entrada de `docs/progresso.md` para saber onde o outro parou. Depois, apresentar ao usuário uma **lista numerada dos passos pendentes, por ordem de prioridade** (PRs abertos, pendências do `progresso.md`, decisões em aberto e próximo trabalho), sem incluir os itens de "Antes do lançamento" do `docs/backlog.md`. Se o ambiente estiver parado, a skill pergunta (s/n) se quer ligá-lo.
+- **Fim de sessão:** rodar `/fim-de-sessao`, que atualiza os docs, commita na branch do dev e sugere o PR. No fim, pergunta (s/n) se quer desligar o ambiente.
+- **Ambiente:** `/ligar` abre o Docker, o Supabase local e o app; `/desligar` fecha tudo, guardando os dados. Os dois aceitam deixar algo de fora, desde que a pessoa diga o quê (ex.: `/desligar deixa o Docker`).
 - Para registrar uma decisão no meio do trabalho: `/registrar-decisao`.
 - Ao atualizar os docs, **mantê-los curtos e sem duplicar**: o `CLAUDE.md` resume, os arquivos de `docs/` detalham.
 
