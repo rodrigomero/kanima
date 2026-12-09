@@ -1,29 +1,37 @@
 # Kanima
 
-**Kanima** é uma plataforma web para professores particulares autônomos organizarem a própria rotina de ensino: alunos, responsáveis, horários, registro de aulas e cobrança.
+**Kanima** é uma plataforma web para professores particulares autônomos cuidarem de tudo o que acontece em volta das aulas: conhecer e acompanhar cada aluno, organizar a agenda, registrar o que foi ensinado, cobrar sem confusão e mostrar aos pais a evolução dos filhos.
 
-## O problema
+## Por que o Kanima existe
 
-Professores particulares costumam ter um problema prático: o valor que os pais pagam nem sempre bate com o valor nominal da aula (descontos, pacotes, atrasos, arredondamentos no Pix). Controlar isso em uma planilha ou de cabeça é fácil de perder o fio.
+O professor particular faz tudo sozinho. Ele prepara e dá as aulas, lembra o que cada aluno já aprendeu, combina horários, remarca, cobra e presta contas aos pais. No dia a dia, essas informações ficam espalhadas entre o caderno, o WhatsApp, a planilha e a memória.
 
-O Kanima resolve isso trabalhando com **créditos de aula**, e não com reais, para controlar o saldo de cada aluno. O professor registra quanto um pagamento "vale" em créditos — o sistema cuida da matemática e do histórico.
+O Kanima junta tudo num lugar só, em quatro frentes:
+
+### 👧 Conhecer e acompanhar cada aluno
+- **Ficha do aluno** com o que importa para dar uma boa aula: série e escola, temas de interesse, objetivo, cuidados (alergias, dificuldades, restrições) e aniversário.
+- **Histórico de aulas** com o resumo do conteúdo de cada encontro (no inglês, por exemplo, o tema e o vocabulário trabalhado), mais as faltas, remarcações e cancelamentos com o motivo.
+- Com o conteúdo registrado aula a aula, o professor pode acompanhar a trajetória de cada aluno quando quiser: o que já foi visto, o que precisa ser retomado e como ele vem evoluindo.
+
+### 📅 Organizar a rotina
+- **Horários fixos** por aluno, que preenchem a agenda sozinhos com as aulas das próximas semanas.
+- **Agenda** da semana e do dia, com aulas avulsas, remarcações e o registro rápido de cada aula (realizada ou falta).
+- **Sino de notificações** com o que precisa de atenção: aulas sem registro, saldos para cobrar e aniversários chegando.
+
+### 💰 Cobrar sem confusão
+O valor que os pais pagam nem sempre bate com o valor nominal da aula, por causa de descontos, pacotes, atrasos ou arredondamentos no Pix. Por isso, o Kanima controla o saldo de cada aluno em **créditos de aula**, e não em reais:
+- cada pagamento vale os créditos que o professor decidir;
+- cada aula realizada desconta seus créditos sozinha;
+- o saldo é sempre a soma do histórico, nunca um número digitado à mão, e as correções viram novos lançamentos, sem apagar nada.
+
+O professor vê quem está devendo, quem pagou adiantado e quanto recebeu acima ou abaixo do valor nominal, por aluno e por período.
+
+### 📈 Mostrar a evolução aos pais 🔜 *(planejado)*
+**Relatórios de acompanhamento** por aluno e período, feitos a partir do histórico de aulas: temas e conteúdos trabalhados, frequência e observações do professor. O professor manda o relatório aos pais, que acompanham o aprendizado sem precisar de login.
 
 ## Quem usa
-
-- **Professores** são os únicos usuários com login. Cada um só acessa seus próprios dados (alunos, aulas, lançamentos).
-- **Alunos e responsáveis não têm login** — são apenas cadastros feitos pelo professor.
-
-## Como funciona, em resumo
-
-1. O professor cadastra seus alunos (e, quando aplicável, o responsável que paga).
-2. Cada aula dada gera automaticamente um lançamento de crédito negativo no saldo do aluno.
-3. Cada pagamento recebido (ex.: Pix) gera um lançamento de crédito positivo, no valor que o professor definir.
-4. O saldo de créditos de cada aluno é sempre a soma de todos os seus lançamentos — nunca um número editado à mão.
-5. O professor acompanha quem está devendo aula, quem pagou adiantado, e a diferença entre o que recebeu e o valor nominal das aulas.
-
-## Persona de referência
-
-O Davi é professor particular de inglês para crianças, com aulas temáticas (dinossauros, sistema solar, Egito Antigo etc.) usando jogos interativos. A plataforma também atende professores de outras matérias (matemática, português, música, geografia, história...).
+- **Professores** são os únicos usuários com login, e cada um só vê os próprios dados.
+- **Alunos e responsáveis não têm login.** São cadastros feitos pelo professor, que recebem o que ele escolhe enviar (como os relatórios).
 
 ## Documentação
 
