@@ -13,6 +13,19 @@ Formato de cada entrada:
 
 ---
 
+## 2026-12-09 · Davi · davi/sino-notificacoes (sino de notificações)
+**Feito:**
+- **#18 Sino de notificações (opção C do #9):** sino no canto superior direito de todas as telas, com contador e balão (Sem registro, Saldo, Aniversários). Saíram o item e a página de Notificações e o cartão "Ações necessárias" da Agenda; o "Resumo do dia" virou uma faixa acima do dia. Sem mudança no banco.
+- Conferido: lint, typecheck, vitest, build, E2E (16 de 16) e as quatro larguras de tela.
+
+**Em andamento:**
+- **#18** aguarda a revisão do Rodrigo antes do merge na `dev`.
+
+**Para o outro saber / decidir (Rodrigo):**
+- Revisar o **#18**. A decisão (fim do `docs/decisoes.md`) muda a recomendação anterior: o cartão da Agenda sai.
+- O **#9** (rascunho de ideias) já cumpriu o papel e pode ser fechado.
+- No Mac do Davi faltava o navegador do Playwright; se o `npm run e2e` reclamar, rode `npx playwright install chromium` dentro de `app/`.
+
 ## 2026-12-04 · Rodrigo · rodrigo/fim-sessao-2026-12-04 (fluxo dev/main e limpeza)
 **Feito:**
 - **#12:** fim de sessão de 2026-12-03.

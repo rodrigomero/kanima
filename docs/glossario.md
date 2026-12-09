@@ -40,9 +40,9 @@ Termos do domínio do Kanima. Veja o modelo completo em [`banco.md`](./banco.md)
 
 - **Ocorrência** — a aula gerada por um horário fixo. O campo `ocorrencia_em` guarda o horário original da série e nunca muda na edição, para a geração não duplicar a aula se ela for movida.
 
-- **Aula sem registro** — aula da série que já passou e continua `agendada`, porque o professor esqueceu de marcar. Aparece como ação necessária na aba Notificações.
+- **Aula sem registro** — aula da série que já passou e continua `agendada`, porque o professor esqueceu de marcar. Aparece como ação necessária no sino de notificações.
 
-- **Notificações (ações necessárias)** — aba com o que o professor precisa resolver: aulas sem registro, saldos para cobrar e aniversários dos próximos 7 dias.
+- **Notificações (ações necessárias)** — o que o professor precisa resolver, aberto pelo sino no topo de qualquer tela: aulas sem registro, saldos para cobrar e aniversários dos próximos 7 dias.
 
 - **Motivo** — campo de texto da aula que explica por que ela não aconteceu (falta, cancelamento ou remarcação), incluindo quem pediu.
 
