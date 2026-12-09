@@ -24,9 +24,9 @@ Rode os checks dos passos 1 a 3 em paralelo quando puder, e mostre o resultado n
 - `node -v`: a mesma versão principal que o CI usa (`node-version` em `.github/workflows/ci.yml`).
 - Dependências: se `app/node_modules` não existe ou `app/package-lock.json` é mais novo que `app/node_modules/.package-lock.json`, sugira `npm ci` em `app/`.
 - `app/.env.local` existe (sem mostrar o conteúdo). Compare **só os nomes** das variáveis com `app/.env.example` e avise se falta alguma.
-- Docker aberto (`docker info`) e Supabase local no ar (`supabase status`). Se estiver parado, sugira `supabase start` na raiz.
+- Docker aberto (`docker info`), Supabase local no ar (`supabase status`) e app na porta 5173 (`lsof -nP -iTCP:5173 -sTCP:LISTEN`). O que estiver parado entra na pergunta do passo 5.
 - Migrações: se `supabase/migrations/` mudou no que veio do `git pull`, avise que precisa de `supabase db reset` (apaga os dados locais e recria a demonstração; pergunte antes).
-- Edge Functions: só lembre de `supabase functions serve` se a tarefa do dia mexer com login.
+- Edge Functions (login): o `supabase start` já as serve; o `/ligar` confere.
 
 ## 3. Contexto do outro dev
 
@@ -40,5 +40,9 @@ Pergunte se quer rodar a checagem rápida em `app/`: `npm run lint`, `npx tsc -b
 ## 5. Resumo e próximo passo
 
 1. Tabela dos checks, com o comando para resolver cada ⚠️/❌.
-2. **Lista numerada do que fazer, por prioridade**: PRs para revisar, pendências do `progresso.md`, decisões em aberto do `CLAUDE.md` e próximo trabalho. **Não incluir** os itens de "Antes do lançamento" do `docs/backlog.md`.
-3. Pergunte por qual item começar. Ao começar, crie a branch `<nome-do-dev>/<assunto>` a partir da `dev` atualizada (nada direto na `dev` nem na `main`).
+2. **Ligar o ambiente (opcional).** Se Docker, Supabase ou app estiverem parados, pergunte, numa linha só e sem mais nada na mesma mensagem: **"Quer ligar o ambiente (Docker, Supabase e app)? (s/n)"**, e espere a resposta.
+   - **s**: siga os passos de `.claude/skills/ligar/SKILL.md`. Se a pessoa disser o que fica de fora (ex.: "s, sem o app"), respeite; se disser que quer deixar algo de fora sem dizer o quê, pergunte qual.
+   - **n**: não ligue nada e siga.
+   - Se tudo já estiver no ar, não pergunte: diga que o ambiente já está ligado.
+3. **Lista numerada do que fazer, por prioridade**: PRs para revisar, pendências do `progresso.md`, decisões em aberto do `CLAUDE.md` e próximo trabalho. **Não incluir** os itens de "Antes do lançamento" do `docs/backlog.md`.
+4. Pergunte por qual item começar. Ao começar, crie a branch `<nome-do-dev>/<assunto>` a partir da `dev` atualizada (nada direto na `dev` nem na `main`).
