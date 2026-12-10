@@ -1,5 +1,4 @@
 import {
-  Bell,
   Calendar,
   Clock,
   GraphUp,
@@ -8,15 +7,14 @@ import {
   Wallet,
 } from 'iconoir-react'
 import { Link, Outlet } from 'react-router'
-import { useNotificacoes } from '../api/notificacoes'
 import { useSessao } from '../auth/sessao-contexto'
 import { NavItem } from '../ui'
 import estilos from './AppLayout.module.css'
 import { SemConexao } from './SemConexao'
+import { SinoDeNotificacoes } from './SinoDeNotificacoes'
 
 export function AppLayout() {
   const { professor, sair } = useSessao()
-  const pendencias = useNotificacoes().total
   return (
     <div className={estilos.raiz}>
       <aside className={estilos.menu}>
@@ -24,9 +22,6 @@ export function AppLayout() {
         <nav aria-label="Principal" className={estilos.nav}>
           <NavItem to="/agenda" icon={<Calendar />}>
             Agenda
-          </NavItem>
-          <NavItem to="/notificacoes" badge={pendencias} icon={<Bell />}>
-            Notificações
           </NavItem>
           <NavItem to="/alunos" icon={<Group />}>
             Alunos
@@ -61,6 +56,9 @@ export function AppLayout() {
       </aside>
       <main className={estilos.conteudo}>
         <div className={estilos.miolo}>
+          <div className={estilos.faixaDoSino}>
+            <SinoDeNotificacoes />
+          </div>
           <SemConexao />
           <Outlet />
         </div>

@@ -13,6 +13,24 @@ Formato de cada entrada:
 
 ---
 
+## 2026-12-09 · Davi · davi/sino-notificacoes e davi/readme (sino de notificações e README)
+**Feito:**
+- **#18 Sino de notificações (opção C do #9):** sino no canto superior direito de todas as telas, com contador e balão (Sem registro, Saldo, Aniversários). Saíram o item e a página de Notificações e o cartão "Ações necessárias" da Agenda; o "Resumo do dia" virou uma faixa acima do dia. Sem mudança no banco.
+- Conferido: lint, typecheck, vitest, build, E2E (16 de 16) e as quatro larguras de tela.
+- **#19 README novo:** o começo agora apresenta o Kanima em quatro frentes (acompanhar cada aluno, organizar a rotina, cobrar com créditos e mostrar a evolução aos pais). Os relatórios para os pais aparecem como **planejados**: o formato continua em aberto. Saiu a seção "Persona de referência" do README e do `CLAUDE.md`.
+- **Mac do Davi pronto** pelo roteiro do Rodrigo: clone do `rodrigomero/kanima`, Supabase local, `.env.local` e checagens verdes. O Node 24 do CI entra só na pasta do Kanima, pelo direnv (`.envrc` local, fora do git).
+- **#20 Skills `/ligar` e `/desligar`:** ligam e desligam o ambiente (Docker, Supabase local e app). O `/inicio-de-sessao` e o `/fim-de-sessao` passam a perguntar s/n se querem ligar ou desligar. A decisão e a linha nova do `CLAUDE.md` estão no próprio #20.
+
+**Em andamento:**
+- **#18**, **#19** e **#20** aguardam a revisão do Rodrigo antes do merge na `dev`.
+
+**Para o outro saber / decidir (Rodrigo):**
+- Revisar o **#18** e o **#19**. No #18, a decisão (fim do `docs/decisoes.md`) muda a recomendação anterior: o cartão da Agenda sai.
+- O #19 cita o sino, então o ideal é fazer o merge do #18 antes.
+- **#20:** ele e o #18 acrescentam uma decisão no **fim** do `docs/decisoes.md`, então o PR que entrar por último vai dar um conflito pequeno nesse arquivo. Para resolver, mantenha as duas entradas, uma depois da outra.
+- O **#9** (rascunho de ideias) já cumpriu o papel e pode ser fechado.
+- No Mac do Davi faltava o navegador do Playwright; se o `npm run e2e` reclamar, rode `npx playwright install chromium` dentro de `app/`.
+
 ## 2026-12-04 · Rodrigo · rodrigo/fim-sessao-2026-12-04 (fluxo dev/main e limpeza)
 **Feito:**
 - **#12:** fim de sessão de 2026-12-03.

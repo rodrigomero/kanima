@@ -240,8 +240,8 @@ export function Vitrine() {
       <Secao titulo="NavItem">
         <Coluna largura={190}>
           <NavItem to="/agenda">Agenda</NavItem>
-          <NavItem to="/notificacoes" badge={5}>
-            Notificações
+          <NavItem to="/pagamentos" badge={5}>
+            Pagamentos
           </NavItem>
           <NavItem to="/_componentes">Item ativo</NavItem>
           <NavItem to="/alunos">Alunos</NavItem>
