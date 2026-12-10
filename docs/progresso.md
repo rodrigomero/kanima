@@ -19,14 +19,15 @@ Formato de cada entrada:
 - Conferido: lint, typecheck, vitest, build, E2E (16 de 16) e as quatro larguras de tela.
 - **#19 README novo:** o começo agora apresenta o Kanima em quatro frentes (acompanhar cada aluno, organizar a rotina, cobrar com créditos e mostrar a evolução aos pais). Os relatórios para os pais aparecem como **planejados**: o formato continua em aberto. Saiu a seção "Persona de referência" do README e do `CLAUDE.md`.
 - **Mac do Davi pronto** pelo roteiro do Rodrigo: clone do `rodrigomero/kanima`, Supabase local, `.env.local` e checagens verdes. O Node 24 do CI entra só na pasta do Kanima, pelo direnv (`.envrc` local, fora do git).
+- **#20 Skills `/ligar` e `/desligar`:** ligam e desligam o ambiente (Docker, Supabase local e app). O `/inicio-de-sessao` e o `/fim-de-sessao` passam a perguntar s/n se querem ligar ou desligar. A decisão e a linha nova do `CLAUDE.md` estão no próprio #20.
 
 **Em andamento:**
-- **#18** e **#19** aguardam a revisão do Rodrigo antes do merge na `dev`.
+- **#18**, **#19** e **#20** aguardam a revisão do Rodrigo antes do merge na `dev`.
 
 **Para o outro saber / decidir (Rodrigo):**
 - Revisar o **#18** e o **#19**. No #18, a decisão (fim do `docs/decisoes.md`) muda a recomendação anterior: o cartão da Agenda sai.
 - O #19 cita o sino, então o ideal é fazer o merge do #18 antes.
-- **#20 (skills `/ligar` e `/desligar`) também espera revisão.** Ele e o #18 acrescentam uma decisão no **fim** do `docs/decisoes.md`, então o PR que entrar por último vai dar um conflito pequeno nesse arquivo. Para resolver, mantenha as duas entradas, uma depois da outra.
+- **#20:** ele e o #18 acrescentam uma decisão no **fim** do `docs/decisoes.md`, então o PR que entrar por último vai dar um conflito pequeno nesse arquivo. Para resolver, mantenha as duas entradas, uma depois da outra.
 - O **#9** (rascunho de ideias) já cumpriu o papel e pode ser fechado.
 - No Mac do Davi faltava o navegador do Playwright; se o `npm run e2e` reclamar, rode `npx playwright install chromium` dentro de `app/`.
 
